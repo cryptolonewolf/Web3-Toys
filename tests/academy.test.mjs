@@ -62,6 +62,13 @@ describe('Academy rules in the browser', () => {
     assert.ok(!A.visible({ vetted: true, sponsored_until: '2026-11-01' }, '2026-11-02'));
     assert.ok(!A.visible({ vetted: false, sponsored_until: '2027-01-01' }, '2026-11-02'));
     assert.ok(!A.visible({ sponsored_until: '2027-01-01' }, '2026-11-02'));
+    // Not sponsored explainers: listed once vetted, whatever the date; drafts stay hidden.
+    assert.ok(A.visible({ vetted: true, editorial: true }, '2026-11-02'));
+    assert.ok(!A.visible({ vetted: false, editorial: true }, '2026-11-02'));
+    assert.equal(A.label({ editorial: true }), 'Not sponsored');
+    assert.equal(A.label({ sponsored_until: '2027-01-01' }), 'Sponsored');
+    assert.equal(A.badge({ name: 'Lumen Protocol' }), 'Lumen Protocol Pro');
+    assert.equal(A.badge({ name: 'Pump.fun', badge: 'Pump.fun Explained' }), 'Pump.fun Explained');
   });
 
   it('filters by chain and category', () => {
@@ -98,9 +105,17 @@ describe('Academy course files', () => {
     it(`${id}: public file, private quiz and pictures are complete`, () => {
       const c = json(`data/academy/${id}.json`);
       assert.equal(c.id, id);
-      for (const k of ['name', 'logo', 'colors', 'website', 'chain', 'category', 'lessons', 'sponsored_until']) assert.ok(c[k], k);
+      for (const k of ['name', 'logo', 'colors', 'website', 'chain', 'category', 'lessons']) assert.ok(c[k], k);
       assert.ok('x' in c && 'vetted' in c);
-      assert.match(c.sponsored_until, /^\d{4}-\d{2}-\d{2}$/);
+      if (c.editorial) {
+        // Our own explainers: labelled Not sponsored, with their sources and the day they were checked.
+        assert.ok(c.badge && !/ Pro$/.test(c.badge), 'an explainer badge, not a Pro tag');
+        assert.ok(Array.isArray(c.sources) && c.sources.length && c.sources.every((u) => /^https:\/\//.test(u)), 'sources');
+        assert.match(c.checked, /^\d{4}-\d{2}-\d{2}$/);
+        assert.equal(c.x, '', 'explainers never tag the project');
+      } else {
+        assert.match(c.sponsored_until, /^\d{4}-\d{2}-\d{2}$/);
+      }
       assert.ok(c.lessons.length >= 4 && c.lessons.length <= 8);
       assert.ok(existsSync(new URL(`../${c.logo}`, import.meta.url)), c.logo);
       for (const l of c.lessons) {

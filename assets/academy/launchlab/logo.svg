@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Raydium LaunchLab (web3.toys explainer icon)">
+  <circle cx="60" cy="60" r="56" fill="#231C4A" stroke="#1F1B2E" stroke-width="6"/>
+  <path d="M22 86 C46 84 58 70 66 52 C72 38 82 30 98 28" fill="none" stroke="#A88BFF" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="98" cy="28" r="7" fill="#A88BFF" stroke="#1F1B2E" stroke-width="3"/>
+  <text x="38" y="72" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="middle">R</text>
+</svg>

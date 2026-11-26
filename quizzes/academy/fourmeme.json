@@ -1,0 +1,185 @@
+{
+  "_help": "The Four.meme Project Quest questions (private: never served whole with answers). 10 are drawn at random; 80% passes.",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which chain is Four.meme on?",
+      "options": [
+        "BNB Chain",
+        "Solana",
+        "Bitcoin",
+        "Base"
+      ],
+      "answer": "BNB Chain",
+      "explain": "Four.meme is a memecoin launchpad on BNB Chain; its fees are paid in BNB."
+    },
+    {
+      "id": "q2",
+      "question": "What does launching a token cost on Four.meme?",
+      "options": [
+        "Only the network fee, about 0.005 BNB",
+        "1 BNB",
+        "$500",
+        "10% of the supply"
+      ],
+      "answer": "Only the network fee, about 0.005 BNB",
+      "explain": "Launching is free on the platform; you pay only the transaction fee."
+    },
+    {
+      "id": "q3",
+      "question": "What is the supply of every token launched on Four.meme?",
+      "options": [
+        "1 billion",
+        "21 million",
+        "100 million",
+        "Unlimited"
+      ],
+      "answer": "1 billion",
+      "explain": "The preset total supply for every memecoin on Four.meme is 1,000,000,000."
+    },
+    {
+      "id": "q4",
+      "question": "Which of these can a token trade against on Four.meme?",
+      "options": [
+        "BNB or USDT, among others",
+        "Only gold",
+        "Only Bitcoin",
+        "Only cash"
+      ],
+      "answer": "BNB or USDT, among others",
+      "explain": "Creators pick a supported token, such as BNB or USDT, as the trading pair."
+    },
+    {
+      "id": "q5",
+      "question": "What can the creator do in the launch transaction?",
+      "options": [
+        "Buy part of the supply",
+        "Lock everyone else out",
+        "Change the supply later",
+        "Nothing"
+      ],
+      "answer": "Buy part of the supply",
+      "explain": "Creators can buy some of their token in the same transaction, which means they hold tokens from the start."
+    },
+    {
+      "id": "q6",
+      "question": "Where does trading move once the curve reaches 100%?",
+      "options": [
+        "PancakeSwap",
+        "A bank",
+        "An order book on Four.meme",
+        "Nowhere, trading ends"
+      ],
+      "answer": "PancakeSwap",
+      "explain": "A liquidity pool is set up on PancakeSwap."
+    },
+    {
+      "id": "q7",
+      "question": "Roughly how much has to be raised for the curve to reach 100%?",
+      "options": [
+        "About $10,000 worth",
+        "About $1 million",
+        "About $10",
+        "There is no limit"
+      ],
+      "answer": "About $10,000 worth",
+      "explain": "The docs say about $10,000 equivalent of the trading token."
+    },
+    {
+      "id": "q8",
+      "question": "What goes into the PancakeSwap pool?",
+      "options": [
+        "20% of the token supply and everything raised",
+        "All the supply and nothing raised",
+        "Only the creator's tokens",
+        "Only BNB from Four.meme"
+      ],
+      "answer": "20% of the token supply and everything raised",
+      "explain": "Those two are paired to make the pool."
+    },
+    {
+      "id": "q9",
+      "question": "What trading fee does Four.meme take?",
+      "options": [
+        "1%",
+        "0%",
+        "5%",
+        "50%"
+      ],
+      "answer": "1%",
+      "explain": "Four.meme takes a 1% fee on trades, at least 0.001 BNB."
+    },
+    {
+      "id": "q10",
+      "question": "What is a tax token?",
+      "options": [
+        "A token where every trade pays a set tax",
+        "A token the government owns",
+        "A token with no fees",
+        "A stablecoin"
+      ],
+      "answer": "A token where every trade pays a set tax",
+      "explain": "The creator picks the tax rate and where it goes."
+    },
+    {
+      "id": "q11",
+      "question": "Which tax rates can a creator pick?",
+      "options": [
+        "1%, 3%, 5% or 10%",
+        "Any rate up to 90%",
+        "Only 2%",
+        "None"
+      ],
+      "answer": "1%, 3%, 5% or 10%",
+      "explain": "These are the preset options."
+    },
+    {
+      "id": "q12",
+      "question": "Where can a tax token's tax go?",
+      "options": [
+        "A chosen wallet, holders, burning or liquidity",
+        "Only to charity",
+        "Only to Four.meme",
+        "Back to the buyer"
+      ],
+      "answer": "A chosen wallet, holders, burning or liquidity",
+      "explain": "The shares must add up to 100%."
+    },
+    {
+      "id": "q13",
+      "question": "When does a tax token charge its tax?",
+      "options": [
+        "On the curve and after graduation",
+        "Only on the first day",
+        "Never after graduation",
+        "Only on sells over $1,000"
+      ],
+      "answer": "On the curve and after graduation",
+      "explain": "Taxes are active in every trading phase."
+    },
+    {
+      "id": "q14",
+      "question": "Why read a tax token's settings before buying?",
+      "options": [
+        "The tax can go straight to a wallet the creator controls",
+        "It shows the future price",
+        "It tells you it is safe",
+        "It is required by law"
+      ],
+      "answer": "The tax can go straight to a wallet the creator controls",
+      "explain": "Know where every trade's tax goes."
+    },
+    {
+      "id": "q15",
+      "question": "What does anti-sniping do when it is turned on?",
+      "options": [
+        "Charges high fees in the first few blocks",
+        "Stops all trading for a day",
+        "Gives snipers free tokens",
+        "Hides the token"
+      ],
+      "answer": "Charges high fees in the first few blocks",
+      "explain": "It is meant to stop bots buying at launch."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "_help": "The Pump.fun Project Quest questions (private: never served whole with answers). 10 are drawn at random; 80% passes.",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which blockchain is Pump.fun on?",
+      "options": [
+        "Solana",
+        "Ethereum",
+        "Bitcoin",
+        "Base"
+      ],
+      "answer": "Solana",
+      "explain": "Pump.fun is a memecoin launchpad on Solana."
+    },
+    {
+      "id": "q2",
+      "question": "What does Pump.fun charge as a platform fee to create a coin?",
+      "options": [
+        "Nothing",
+        "1 SOL",
+        "5% of the supply",
+        "$100"
+      ],
+      "answer": "Nothing",
+      "explain": "There is no platform fee to create a coin; you pay only the Solana network fee and a small network deposit."
+    },
+    {
+      "id": "q3",
+      "question": "Which of these can you change after launching a coin?",
+      "options": [
+        "None of them",
+        "The name",
+        "The ticker",
+        "The picture"
+      ],
+      "answer": "None of them",
+      "explain": "The name, ticker and picture are fixed for good once the coin is created."
+    },
+    {
+      "id": "q4",
+      "question": "What sets the price of a coin before it graduates?",
+      "options": [
+        "A bonding curve formula",
+        "An order book",
+        "Market makers",
+        "The coin's creator"
+      ],
+      "answer": "A bonding curve formula",
+      "explain": "A fixed bonding curve formula sets the price from the coin's reserves."
+    },
+    {
+      "id": "q5",
+      "question": "What happens to the price when someone buys on the curve?",
+      "options": [
+        "It goes up",
+        "It goes down",
+        "It stays the same",
+        "It resets"
+      ],
+      "answer": "It goes up",
+      "explain": "Every buy moves the price up and every sell moves it down."
+    },
+    {
+      "id": "q6",
+      "question": "Why do big trades get a worse price on the curve?",
+      "options": [
+        "Price impact grows with trade size",
+        "Big traders pay a penalty",
+        "Market makers charge more",
+        "They are delayed"
+      ],
+      "answer": "Price impact grows with trade size",
+      "explain": "The bigger the trade, the more it moves the price, so it fills at a worse average price."
+    },
+    {
+      "id": "q7",
+      "question": "How is market cap worked out on Pump.fun?",
+      "options": [
+        "Price times 1 billion tokens",
+        "Money raised so far",
+        "Number of holders",
+        "Trading volume today"
+      ],
+      "answer": "Price times 1 billion tokens",
+      "explain": "Pump.fun calculates market cap as the current price times 1 billion tokens."
+    },
+    {
+      "id": "q8",
+      "question": "What happens when a coin reaches the graduation threshold?",
+      "options": [
+        "Its liquidity moves to a PumpSwap pool",
+        "It is deleted",
+        "Trading stops for a week",
+        "Holders get a bonus"
+      ],
+      "answer": "Its liquidity moves to a PumpSwap pool",
+      "explain": "The curve closes and all its liquidity moves to PumpSwap automatically."
+    },
+    {
+      "id": "q9",
+      "question": "Can graduation be undone?",
+      "options": [
+        "No, it is automatic and permanent",
+        "Yes, by the creator",
+        "Yes, by a vote",
+        "Only within an hour"
+      ],
+      "answer": "No, it is automatic and permanent",
+      "explain": "Graduation is automatic and irreversible, with no human step."
+    },
+    {
+      "id": "q10",
+      "question": "What is the total trading fee on the bonding curve?",
+      "options": [
+        "1.25%",
+        "0%",
+        "5%",
+        "10%"
+      ],
+      "answer": "1.25%",
+      "explain": "Every trade on the curve pays 1.25% in total."
+    },
+    {
+      "id": "q11",
+      "question": "How much of the curve fee goes to the coin's creator?",
+      "options": [
+        "0.30%",
+        "0.95%",
+        "1.25%",
+        "None"
+      ],
+      "answer": "0.30%",
+      "explain": "The creator gets 0.30% and the platform 0.95%."
+    },
+    {
+      "id": "q12",
+      "question": "Fees are paid in which asset?",
+      "options": [
+        "What the coin is traded against, like SOL or USDC",
+        "The coin itself",
+        "PUMP only",
+        "Bitcoin"
+      ],
+      "answer": "What the coin is traded against, like SOL or USDC",
+      "explain": "Fees are collected in the pool's quote asset, never in the coin being traded."
+    },
+    {
+      "id": "q13",
+      "question": "Where can a creator choose to send their share of the fees instead?",
+      "options": [
+        "To holders or to a charity",
+        "To any stranger",
+        "Back to buyers as a refund",
+        "Nowhere else"
+      ],
+      "answer": "To holders or to a charity",
+      "explain": "A creator can opt to direct the creator fee to holders or to a charity."
+    },
+    {
+      "id": "q14",
+      "question": "What do Pump.fun's own terms warn about coins?",
+      "options": [
+        "They may be a scam or lose all their value",
+        "They always go up",
+        "They are guaranteed by Pump.fun",
+        "They pay interest"
+      ],
+      "answer": "They may be a scam or lose all their value",
+      "explain": "The terms warn that a coin may be a scam or may lose all of its value."
+    },
+    {
+      "id": "q15",
+      "question": "A coin is going up fast. What is the safe way to think about it?",
+      "options": [
+        "A rising price is not a reason to buy",
+        "Buy before it is too late",
+        "Sell your other coins to buy it",
+        "Ask a stranger for the contract"
+      ],
+      "answer": "A rising price is not a reason to buy",
+      "explain": "Early buyers can sell to late ones. Only use money you can afford to lose."
+    }
+  ]
+}

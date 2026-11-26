@@ -12,7 +12,7 @@
   var pill = document.getElementById('status-pill');
   var id = new URLSearchParams(location.search).get('id') || '';
   var store = Academy.load(window.localStorage);
-  var course = null;
+  var course = null, draft = false;
   var me = null;
   var timer = null;
 
@@ -23,7 +23,10 @@
 
   C.loadJson('../../data/academy/' + id + '.json').then(function (c) {
     course = c;
-    if (!Academy.visible(c)) return ended('This course has ended.');
+    // A draft (vetted: false) opens only with ?draft=1, for checking it
+    // before it goes live; it is never listed.
+    draft = !Academy.visible(c) && c.vetted !== true && /[?&]draft=1/.test(location.search);
+    if (!Academy.visible(c) && !draft) return ended('This course has ended.');
     me = Academy.entry(store, id);
     document.title = c.name + ' course · Project Quests · web3.toys';
     var root = document.documentElement;
@@ -44,20 +47,22 @@
     Academy.save(window.localStorage, store);
   }
 
-  function sponsorLine() {
-    return '<p class="ac-sponsor-line">Sponsored course by ' + esc(course.name) + '. web3.toys does not endorse any token. Not financial advice.</p>';
+  function sponsorLine(bottom) {
+    return (draft && !bottom ? '<p class="ac-sponsor-line ac-draft">📝 Draft: not live yet. Only people with this link can see it.</p>' : '') +
+      (course.editorial ? '<p class="ac-sponsor-line">Not sponsored: our own explainer of how ' + esc(course.name) + ' works. Nobody paid for it. web3.toys does not endorse any token. Not financial advice.</p>'
+        : '<p class="ac-sponsor-line">Sponsored course by ' + esc(course.name) + '. web3.toys does not endorse any token. Not financial advice.</p>');
   }
 
   function head() {
     return '<section class="ac-head"><img class="ac-logo" src="../../' + esc(course.logo) + '" alt="" width="56" height="56" />' +
       '<div><p class="ac-head-name">' + esc(course.name) + '</p><p class="small-print ac-head-meta">' + esc(course.chain) + ' · ' + esc(course.category) +
       (course.website ? ' · <a href="' + esc(course.website) + '" target="_blank" rel="noopener">Website</a>' : '') + '</p></div>' +
-      '<span class="ac-sponsored">Sponsored</span></section>' + sponsorLine();
+      '<span class="ac-sponsored' + (course.editorial ? ' is-editorial' : '') + '">' + Academy.label(course) + '</span></section>' + sponsorLine();
   }
 
   function render(html, pillText) {
     clearInterval(timer);
-    app.innerHTML = head() + html + sponsorLine();
+    app.innerHTML = head() + html + sponsorLine(true);
     if (pill) pill.textContent = pillText;
     window.scrollTo(0, 0);
     var h = app.querySelector('h1');
@@ -109,7 +114,7 @@
     var wait = Academy.msLeft(me);
     render(
       '<section class="card card--yellow stack stack--tight ac-quiz-intro"><h1 class="title-lg">' + esc(course.name) + ' quiz</h1>' +
-      '<ul class="lesson-points"><li>10 questions picked at random.</li><li>20 seconds for each one.</li><li>Score 80% to earn the <strong>' + esc(course.name) + ' Pro</strong> tag and a certificate.</li>' +
+      '<ul class="lesson-points"><li>10 questions picked at random.</li><li>20 seconds for each one.</li><li>Score 80% to earn the <strong>' + esc(Academy.badge(course)) + '</strong> tag and a certificate.</li>' +
       '<li>If you don\'t pass, you can retry after ' + Academy.LOCK_MINUTES + ' minutes.</li></ul></section>' +
       (!ready
         ? '<p class="tip">🔒 Finish every lesson first to unlock the quiz.</p><button type="button" class="btn btn--block" data-lessons>Back to the lessons</button>'
@@ -230,7 +235,7 @@
     var progress = Web3Progress.load(window.localStorage);
     render(
       '<section class="card card--good stack stack--tight"><p class="label">You passed!</p><h1 class="title-xl">' + result.score + '%</h1>' +
-      '<p class="text text--ink">Your <strong>' + esc(course.name) + ' Pro</strong> tag and certificate are one step away.</p></section>' +
+      '<p class="text text--ink">Your <strong>' + esc(Academy.badge(course)) + '</strong> tag and certificate are one step away.</p></section>' +
       '<form class="card stack stack--tight" data-name-form><label class="title-sm" for="cert-name">Your name for the certificate</label>' +
       '<input id="cert-name" class="field" name="name" maxlength="40" autocomplete="name" required value="' + esc(progress.name) + '" />' +
       '<p class="small-print">Your name goes on the certificate and is used to check it. web3.toys does not store it.</p>' +
@@ -276,13 +281,13 @@
 
   function showCertificate(cert, fresh) {
     var link = verifyUrl(cert);
-    var text = 'I passed the ' + course.name + ' course on web3.toys and earned my ' + course.name + ' Pro tag (' + cert.score + '%).' +
+    var text = 'I passed the ' + course.name + ' course on web3.toys and earned my ' + Academy.badge(course) + ' tag (' + cert.score + '%).' +
       (course.x ? ' @' + course.x.replace(/^@/, '') : '') + ' Check it:';
     var intent = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(link);
     var file = 'web3toys-' + id + '-pro.png';
     render(
       '<section class="card card--hero stack stack--tight"><p class="label">' + (fresh ? 'New Pro tag' : 'Your Pro tag') + '</p>' +
-      '<h1 class="title-lg"><span class="pro-tag pro-tag--big">' + esc(course.name) + ' Pro</span></h1>' +
+      '<h1 class="title-lg"><span class="pro-tag pro-tag--big">' + esc(Academy.badge(course)) + '</span></h1>' +
       '<p class="text text--ink">It shows on My Progress and counts toward your rank.</p></section>' +
       '<img class="share-preview certificate-preview" data-preview alt="Certificate for ' + esc(cert.name) + ', ' + esc(cert.title) + ', score ' + cert.score + ' percent" />' +
       '<div class="btn-row"><a class="btn btn--ink" data-download download="' + esc(file) + '" href="#">Download PNG</a>' +

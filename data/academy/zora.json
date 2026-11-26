@@ -1,0 +1,53 @@
+{
+  "_help": "A Project Quest that nobody paid for: our own explainer of how a launchpad works (editorial: true, labelled Not sponsored). Facts only from the platform's own docs (sources, read on checked). vetted: false keeps it a draft that opens only with ?draft=1; set true to list it. Questions and answers live privately in quizzes/academy/zora.json.",
+  "id": "zora",
+  "name": "Zora",
+  "review": true,
+  "editorial": true,
+  "badge": "Zora Explained",
+  "tagline": "How creator coins and post coins work on Zora: supply, fees, rewards and the risks.",
+  "logo": "assets/academy/zora/logo.svg",
+  "colors": {
+    "primary": "#1E2A44",
+    "accent": "#9BD0FF",
+    "text": "#FFFFFF"
+  },
+  "x": "",
+  "website": "https://zora.co",
+  "chain": "Base",
+  "category": "Launchpads",
+  "minutes": 5,
+  "vetted": false,
+  "checked": "2026-11-26",
+  "sources": [
+    "https://docs.zora.co/coins",
+    "https://docs.zora.co/coins/contracts/rewards",
+    "https://docs.zora.co/coins/contracts/creating-a-coin"
+  ],
+  "lessons": [
+    {
+      "title": "What is Zora?",
+      "text": "Zora turns social posts and profiles into coins that can be traded straight away. Its coins live on Base. The idea is that creators earn from attention: each trade pays a small fee, and part of it goes to the creator."
+    },
+    {
+      "title": "Three kinds of coins",
+      "text": "A creator coin belongs to a profile: one per account, with the username as its ticker. A content coin is made for a single post and is backed by the creator's coin. A trend coin is a lightweight coin for a trending topic or meme, with very low fees and no creator share."
+    },
+    {
+      "title": "Supply and who gets it",
+      "text": "Every Zora coin has a fixed supply of 1 billion. For a creator coin, half goes into the trading pool and half goes to the creator, released bit by bit over 5 years. For a content coin, 990 million go into the pool and 10 million go to the creator at launch. A trend coin puts all 1 billion into the pool."
+    },
+    {
+      "title": "How trading works",
+      "text": "Each coin trades in its own Uniswap v4 pool against a backing currency. There is no order book: the pool sets the price. In the first 10 seconds after a coin is made, a \"sniper tax\" starts at 99% and falls to the normal fee, to stop bots from buying everything at launch."
+    },
+    {
+      "title": "Where the 1% fee goes",
+      "text": "Creator and content coins pay a 1% fee on trades. 20% of the fee is kept as permanent liquidity in the pool. Of the whole fee, 50% goes to the creator, 20% to the app the coin was made on, 4% to the app the trade came through, 1% to Doppler and 5% to the Zora protocol. Rewards are paid in ZORA. Trend coins charge 0.01%, all to the protocol."
+    },
+    {
+      "title": "The risks",
+      "text": "A coin's price depends only on what people will pay for it, and attention moves fast, so prices can fall as quickly as they rise. A creator coin's creator also receives half the supply over 5 years and can sell it. Buying a creator's coin is not the same as supporting them for free: you can lose what you put in. Only use money you can afford to lose."
+    }
+  ]
+}

@@ -8,10 +8,22 @@
   var KEY = 'web3toys.academy.v1';
   var LOCK_MINUTES = 10;
 
-  // Shown only when vetted and the sponsorship has not ended yet.
+  // Shown when vetted and either our own explainer (editorial: true, not
+  // sponsored) or paid for and the sponsorship has not ended yet.
   function visible(course, today) {
     today = today || new Date().toISOString().slice(0, 10);
-    return Boolean(course && course.vetted === true && course.sponsored_until && course.sponsored_until >= today);
+    return Boolean(course && course.vetted === true && (course.editorial === true || (course.sponsored_until && course.sponsored_until >= today)));
+  }
+
+  // The tag a passed course earns: "Lumen Protocol Pro" for sponsored
+  // courses, or the course's own badge (like "Pump.fun Explained").
+  function badge(course) {
+    return (course && course.badge) || ((course && course.name) + ' Pro');
+  }
+
+  // "Sponsored" or "Not sponsored" on cards and course pages.
+  function label(course) {
+    return course && course.editorial === true ? 'Not sponsored' : 'Sponsored';
   }
 
   function filterCourses(courses, chain, category) {
@@ -65,5 +77,5 @@
     });
   }
 
-  return { visible: visible, filterCourses: filterCourses, load: load, save: save, entry: entry, allSeen: allSeen, lock: lock, msLeft: msLeft, draw: draw, LOCK_MINUTES: LOCK_MINUTES };
+  return {badge: badge, label: label,  visible: visible, filterCourses: filterCourses, load: load, save: save, entry: entry, allSeen: allSeen, lock: lock, msLeft: msLeft, draw: draw, LOCK_MINUTES: LOCK_MINUTES };
 });

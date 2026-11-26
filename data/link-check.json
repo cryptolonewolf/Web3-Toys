@@ -102,8 +102,60 @@
  ],
  "links": [
   [
+   "https://clanker.gitbook.io/documentation/resources/faq",
+   "/data/academy/clanker.json"
+  ],
+  [
+   "https://clanker.gitbook.io/documentation/safety/clanker.world-warning-tags",
+   "/data/academy/clanker.json"
+  ],
+  [
+   "https://clanker.gitbook.io/documentation/tokens/creator-rewards-and-fees",
+   "/data/academy/clanker.json"
+  ],
+  [
+   "https://clanker.gitbook.io/documentation/tokens/token-deployments",
+   "/data/academy/clanker.json"
+  ],
+  [
+   "https://clanker.gitbook.io/documentation/tokens/token-deployments/farcaster-bot-deployments",
+   "/data/academy/clanker.json"
+  ],
+  [
    "https://discord.gg/",
    "/data/business/pages.json"
+  ],
+  [
+   "https://docs.raydium.io/products/launchlab",
+   "/data/academy/launchlab.json"
+  ],
+  [
+   "https://docs.raydium.io/products/launchlab/creator-fees",
+   "/data/academy/launchlab.json"
+  ],
+  [
+   "https://docs.raydium.io/products/launchlab/overview",
+   "/data/academy/launchlab.json"
+  ],
+  [
+   "https://docs.raydium.io/products/launchlab/platforms",
+   "/data/academy/launchlab.json"
+  ],
+  [
+   "https://docs.raydium.io/user-flows/launch-token-launchlab",
+   "/data/academy/launchlab.json"
+  ],
+  [
+   "https://docs.zora.co/coins",
+   "/data/academy/zora.json"
+  ],
+  [
+   "https://docs.zora.co/coins/contracts/creating-a-coin",
+   "/data/academy/zora.json"
+  ],
+  [
+   "https://docs.zora.co/coins/contracts/rewards",
+   "/data/academy/zora.json"
   ],
   [
    "https://en.wikipedia.org/w/index.php?search=Adam+Back",
@@ -362,8 +414,44 @@
    "/data/hacks.json"
   ],
   [
+   "https://four-meme.gitbook.io/four.meme/guide/how-it-works",
+   "/data/academy/fourmeme.json"
+  ],
+  [
+   "https://four-meme.gitbook.io/four.meme/guide/introducing-tax-tokens-on-four.meme",
+   "/data/academy/fourmeme.json"
+  ],
+  [
+   "https://four.meme",
+   "/data/academy/fourmeme.json"
+  ],
+  [
    "https://github.com/",
    "/data/business/pages.json"
+  ],
+  [
+   "https://pump.fun",
+   "/data/academy/pumpfun.json"
+  ],
+  [
+   "https://pump.fun/docs/bonding-curve",
+   "/data/academy/pumpfun.json"
+  ],
+  [
+   "https://pump.fun/docs/create-coin",
+   "/data/academy/pumpfun.json"
+  ],
+  [
+   "https://pump.fun/docs/fees",
+   "/data/academy/pumpfun.json"
+  ],
+  [
+   "https://pump.fun/docs/terms-and-conditions",
+   "/data/academy/pumpfun.json"
+  ],
+  [
+   "https://raydium.io/launchpad/",
+   "/data/academy/launchlab.json"
   ],
   [
    "https://rekt.news/bnb-bridge-rekt/",
@@ -394,6 +482,10 @@
    "/data/business/pages.json"
   ],
   [
+   "https://www.clanker.world",
+   "/data/academy/clanker.json"
+  ],
+  [
    "https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom",
    "/data/hacks.json"
   ],
@@ -420,6 +512,10 @@
   [
    "https://www.youtube.com/",
    "/data/business/pages.json"
+  ],
+  [
+   "https://zora.co",
+   "/data/academy/zora.json"
   ]
  ]
 }

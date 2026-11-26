@@ -1,0 +1,185 @@
+{
+  "_help": "The Clanker Project Quest questions (private: never served whole with answers). 10 are drawn at random; 80% passes.",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which chain does Clanker launch on by default?",
+      "options": [
+        "Base",
+        "Solana",
+        "Bitcoin",
+        "Polygon"
+      ],
+      "answer": "Base",
+      "explain": "The bot deploys on Base unless you name another chain."
+    },
+    {
+      "id": "q2",
+      "question": "How can you launch a token with Clanker?",
+      "options": [
+        "By tagging its bot in a post on X or Farcaster",
+        "Only by emailing the team",
+        "Only by phone",
+        "Only in person"
+      ],
+      "answer": "By tagging its bot in a post on X or Farcaster",
+      "explain": "You can also use clanker.world or the API."
+    },
+    {
+      "id": "q3",
+      "question": "Who pays the gas for a bot launch?",
+      "options": [
+        "Clanker",
+        "The first buyer",
+        "The person tagged",
+        "Nobody, it is free forever"
+      ],
+      "answer": "Clanker",
+      "explain": "Clanker pays the gas for server-paid launches."
+    },
+    {
+      "id": "q4",
+      "question": "How many free bot launches does an account get per day?",
+      "options": [
+        "5",
+        "1",
+        "100",
+        "Unlimited"
+      ],
+      "answer": "5",
+      "explain": "Each account gets 5 server-paid launches per UTC day."
+    },
+    {
+      "id": "q5",
+      "question": "Which account can use the bot?",
+      "options": [
+        "At least 24 hours old with at least 10 followers",
+        "Any brand new account",
+        "Only verified accounts",
+        "Only accounts with 10,000 followers"
+      ],
+      "answer": "At least 24 hours old with at least 10 followers",
+      "explain": "Both rules apply on X and on Farcaster."
+    },
+    {
+      "id": "q6",
+      "question": "What is the supply of every Clanker token?",
+      "options": [
+        "1 billion",
+        "21 million",
+        "1 million",
+        "It changes every day"
+      ],
+      "answer": "1 billion",
+      "explain": "Every v5 token has a total supply of 1 billion."
+    },
+    {
+      "id": "q7",
+      "question": "Where does the supply go at launch?",
+      "options": [
+        "All of it into a Uniswap v4 pool",
+        "Half to the creator",
+        "To an exchange",
+        "To Clanker's team"
+      ],
+      "answer": "All of it into a Uniswap v4 pool",
+      "explain": "The full supply goes into the pool."
+    },
+    {
+      "id": "q8",
+      "question": "Can the launch liquidity be removed?",
+      "options": [
+        "No, never",
+        "Yes, by the creator",
+        "Yes, after a week",
+        "Yes, by Clanker"
+      ],
+      "answer": "No, never",
+      "explain": "The docs say the liquidity can never be removed."
+    },
+    {
+      "id": "q9",
+      "question": "What range can the buy and sell tax be set in?",
+      "options": [
+        "1% to 10%",
+        "0% to 50%",
+        "20% to 30%",
+        "Exactly 3%"
+      ],
+      "answer": "1% to 10%",
+      "explain": "The creator sets each rate between 1% and 10%."
+    },
+    {
+      "id": "q10",
+      "question": "What tax does a bot launch use if you do not ask for one?",
+      "options": [
+        "1% each way",
+        "10% each way",
+        "0%",
+        "5% buy, 0% sell"
+      ],
+      "answer": "1% each way",
+      "explain": "Bot launches default to a 1% buy and sell tax."
+    },
+    {
+      "id": "q11",
+      "question": "How much does Clanker take from a trade's tax?",
+      "options": [
+        "The larger of 10% of the tax and 0.5% of the trade, at most 1% of the trade",
+        "All of it",
+        "Nothing",
+        "Exactly half"
+      ],
+      "answer": "The larger of 10% of the tax and 0.5% of the trade, at most 1% of the trade",
+      "explain": "The rest of the tax is the creator's share."
+    },
+    {
+      "id": "q12",
+      "question": "A token has a 5% tax. Someone sells for 1,000 USDC. How much is Clanker's fee?",
+      "options": [
+        "5 USDC",
+        "50 USDC",
+        "0.5 USDC",
+        "45 USDC"
+      ],
+      "answer": "5 USDC",
+      "explain": "The tax is 50 USDC; both rules give 5 USDC, and the creator side gets 45."
+    },
+    {
+      "id": "q13",
+      "question": "In what are holder dividends paid?",
+      "options": [
+        "The pair token, like ETH or USDC",
+        "Gift cards",
+        "The token's own supply only",
+        "Points with no value"
+      ],
+      "answer": "The pair token, like ETH or USDC",
+      "explain": "Rewards and dividends are paid in the pair token."
+    },
+    {
+      "id": "q14",
+      "question": "What does the sniper fee do?",
+      "options": [
+        "Charges trades in the first 20 seconds up to 99%, falling to the normal tax",
+        "Blocks all sales for a day",
+        "Pays snipers a bonus",
+        "Locks the price"
+      ],
+      "answer": "Charges trades in the first 20 seconds up to 99%, falling to the normal tax",
+      "explain": "It discourages bots buying at launch; the fee goes to Clanker."
+    },
+    {
+      "id": "q15",
+      "question": "A Clanker token has no warning tags. Is it safe?",
+      "options": [
+        "Not necessarily: tags are automated checks",
+        "Yes, always",
+        "Yes, Clanker guarantees it",
+        "Only if the price is going up"
+      ],
+      "answer": "Not necessarily: tags are automated checks",
+      "explain": "Clanker says a token without tags is not guaranteed to be safe."
+    }
+  ]
+}

@@ -5,6 +5,31 @@
       "id": "lumen",
       "title": "Lumen Protocol Pro",
       "code": "M1"
+    },
+    {
+      "id": "pumpfun",
+      "title": "Pump.fun Explained",
+      "code": "P1"
+    },
+    {
+      "id": "zora",
+      "title": "Zora Explained",
+      "code": "Z1"
+    },
+    {
+      "id": "clanker",
+      "title": "Clanker Explained",
+      "code": "C1"
+    },
+    {
+      "id": "fourmeme",
+      "title": "Four.meme Explained",
+      "code": "F1"
+    },
+    {
+      "id": "launchlab",
+      "title": "LaunchLab Explained",
+      "code": "R1"
     }
   ]
 }

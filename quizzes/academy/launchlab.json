@@ -1,0 +1,185 @@
+{
+  "_help": "The Raydium LaunchLab Project Quest questions (private: never served whole with answers). 10 are drawn at random; 80% passes.",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which blockchain is LaunchLab on?",
+      "options": [
+        "Solana",
+        "Ethereum",
+        "Bitcoin",
+        "BNB Chain"
+      ],
+      "answer": "Solana",
+      "explain": "LaunchLab is Raydium's token launch program on Solana."
+    },
+    {
+      "id": "q2",
+      "question": "Who runs LaunchLab?",
+      "options": [
+        "Raydium",
+        "Binance",
+        "A bank",
+        "Coinbase"
+      ],
+      "answer": "Raydium",
+      "explain": "LaunchLab is Raydium's program."
+    },
+    {
+      "id": "q3",
+      "question": "Where does a token start on LaunchLab?",
+      "options": [
+        "On a bonding curve",
+        "On an exchange order book",
+        "In a bank",
+        "In a presale"
+      ],
+      "answer": "On a bonding curve",
+      "explain": "Buyers trade against the curve until it graduates."
+    },
+    {
+      "id": "q4",
+      "question": "What did teams need before LaunchLab to launch on Raydium?",
+      "options": [
+        "Their own SOL or USDC for both sides of the pool",
+        "Nothing",
+        "A licence",
+        "A million followers"
+      ],
+      "answer": "Their own SOL or USDC for both sides of the pool",
+      "explain": "That favoured teams with money."
+    },
+    {
+      "id": "q5",
+      "question": "What is the \"quote\" token?",
+      "options": [
+        "What buyers pay with, like SOL or USDC",
+        "The new token",
+        "A price prediction",
+        "A fee"
+      ],
+      "answer": "What buyers pay with, like SOL or USDC",
+      "explain": "The curve is priced in a quote token, usually SOL or USDC."
+    },
+    {
+      "id": "q6",
+      "question": "What happens to the price as more is bought on the curve?",
+      "options": [
+        "It goes up",
+        "It goes down",
+        "It stays fixed",
+        "It resets each hour"
+      ],
+      "answer": "It goes up",
+      "explain": "The curve's formula raises the price as supply is bought."
+    },
+    {
+      "id": "q7",
+      "question": "What triggers graduation?",
+      "options": [
+        "The curve collecting enough to match a real pool",
+        "A vote by holders",
+        "A date set by Raydium",
+        "The creator pressing a button"
+      ],
+      "answer": "The curve collecting enough to match a real pool",
+      "explain": "Once the funding threshold is reached, the token graduates."
+    },
+    {
+      "id": "q8",
+      "question": "What is the new pool seeded with at graduation?",
+      "options": [
+        "The curve's remaining tokens and the collected SOL or USDC",
+        "Raydium's own money",
+        "Nothing",
+        "The creator's savings"
+      ],
+      "answer": "The curve's remaining tokens and the collected SOL or USDC",
+      "explain": "The program creates a Raydium pool with both."
+    },
+    {
+      "id": "q9",
+      "question": "Where does trading happen after graduation?",
+      "options": [
+        "In a normal Raydium pool",
+        "Only on the curve",
+        "Nowhere",
+        "Only by private deals"
+      ],
+      "answer": "In a normal Raydium pool",
+      "explain": "Trading moves to the Raydium pool automatically."
+    },
+    {
+      "id": "q10",
+      "question": "What is a \"platform\" on LaunchLab?",
+      "options": [
+        "A third-party launchpad built on LaunchLab",
+        "A railway station",
+        "A Raydium employee",
+        "A type of wallet"
+      ],
+      "answer": "A third-party launchpad built on LaunchLab",
+      "explain": "Platforms add their own brand and fees on top of the same program."
+    },
+    {
+      "id": "q11",
+      "question": "Can different LaunchLab platforms charge different fees?",
+      "options": [
+        "Yes, each platform sets its own",
+        "No, all fees are the same",
+        "No, there are no fees",
+        "Only on Sundays"
+      ],
+      "answer": "Yes, each platform sets its own",
+      "explain": "Each platform can charge its own fee."
+    },
+    {
+      "id": "q12",
+      "question": "In what is the creator fee paid before graduation?",
+      "options": [
+        "The quote token, like SOL or USDC",
+        "The new token only",
+        "Points",
+        "Gift cards"
+      ],
+      "answer": "The quote token, like SOL or USDC",
+      "explain": "The creator fee is counted in the quote token."
+    },
+    {
+      "id": "q13",
+      "question": "Why is it risky if a token's mint authority is still on?",
+      "options": [
+        "More tokens can be made, pushing the price down",
+        "The token becomes free",
+        "It cannot be traded",
+        "Raydium owns it"
+      ],
+      "answer": "More tokens can be made, pushing the price down",
+      "explain": "Raydium's guide says to switch it off before launch."
+    },
+    {
+      "id": "q14",
+      "question": "What scam does Raydium's launch guide warn about?",
+      "options": [
+        "A fake quote token",
+        "A fake Raydium employee calling you",
+        "Free SOL giveaways",
+        "None"
+      ],
+      "answer": "A fake quote token",
+      "explain": "Check that the token you pay with is the real one."
+    },
+    {
+      "id": "q15",
+      "question": "Which is the safest habit with a new LaunchLab token?",
+      "options": [
+        "Check its setup and only use money you can lose",
+        "Buy before it graduates no matter what",
+        "Trust a rising price",
+        "Send funds to whoever messages you"
+      ],
+      "answer": "Check its setup and only use money you can lose",
+      "explain": "New tokens are risky; checks reduce, but never remove, the risk."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "_help": "A Project Quest that nobody paid for: our own explainer of how a launchpad works (editorial: true, labelled Not sponsored). Facts only from the platform's own docs (sources, read on checked). vetted: false keeps it a draft that opens only with ?draft=1; set true to list it. Questions and answers live privately in quizzes/academy/launchlab.json.",
+  "id": "launchlab",
+  "name": "Raydium LaunchLab",
+  "review": true,
+  "editorial": true,
+  "badge": "LaunchLab Explained",
+  "tagline": "How Raydium's launch program on Solana works, and the launchpads built on top of it.",
+  "logo": "assets/academy/launchlab/logo.svg",
+  "colors": {
+    "primary": "#231C4A",
+    "accent": "#A88BFF",
+    "text": "#FFFFFF"
+  },
+  "x": "",
+  "website": "https://raydium.io/launchpad/",
+  "chain": "Solana",
+  "category": "Launchpads",
+  "minutes": 5,
+  "vetted": false,
+  "checked": "2026-11-26",
+  "sources": [
+    "https://docs.raydium.io/products/launchlab",
+    "https://docs.raydium.io/products/launchlab/overview",
+    "https://docs.raydium.io/products/launchlab/platforms",
+    "https://docs.raydium.io/products/launchlab/creator-fees",
+    "https://docs.raydium.io/user-flows/launch-token-launchlab"
+  ],
+  "lessons": [
+    {
+      "title": "What is LaunchLab?",
+      "text": "LaunchLab is Raydium's program for launching tokens on Solana. A token starts on a bonding curve, and once enough has been raised it moves into a normal Raydium trading pool. It is also the engine behind other launchpads: they plug into LaunchLab and add their own brand."
+    },
+    {
+      "title": "The problem it solves",
+      "text": "Before LaunchLab, launching a token on Raydium meant the team had to put in both sides of the pool themselves, including their own SOL or USDC. That favoured teams with money. With a bonding curve, buyers fund the pool as they buy, so no starting liquidity is needed."
+    },
+    {
+      "title": "Trading on the curve",
+      "text": "Buyers send SOL or USDC (the \"quote\" token) to the curve and get the new token at a price set by the curve's formula. The more that is bought, the higher the price. Before graduation, all trading happens against this curve."
+    },
+    {
+      "title": "Graduation",
+      "text": "When the curve has collected enough to match a real pool, it graduates: the program creates a Raydium pool seeded with the curve's remaining tokens and the collected SOL or USDC, and trading moves there automatically."
+    },
+    {
+      "title": "Platforms and fees",
+      "text": "A platform is a third-party launchpad built on LaunchLab. Each one can use its own brand, charge its own fee and set what happens at graduation, while every token still runs on the same LaunchLab program. Creators can earn a creator fee on trades before graduation, and possibly after it in the Raydium pool, at rates the platform sets."
+    },
+    {
+      "title": "What to check",
+      "text": "Raydium's own launch guide warns about tokens whose \"mint authority\" was not switched off: someone could then make more tokens and push the price down. It also warns about scams using a fake quote token. Different platforms on LaunchLab charge different fees. Check before you buy, and only use money you can afford to lose."
+    }
+  ]
+}

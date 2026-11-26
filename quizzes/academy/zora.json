@@ -1,0 +1,185 @@
+{
+  "_help": "The Zora Project Quest questions (private: never served whole with answers). 10 are drawn at random; 80% passes.",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which chain do Zora coins live on?",
+      "options": [
+        "Base",
+        "Solana",
+        "Bitcoin",
+        "BNB Chain"
+      ],
+      "answer": "Base",
+      "explain": "Zora's coin factory is deployed on Base."
+    },
+    {
+      "id": "q2",
+      "question": "How many creator coins can one profile have?",
+      "options": [
+        "One",
+        "Ten",
+        "As many as it likes",
+        "None"
+      ],
+      "answer": "One",
+      "explain": "Each profile gets a single creator coin, with the username as its ticker."
+    },
+    {
+      "id": "q3",
+      "question": "What is a content coin made for?",
+      "options": [
+        "A single post",
+        "A whole blockchain",
+        "A company's shares",
+        "A bank account"
+      ],
+      "answer": "A single post",
+      "explain": "Every post can become its own content coin."
+    },
+    {
+      "id": "q4",
+      "question": "What is a content coin backed by?",
+      "options": [
+        "The creator's coin",
+        "US dollars in a bank",
+        "Gold",
+        "Nothing at all"
+      ],
+      "answer": "The creator's coin",
+      "explain": "Content coins use the creator's coin as their backing currency."
+    },
+    {
+      "id": "q5",
+      "question": "What is the supply of every Zora coin?",
+      "options": [
+        "1 billion",
+        "21 million",
+        "100",
+        "Unlimited"
+      ],
+      "answer": "1 billion",
+      "explain": "Every Zora coin has a fixed supply of 1 billion."
+    },
+    {
+      "id": "q6",
+      "question": "How much of a creator coin goes to the creator?",
+      "options": [
+        "Half, released over 5 years",
+        "All of it at once",
+        "None",
+        "1%"
+      ],
+      "answer": "Half, released over 5 years",
+      "explain": "500 million go to the creator, vesting over 5 years; 500 million go into the pool."
+    },
+    {
+      "id": "q7",
+      "question": "How many tokens does a content coin's creator get at launch?",
+      "options": [
+        "10 million",
+        "500 million",
+        "1 billion",
+        "None"
+      ],
+      "answer": "10 million",
+      "explain": "Content coins give 10 million tokens to the creator at launch; 990 million go into the pool."
+    },
+    {
+      "id": "q8",
+      "question": "How much of a trend coin goes to a creator?",
+      "options": [
+        "None: all 1 billion go into the pool",
+        "Half",
+        "10 million",
+        "All of it"
+      ],
+      "answer": "None: all 1 billion go into the pool",
+      "explain": "Trend coins have no creator allocation."
+    },
+    {
+      "id": "q9",
+      "question": "Where does a Zora coin trade?",
+      "options": [
+        "In its own Uniswap v4 pool",
+        "On an order book",
+        "Only by private deals",
+        "On a bank app"
+      ],
+      "answer": "In its own Uniswap v4 pool",
+      "explain": "Each coin has a dedicated Uniswap v4 pool with a custom hook."
+    },
+    {
+      "id": "q10",
+      "question": "What is the \"sniper tax\"?",
+      "options": [
+        "A launch fee that starts at 99% and falls over 10 seconds",
+        "A tax paid to the government",
+        "A fee for selling at a loss",
+        "A monthly fee"
+      ],
+      "answer": "A launch fee that starts at 99% and falls over 10 seconds",
+      "explain": "It stops bots from buying everything the moment a coin is made."
+    },
+    {
+      "id": "q11",
+      "question": "What is the normal trading fee on creator and content coins?",
+      "options": [
+        "1%",
+        "0.01%",
+        "10%",
+        "99%"
+      ],
+      "answer": "1%",
+      "explain": "After the first 10 seconds, creator and content coins pay 1%."
+    },
+    {
+      "id": "q12",
+      "question": "What share of the whole fee goes to the creator?",
+      "options": [
+        "50%",
+        "5%",
+        "20%",
+        "100%"
+      ],
+      "answer": "50%",
+      "explain": "Of the 1% fee, 50% goes to the creator."
+    },
+    {
+      "id": "q13",
+      "question": "What happens to 20% of the fee?",
+      "options": [
+        "It stays in the pool as permanent liquidity",
+        "It is paid to the first buyer",
+        "It is refunded",
+        "It is burned in ETH"
+      ],
+      "answer": "It stays in the pool as permanent liquidity",
+      "explain": "20% of fees become liquidity positions that stay in the pool."
+    },
+    {
+      "id": "q14",
+      "question": "Rewards from trades are paid in which token?",
+      "options": [
+        "ZORA",
+        "BTC",
+        "The coin itself",
+        "Gold"
+      ],
+      "answer": "ZORA",
+      "explain": "Fees are swapped so all rewards are paid in ZORA."
+    },
+    {
+      "id": "q15",
+      "question": "Why can buying a creator coin lose you money?",
+      "options": [
+        "Its price depends only on what others will pay",
+        "It is a bank deposit",
+        "Zora guarantees the price",
+        "It cannot be sold"
+      ],
+      "answer": "Its price depends only on what others will pay",
+      "explain": "Attention moves fast, and the creator can also sell the half they receive over time."
+    }
+  ]
+}

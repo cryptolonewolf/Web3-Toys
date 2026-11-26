@@ -42,12 +42,12 @@
     var done = progress.certificates['academy:' + c.id];
     return '<li><a class="card ac-card" href="course/?id=' + encodeURIComponent(c.id) + '" style="--p:' + esc(c.colors.primary) + ';--a:' + esc(c.colors.accent) + ';--t:' + esc(c.colors.text) + '">' +
       '<div class="ac-card-top"><img class="ac-logo" src="../' + esc(c.logo) + '" alt="" width="56" height="56" />' +
-      '<span class="ac-sponsored">Sponsored</span>' + (done ? '<span class="ac-done" title="Passed">✓</span>' : '') + '</div>' +
+      '<span class="ac-sponsored' + (c.editorial ? ' is-editorial' : '') + '">' + Academy.label(c) + '</span>' + (done ? '<span class="ac-done" title="Passed">✓</span>' : '') + '</div>' +
       '<div class="ac-card-body"><h2 class="title-sm">' + esc(c.name) + '</h2>' +
       (c.tagline ? '<p class="small-print">' + esc(c.tagline) + '</p>' : '') +
       '<div class="chips"><span class="chip is-white">' + c.minutes + ' min</span><span class="chip is-white">' + c.lessons.length + ' lessons</span>' +
       '<span class="chip is-white">' + esc(c.chain) + '</span><span class="chip is-white">' + esc(c.category) + '</span></div>' +
-      '<p class="ac-pro-preview">Earn: <span class="pro-tag" style="--p:' + esc(c.colors.primary) + ';--a:' + esc(c.colors.accent) + '">' + esc(c.name) + ' Pro</span></p>' +
+      '<p class="ac-pro-preview">Earn: <span class="pro-tag" style="--p:' + esc(c.colors.primary) + ';--a:' + esc(c.colors.accent) + '">' + esc(Academy.badge(c)) + '</span></p>' +
       '</div></a></li>';
   }
 
@@ -56,7 +56,7 @@
     app.innerHTML =
       '<section class="tool-head stack stack--tight"><h1 class="tool-title">Project Quests</h1>' +
       '<p class="text text--ink">Pick a real web3 project, learn how it works in 5 minutes, then beat the quiz to unlock its Pro badge and a certificate you can share.</p>' +
-      '<p class="tool-disclaimer">Project Quests are sponsored by the projects. web3.toys does not endorse any token. Not financial advice.</p></section>' +
+      '<p class="tool-disclaimer">Sponsored Project Quests are paid for by the project. Ones marked Not sponsored are our own explainers: nobody paid for them. web3.toys does not endorse any token. Not financial advice.</p></section>' +
       (courses.length ? '<div class="ac-filters">' + chips('Chain', 'chain', chain) + chips('Category', 'category', category) + '</div>' : '') +
       (list.length ? '<ul class="ac-grid">' + list.map(card).join('') + '</ul>' : '<p class="card text">No quests match. Try All.</p>') +
       '<a class="card ac-list" href="list-your-project/"><span class="title-sm">Run a web3 project?</span><span class="text">Turn it into a Quest players love. See how it works →</span></a>';

@@ -2,11 +2,46 @@
  "_help": "Made by tools/review-index.mjs from every \"review\": true in data/. Do not edit by hand.",
  "items": [
   {
+   "file": "data/academy/clanker.json",
+   "item": "(whole file)",
+   "label": "Clanker",
+   "note": "A Project Quest that nobody paid for: our own explainer of how a launchpad works (editorial: true, labelled Not sponsored). Facts only from the platform's own docs (sources, read on checked). vetted: ",
+   "hash": "7fd4c23dcf7b"
+  },
+  {
+   "file": "data/academy/fourmeme.json",
+   "item": "(whole file)",
+   "label": "Four.meme",
+   "note": "A Project Quest that nobody paid for: our own explainer of how a launchpad works (editorial: true, labelled Not sponsored). Facts only from the platform's own docs (sources, read on checked). vetted: ",
+   "hash": "df91fb18140d"
+  },
+  {
+   "file": "data/academy/launchlab.json",
+   "item": "(whole file)",
+   "label": "Raydium LaunchLab",
+   "note": "A Project Quest that nobody paid for: our own explainer of how a launchpad works (editorial: true, labelled Not sponsored). Facts only from the platform's own docs (sources, read on checked). vetted: ",
+   "hash": "fd1a7a2aefd8"
+  },
+  {
    "file": "data/academy/listing.json",
    "item": "(whole file)",
    "label": "Turn your product into a Quest.",
    "note": "Words for the List your Quest page (academy/list-your-project/, js/academy-list.js, built with js/biz-kit.js). Packages and prices: data/work.json (points) and data/products.json (course-4, course-6, ",
    "hash": "587eb5bf697c"
+  },
+  {
+   "file": "data/academy/pumpfun.json",
+   "item": "(whole file)",
+   "label": "Pump.fun",
+   "note": "A Project Quest that nobody paid for: our own explainer of how a launchpad works (editorial: true, labelled Not sponsored). Facts only from the platform's own docs (sources, read on checked). vetted: ",
+   "hash": "cc243b1aafdb"
+  },
+  {
+   "file": "data/academy/zora.json",
+   "item": "(whole file)",
+   "label": "Zora",
+   "note": "A Project Quest that nobody paid for: our own explainer of how a launchpad works (editorial: true, labelled Not sponsored). Facts only from the platform's own docs (sources, read on checked). vetted: ",
+   "hash": "3047b32d9f80"
   },
   {
    "file": "data/business/ad_slots.json",

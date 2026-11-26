@@ -1,0 +1,54 @@
+{
+  "_help": "A Project Quest that nobody paid for: our own explainer of how a launchpad works (editorial: true, labelled Not sponsored). Facts only from the platform's own docs (sources, read on checked). vetted: false keeps it a draft that opens only with ?draft=1; set true to list it. Questions and answers live privately in quizzes/academy/pumpfun.json.",
+  "id": "pumpfun",
+  "name": "Pump.fun",
+  "review": true,
+  "editorial": true,
+  "badge": "Pump.fun Explained",
+  "tagline": "How the Solana memecoin launchpad works: the bonding curve, graduation, fees and the risks.",
+  "logo": "assets/academy/pumpfun/logo.svg",
+  "colors": {
+    "primary": "#0E3B2E",
+    "accent": "#7CFFB2",
+    "text": "#FFFFFF"
+  },
+  "x": "",
+  "website": "https://pump.fun",
+  "chain": "Solana",
+  "category": "Launchpads",
+  "minutes": 5,
+  "vetted": false,
+  "checked": "2026-11-26",
+  "sources": [
+    "https://pump.fun/docs/create-coin",
+    "https://pump.fun/docs/bonding-curve",
+    "https://pump.fun/docs/fees",
+    "https://pump.fun/docs/terms-and-conditions"
+  ],
+  "lessons": [
+    {
+      "title": "What is Pump.fun?",
+      "text": "Pump.fun is a memecoin launchpad on Solana. Anyone can launch a coin in under a minute. There is no liquidity to seed, no presale and no team allocation: the coin can be traded from the first second. You must be 18 or older to use it."
+    },
+    {
+      "title": "Making a coin",
+      "text": "You connect a Solana wallet (or sign in with email and get a wallet made for you), then pick a name, a ticker, a short description and a picture, and sign one transaction. Pump.fun charges no platform fee to create a coin: you pay only the Solana network fee and a small deposit the network needs. The name, ticker and picture can never be changed afterwards."
+    },
+    {
+      "title": "The bonding curve",
+      "text": "Every new coin starts on a bonding curve: a fixed formula that sets the price from the coin's reserves, with no order book and no market makers. Every buy moves the price up and every sell moves it down, and bigger trades get a worse price. Market cap on Pump.fun is the price times 1 billion tokens."
+    },
+    {
+      "title": "Graduation to PumpSwap",
+      "text": "When a coin's market cap on the curve reaches the graduation threshold, the curve closes and all its liquidity moves to a pool on PumpSwap, automatically and for good. Pump.fun charges 0.015 SOL for this. The new pool belongs to the protocol: Pump.fun does not add to it or take liquidity out afterwards."
+    },
+    {
+      "title": "Who gets the fees",
+      "text": "On the bonding curve every trade pays 1.25%: 0.30% to the coin's creator and 0.95% to the platform. After graduation, PumpSwap fees depend on the coin's market cap. Fees are always paid in what the coin is traded against (like SOL or USDC), never in the coin itself. A creator can choose to send their share to holders or to a charity instead."
+    },
+    {
+      "title": "The risks",
+      "text": "Because anyone can launch a coin in a minute, there are a huge number of them. Many are jokes and some are scams. Pump.fun's own terms warn that a coin may be a scam or may lose all of its value. A rising price is not a reason to buy, early buyers can sell to late ones, and you should only ever use money you can afford to lose. Never share your recovery phrase with anyone."
+    }
+  ]
+}

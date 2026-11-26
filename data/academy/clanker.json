@@ -1,0 +1,55 @@
+{
+  "_help": "A Project Quest that nobody paid for: our own explainer of how a launchpad works (editorial: true, labelled Not sponsored). Facts only from the platform's own docs (sources, read on checked). vetted: false keeps it a draft that opens only with ?draft=1; set true to list it. Questions and answers live privately in quizzes/academy/clanker.json.",
+  "id": "clanker",
+  "name": "Clanker",
+  "review": true,
+  "editorial": true,
+  "badge": "Clanker Explained",
+  "tagline": "How Clanker launches tokens from a post on X or Farcaster: supply, taxes, fees and warning tags.",
+  "logo": "assets/academy/clanker/logo.svg",
+  "colors": {
+    "primary": "#2E2258",
+    "accent": "#C9B6FF",
+    "text": "#FFFFFF"
+  },
+  "x": "",
+  "website": "https://www.clanker.world",
+  "chain": "Base",
+  "category": "Launchpads",
+  "minutes": 5,
+  "vetted": false,
+  "checked": "2026-11-26",
+  "sources": [
+    "https://clanker.gitbook.io/documentation/tokens/token-deployments",
+    "https://clanker.gitbook.io/documentation/tokens/creator-rewards-and-fees",
+    "https://clanker.gitbook.io/documentation/tokens/token-deployments/farcaster-bot-deployments",
+    "https://clanker.gitbook.io/documentation/safety/clanker.world-warning-tags",
+    "https://clanker.gitbook.io/documentation/resources/faq"
+  ],
+  "lessons": [
+    {
+      "title": "What is Clanker?",
+      "text": "Clanker is a tool for launching tokens. You can launch one from the clanker.world website, through its API, or just by tagging the Clanker bot in a post on X or Farcaster. It runs on Base by default, and also on a few other chains like BNB Chain and Monad."
+    },
+    {
+      "title": "Launching from a post",
+      "text": "Tag @clanker_world on X or @clanker on Farcaster with a name and a ticker, and the bot replies with the new token's page. Clanker pays the gas. Each account gets 5 of these free launches a day, and the account must be at least 24 hours old with at least 10 followers. A bot launch has no presale."
+    },
+    {
+      "title": "Supply and liquidity",
+      "text": "Every Clanker token has a supply of 1 billion. The whole supply goes into a Uniswap v4 pool, paired with the chain's native coin, a stablecoin or another supported token. The liquidity can never be removed."
+    },
+    {
+      "title": "Buy and sell taxes",
+      "text": "Instead of a normal pool fee, every trade pays a buy tax or a sell tax. The creator picks each rate between 1% and 10% (a bot launch is 1% unless you ask for more). Clanker takes the larger of 10% of the tax and 0.5% of the trade, but at most 1% of the trade. The rest goes to the creator's side."
+    },
+    {
+      "title": "Where the creator's share goes",
+      "text": "The creator can keep their share or send part of it to holders as dividends (holders above a minimum balance get paid in ETH or USDC), to burning the token, or to an integrator. If the sniper fee is on, trades in the first 20 seconds pay a fee that starts at 99% and falls to the normal tax; that goes to Clanker."
+    },
+    {
+      "title": "Warning tags and the risks",
+      "text": "clanker.world adds warning tags like UNUSUAL_TICK or UNUSUAL_PAIR_ADDRESS when a launch does not look standard. Clanker itself says a token without tags is not guaranteed to be safe. Anyone can launch a token by writing one post, so most tokens are experiments or jokes. Check who made it, and only use money you can afford to lose."
+    }
+  ]
+}

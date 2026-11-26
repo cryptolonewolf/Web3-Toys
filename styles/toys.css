@@ -7801,3 +7801,8 @@ body:is([data-page="launch-your-toy"], [data-page="test-your-product"], [data-pa
 .aff-list .small-print { grid-column: 1 / -1; margin: 0; }
 .aff-wallet summary, .aff-wallet + details summary { cursor: pointer; }
 .cm-earn { margin: 0; padding: 10px 12px; font-weight: 800; background: var(--mint-tint); border: 2px solid var(--ink); border-radius: 12px; }
+/* Project Quests that nobody paid for (our own explainers). */
+.ac-sponsored.is-editorial { background: var(--mint-tint); }
+.ac-draft { font-weight: 800; background: var(--yellow); }
+/* Course pages have their own Back / Next bar at the bottom: no Earn button over it. */
+body[data-course-page] .earn-fab { display: none !important; }
