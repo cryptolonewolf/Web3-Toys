@@ -195,9 +195,32 @@
     });
   }
 
+  // Logged-in players send their login, so the server can count attempts
+  // (free: one per quiz a day; Pro: unlimited). See api/grade.js.
   function post(body) {
-    return fetch('../../api/grade', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'The server said ' + r.status); return j; }); });
+    var A = window.Web3Auth;
+    var token = A && A.user() && A.client
+      ? A.client.auth.getSession().then(function (r) { return (r.data && r.data.session && r.data.session.access_token) || ''; }, function () { return ''; })
+      : Promise.resolve('');
+    return token.then(function (t) {
+      var headers = { 'Content-Type': 'application/json' };
+      if (t) headers.Authorization = 'Bearer ' + t;
+      return fetch('../../api/grade', { method: 'POST', headers: headers, body: JSON.stringify(body) });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 429) { var e = new Error(j.error || 'That was your attempt for today.'); e.limit = true; throw e; }
+        if (!r.ok) throw new Error(j.error || 'The server said ' + r.status);
+        return j;
+      });
+    });
+  }
+
+  function limit(msg) {
+    render('<section class="card quiz-limit stack stack--tight" role="status"><p class="label">Quiz retries</p><h1 class="title-md">See you tomorrow!</h1>' +
+      '<p class="text text--ink">' + esc(msg) + '</p>' +
+      '<a class="btn btn--ink btn--block" href="../../pro/"><span class="pro-badge">PRO</span> Unlimited retries with Pro</a></section>' +
+      '<button type="button" class="btn btn--block" data-lessons>Read the lessons again</button>', 'Quiz');
+    on('[data-lessons]', function () { lesson(0); });
   }
 
   function submit(answers) {
@@ -206,7 +229,7 @@
       C.track('academy_quiz_finished', { course: id, score: result.score, passed: result.passed });
       if (result.passed) passed(answers, result);
       else failed(result);
-    }).catch(function (err) { problem(err.message); });
+    }).catch(function (err) { if (err.limit) limit(err.message); else problem(err.message); });
   }
 
   function review(result) {

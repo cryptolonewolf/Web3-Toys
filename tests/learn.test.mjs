@@ -121,6 +121,46 @@ describe('server functions', () => {
     assert.match(noKey.body.certificateError, /CERT_SECRET/);
   });
 
+  it('signed-in free players get one quiz attempt a day; the certificate step is not a new attempt', async () => {
+    const grade = require('../api/grade.js');
+    const real = globalThis.fetch;
+    const seen = new Map();
+    let pro = false;
+    globalThis.fetch = async (u, opt) => {
+      if (String(u).endsWith('/auth/v1/user')) return new Response(JSON.stringify({ id: 'u1' }));
+      const b = JSON.parse(opt.body);
+      const day = seen.get(b.p_quiz) || new Set();
+      if (day.has(b.p_hash)) return new Response(JSON.stringify({ allowed: true, pro }));
+      if (!pro && day.size) return new Response(JSON.stringify({ allowed: false, pro }));
+      day.add(b.p_hash); seen.set(b.p_quiz, day);
+      return new Response(JSON.stringify({ allowed: true, pro }));
+    };
+    process.env.SUPABASE_URL = 'https://db.example';
+    process.env.SUPABASE_SECRET_KEY = 'sb_secret_test';
+    const auth = { authorization: 'Bearer t' };
+    try {
+      const first = await call(grade, { method: 'POST', headers: auth, body: { toy: 'crypto-in-5', answers: {} } });
+      assert.equal(first.status, 200);
+      const same = await call(grade, { method: 'POST', headers: auth, body: { toy: 'crypto-in-5', answers: {}, name: 'Aki' } });
+      assert.equal(same.status, 200, 'same answers again is the same attempt');
+      const retry = await call(grade, { method: 'POST', headers: auth, body: { toy: 'crypto-in-5', answers: allRight } });
+      assert.equal(retry.status, 429);
+      assert.equal(retry.body.limit, true);
+      assert.match(retry.body.error, /Pro/);
+      pro = true;
+      const proTry = await call(grade, { method: 'POST', headers: auth, body: { toy: 'crypto-in-5', answers: allRight } });
+      assert.equal(proTry.status, 200);
+      assert.equal(proTry.body.pro, true);
+      globalThis.fetch = async () => { throw new Error('offline'); };
+      const down = await call(grade, { method: 'POST', headers: auth, body: { toy: 'crypto-in-5', answers: { q1: 1 } } });
+      assert.equal(down.status, 200, 'a database outage never blocks a quiz');
+    } finally {
+      globalThis.fetch = real;
+      delete process.env.SUPABASE_URL;
+      delete process.env.SUPABASE_SECRET_KEY;
+    }
+  });
+
   it('verify confirms a real code', async () => {
     const verify = require('../api/verify.js');
     process.env.CERT_SECRET = SECRET;

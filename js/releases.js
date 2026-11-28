@@ -161,6 +161,16 @@
     return t ? decide(t, now().getTime(), overrides[id], data.newDays) : null;
   }
 
+  // Pro early access: true while a toy is not out yet but opens for Pro
+  // players (24 hours before its release time; the server lock checks the
+  // Pro pass, see middleware.js).
+  function proEarly(id) {
+    var t = toy(id);
+    if (!t) return false;
+    var o = overrides[id], n = now().getTime();
+    return decide(t, n, o, data.newDays).status !== 'live' && decide(t, n + DAY, o, data.newDays).status === 'live';
+  }
+
   function dayLabel(at) {
     if (!at) return '';
     return at.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).replace(',', '');
@@ -193,6 +203,7 @@
     load: load, now: now,
     reload: function () { loading = null; overrides = {}; return load(); }, info: info, toy: toy, dayLabel: dayLabel, countdown: countdown, notify: notify, asked: asked,
     status: function (id) { var i = info(id); return i ? i.status : null; },
+    proEarly: proEarly,
     list: function () { return data ? data.toys : []; },
     loggedIn: function () { return Boolean(session()); },
     decide: decide, expand: expand,

@@ -61,9 +61,63 @@
     on('[data-cards]', ui.backToCards);
   }
 
+  // Logged-in players send their login, so the server can count quiz
+  // attempts (free: one per quiz a day; Pro: unlimited).
+  function loginToken() {
+    var A = window.Web3Auth;
+    if (!A || !A.user() || !A.client) return Promise.resolve('');
+    return A.client.auth.getSession().then(function (r) { return (r.data && r.data.session && r.data.session.access_token) || ''; }, function () { return ''; });
+  }
+
   function post(path, body) {
-    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { if (!r.ok) throw new Error('The server said ' + r.status); return r.json(); });
+    return loginToken().then(function (t) {
+      var headers = { 'Content-Type': 'application/json' };
+      if (t) headers.Authorization = 'Bearer ' + t;
+      return fetch(API + path, { method: 'POST', headers: headers, body: JSON.stringify(body) });
+    }).then(function (r) {
+      if (r.status === 429) return r.json().catch(function () { return {}; }).then(function (b) { var e = new Error(b.error || LIMIT); e.limit = true; throw e; });
+      if (!r.ok) throw new Error('The server said ' + r.status);
+      return r.json();
+    });
+  }
+
+  // ---------- Quiz attempts: one a day for free players, unlimited for Pro ----------
+  // The server counts attempts for logged-in players (api/grade.js); this
+  // browser keeps its own note too, so the limit shows before starting.
+  var TRIES_KEY = 'web3toys.quizTries.v1';
+  var LIMIT = 'That was your attempt for today. Come back tomorrow for another go, or go Pro for unlimited retries.';
+
+  function today() {
+    return new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // India time, like the server
+  }
+
+  function pro() {
+    return Boolean(site.pro && site.pro.active());
+  }
+
+  function triedToday(toyId) {
+    try { return (JSON.parse(localStorage.getItem(TRIES_KEY) || '{}')[toyId] || '') === today(); } catch (e) { return false; }
+  }
+
+  function noteTry(toyId) {
+    try {
+      var t = JSON.parse(localStorage.getItem(TRIES_KEY) || '{}');
+      t[toyId] = today();
+      localStorage.setItem(TRIES_KEY, JSON.stringify(t));
+    } catch (e) { /* private mode */ }
+  }
+
+  function limitHtml(msg) {
+    return '<section class="card quiz-limit stack stack--tight" role="status">' + peek('thinking') +
+      '<p class="label">Quiz retries</p><h1 class="title-md">See you tomorrow!</h1>' +
+      '<p class="text text--ink">' + esc(msg || LIMIT) + '</p>' +
+      '<a class="btn btn--ink btn--block" href="../pro/"><span class="pro-badge">PRO</span> Unlimited retries with Pro</a></section>' +
+      '<button type="button" class="btn btn--block" data-cards>Back to the cards</button>';
+  }
+
+  function showLimit(msg) {
+    render(limitHtml(msg), 'Quiz', 'yellow');
+    on('[data-cards]', ui.backToCards);
   }
 
   // ---------- Finish screen extras: Book a call and email signup ----------
@@ -94,7 +148,7 @@
       '<section class="card card--yellow stack stack--tight"><span class="card-kind">' + site.icon('quiz') + 'Quiz</span>' +
       '<h1 class="title-lg toy-font">Quiz time</h1>' +
       '<ul class="lesson-points"><li>A few multiple choice questions.</li><li>20 seconds for each one.</li>' +
-      '<li>Score 70 percent to earn your certificate.</li><li>Not this time? Retry as often as you like.</li></ul></section>' +
+      '<li>Score 70 percent to earn your certificate.</li><li>' + (pro() ? 'Pro: retry as often as you like.' : 'One attempt a day. <a href="../pro/">Pro players</a> can retry as often as they like.') + '</li></ul></section>' +
       '<button type="button" class="btn btn--ink btn--block" data-go>Start the quiz</button>' +
       '<button type="button" class="text-button center" data-cards>Back to the cards</button>',
       'Quiz', 'yellow'
@@ -104,6 +158,7 @@
   }
 
   function run(toy) {
+    if (!pro() && triedToday(toy.id)) return showLimit();
     render('<p class="text center">Loading the questions…</p>', 'Quiz', 'yellow');
     Promise.all([fetch(API + 'quiz?toy=' + encodeURIComponent(toy.id)).then(function (r) {
       if (!r.ok) throw new Error('The quiz is not available right now (' + r.status + ').');
@@ -163,9 +218,10 @@
   function submit(toy, quiz, answers) {
     render('<p class="text center">Marking your answers…</p>', 'Quiz', 'yellow');
     post('grade', { toy: toy.id, answers: answers }).then(function (result) {
+      noteTry(toy.id);
       C.track('quiz_finished', { toy: toy.id, score: result.score, passed: result.passed });
       showResult(toy, answers, result);
-    }).catch(function (err) { problem(err.message); });
+    }).catch(function (err) { if (err.limit) { noteTry(toy.id); showLimit(err.message); } else problem(err.message); });
   }
 
   function reviewHtml(result) {
@@ -211,6 +267,7 @@
             return;
           }
           var before = Web3Progress.rankFor(Web3Progress.count(progress), ranks);
+          if (r.pro === true || pro()) r.certificate.member = true;
           Web3Progress.addCertificate(progress, r.certificate);
           Web3Progress.save(window.localStorage, progress);
           var after = Web3Progress.rankFor(Web3Progress.count(progress), ranks);
@@ -228,7 +285,10 @@
         '<section class="card card--warning stack stack--tight" data-result>' + peek('worried') +
         '<p class="label">Not quite</p><h1 class="title-xl">' + result.score + '%</h1>' +
         '<p class="text text--ink">' + result.correct + ' of ' + result.total + ' right. You need ' + result.passMark + ' percent to pass. Have another go, the questions come in a new order.</p></section>' +
-        '<button type="button" class="btn btn--ink btn--block" data-retry>Retry the quiz</button>' +
+        (result.pro === true || pro()
+          ? '<button type="button" class="btn btn--ink btn--block" data-retry>Retry the quiz <span class="pro-badge">PRO</span></button>'
+          : '<p class="text center">Your next attempt opens tomorrow. Read the cards again in the meantime.</p>' +
+            '<a class="btn btn--ink btn--block" href="../pro/"><span class="pro-badge">PRO</span> Retry now with Pro</a>') +
         '<button type="button" class="btn btn--block" data-cards>Back to the cards</button>' +
         reviewHtml(result) + funnelHtml('quiz-failed', toy.id),
         'Try again', 'coral'
@@ -425,6 +485,8 @@
 
       // Early Bird: a round stamp with the spot number.
       if (opts.earlyBird) earlyStamp(ctx, W - 300, 330, opts.earlyBird);
+      // Earned while Pro: a small PRO MEMBER tag at the top.
+      if (cert.member) proStamp(ctx, W - 120, 104);
 
       // The avatar in a round white badge with an ink ring.
       if (img) {
@@ -438,6 +500,25 @@
       }
       return canvas;
     });
+  }
+
+  // A violet "★ PRO MEMBER" tag, right edge at x.
+  function proStamp(ctx, x, y) {
+    ctx.save();
+    ctx.font = "700 30px 'Fredoka', 'Nunito', sans-serif";
+    var text = '★ PRO MEMBER';
+    var w = ctx.measureText(text).width + 44;
+    ctx.fillStyle = '#A98BFF';
+    roundRect(ctx, x - w, y, w, 56, 28);
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#1F1B2E';
+    ctx.stroke();
+    ctx.fillStyle = '#1F1B2E';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x - w / 2, y + 30);
+    ctx.restore();
   }
 
   function earlyStamp(ctx, x, y, spot) {

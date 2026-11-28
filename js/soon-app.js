@@ -49,11 +49,41 @@
         ? '<h2 class="title-md">Coming soon</h2><p class="text">We are putting the finishing touches on it. Tap Notify me and we will email you the day it is out.</p>'
         : '<h2 class="title-md">Unlocks ' + esc(R.dayLabel(info.at)) + ' at 10:00 India time</h2><div class="soon-count" data-count aria-live="off"></div>') +
       (/^tool-/.test(card.id) ? '' : '<p class="small-print">Early Bird: the first 1,000 players to earn its certificate get 2x coins.</p>') + '</section>' +
+      proBox() +
       '<section class="card stack stack--tight" id="notify">' + notifyBox() + '</section>' +
       '<p class="text"><a href="../">Play a live toy while you wait →</a></p>';
     bindNotify();
+    bindPro();
     if (!delayed) count(info.at);
   }
+
+  // Pro early access: 24 hours before the release, Pro players can play.
+  function proBox() {
+    if (!card.path) return '';
+    var early = R.proEarly && R.proEarly(id);
+    var isPro = site.pro && site.pro.active();
+    if (early && isPro) {
+      return '<section class="card pro-card stack stack--tight"><p><span class="pro-badge">PRO</span> Early access</p>' +
+        '<h2 class="title-md">You can play it now</h2><a class="btn btn--ink btn--block" href="../' + esc(card.path) + '" data-pro-play>Play it now</a></section>';
+    }
+    return '<section class="card pro-card stack stack--tight"><p><span class="pro-badge">PRO</span> Early access</p>' +
+      (early
+        ? '<h2 class="title-md">Pro players are playing it already</h2><p class="text">Pro opens every new toy 24 hours early.</p><a class="btn btn--ink btn--block" href="../pro/">Play it now with Pro</a>'
+        : '<p class="text">Pro players get in 24 hours before everyone else, from 10:00 India time the day before.</p><a class="btn btn--block" href="../pro/">See Pro</a>') +
+      '</section>';
+  }
+
+  function bindPro() {
+    var a = app.querySelector('[data-pro-play]');
+    if (a) a.addEventListener('click', function (e) {
+      if (!window.Web3Pro) return;
+      e.preventDefault();
+      a.textContent = 'Opening…';
+      window.Web3Pro.pass(true).then(function () { location.href = a.href; });
+    });
+  }
+
+  document.addEventListener('web3toys:pro', function () { if (card && R.info(id) && R.info(id).status !== 'live') { clearInterval(timer); render(R.info(id)); } });
 
   function count(at) {
     var box = app.querySelector('[data-count]');

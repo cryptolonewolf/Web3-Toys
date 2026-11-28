@@ -2,7 +2,7 @@
   "_help": "The Refunds and delivery page (Razorpay asks for refund and delivery policies). Plain-English draft: have a lawyer check it.",
   "review": true,
   "title": "Refunds and delivery",
-  "updated": "5 November 2026",
+  "updated": "28 November 2026",
   "intro": "How you get what you paid for, and when you can get your money back.",
   "sections": [
     {
@@ -18,6 +18,17 @@
       "list": [
         "Because they are delivered straight away, digital products are not refundable once downloaded.",
         "If a file is broken, wrong or never arrived, tell us within 7 days and we will fix it or refund you in full."
+      ]
+    },
+    {
+      "id": "pro",
+      "title": "Pro membership",
+      "list": [
+        "Pro is $4.99 a month or $39 a year, paid by card through Razorpay. It renews automatically until you cancel.",
+        "Monthly Pro can be cancelled any time from your profile (My Progress, Pro). You keep Pro until the end of the period you already paid for, and you are not charged again.",
+        "Yearly Pro can be cancelled the same way: it will not renew, and you keep Pro until the end of the paid year.",
+        "We do not refund part of a period already started. If you were charged by mistake (for example twice, or after cancelling), tell us within 7 days and we refund it in full.",
+        "Free Pro from a promo code (like ZEALY30 or TASKON30) costs nothing, so there is nothing to refund. It ends by itself on the date shown on your profile."
       ]
     },
     {

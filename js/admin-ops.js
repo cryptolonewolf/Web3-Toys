@@ -388,7 +388,7 @@
     ]).then(function (r) {
       var catalog = {};
       (r[1] || []).forEach(function (p) { catalog[p.id] = p; });
-      var paid = r[0].filter(function (o) { return (o.status === 'paid' || o.status === 'refunded') && o.currency !== 'COINS' && o.paid_at; });
+      var paid = r[0].filter(function (o) { return (o.status === 'paid' || o.status === 'refunded') && o.currency !== 'COINS' && o.currency !== 'PRO' && o.paid_at; });
       var months = [], groups = [], cell = {};
       paid.forEach(function (o) {
         var m = String(o.paid_at).slice(0, 7), g = group(o.product_id, catalog), k = m + '|' + g + '|' + o.currency;

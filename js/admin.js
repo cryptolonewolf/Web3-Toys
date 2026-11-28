@@ -7,7 +7,7 @@
   var C = window.Web3Common;
   var esc = C.esc;
   var app = document.getElementById('app');
-  var TABS = [['ops', '🏠 Operations'], ['inbox', 'Inbox'], ['users', 'Users'], ['leads', 'Leads'], ['purchases', 'Purchases'], ['bookings', 'Bookings'], ['toyreq', 'Toy requests'], ['testreq', 'Test requests'], ['pages', 'Pages'], ['tests', 'Tests & payouts'], ['sponsors', 'Sponsor bookings'], ['requests', 'Project requests'], ['review', 'Review queue'], ['growth', 'Referrals & posts'], ['affiliates', '💸 Affiliates'], ['releases', 'Releases'], ['stats', 'Toy stats'], ['revenue', 'Revenue'], ['audit', 'Audit log']];
+  var TABS = [['ops', '🏠 Operations'], ['inbox', 'Inbox'], ['users', 'Users'], ['leads', 'Leads'], ['purchases', 'Purchases'], ['bookings', 'Bookings'], ['toyreq', 'Toy requests'], ['testreq', 'Test requests'], ['pages', 'Pages'], ['tests', 'Tests & payouts'], ['sponsors', 'Sponsor bookings'], ['requests', 'Project requests'], ['review', 'Review queue'], ['growth', 'Referrals & posts'], ['affiliates', '💸 Affiliates'], ['pro', '★ Pro'], ['releases', 'Releases'], ['stats', 'Toy stats'], ['revenue', 'Revenue'], ['audit', 'Audit log']];
   var hash = location.hash.replace('#', '').split(':');
   var tab = hash[0] || 'ops';
   var sub = hash[1] || '';
@@ -80,7 +80,7 @@
     var panel = app.querySelector('[data-panel]');
     var ctx = { db: db, load: load, cache: cache, esc: esc, must: must, tiles: tiles, grid: grid, bindCsv: bindCsv, render: render, go: go, refundOrder: refundOrder, date: date };
     var O = window.Web3AdminOps;
-    ({ ops: function (p) { return O.home(p, ctx); }, inbox: function (p) { return O.inbox(p, ctx, sub); }, audit: function (p) { delete cache.audit; return O.audit(p, ctx); }, pages: function (p) { return window.Web3AdminPages.tab(p, ctx, sub); }, revenue: function (p) { return O.revenue(p, ctx); }, users: users, leads: leads, purchases: purchases, bookings: bookings, requests: requests, review: review, growth: growth, affiliates: affiliates, releases: releases, stats: stats, toyreq: function (p) { return bizRequests(p, 'toy'); }, testreq: function (p) { return bizRequests(p, 'test'); }, tests: productTests, sponsors: sponsorBookings })[tab](panel)
+    ({ ops: function (p) { return O.home(p, ctx); }, inbox: function (p) { return O.inbox(p, ctx, sub); }, audit: function (p) { delete cache.audit; return O.audit(p, ctx); }, pages: function (p) { return window.Web3AdminPages.tab(p, ctx, sub); }, revenue: function (p) { return O.revenue(p, ctx); }, users: users, leads: leads, purchases: purchases, bookings: bookings, requests: requests, review: review, growth: growth, affiliates: affiliates, pro: proTab, releases: releases, stats: stats, toyreq: function (p) { return bizRequests(p, 'toy'); }, testreq: function (p) { return bizRequests(p, 'test'); }, tests: productTests, sponsors: sponsorBookings })[tab](panel)
       .catch(function (err) { panel.innerHTML = '<p class="tk-warn is-bad">Could not load: ' + esc(err.message) + '</p>'; });
   }
 
@@ -112,6 +112,7 @@
 
   function money(cents, cur) {
     if (cur === 'COINS') return cents.toLocaleString('en-US') + ' coins';
+    if (cur === 'PRO') return 'Pro free pick';
     var n = cents / 100;
     return cur === 'INR' ? '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : '$' + n.toFixed(2);
   }
@@ -184,7 +185,7 @@
   function purchases(panel) {
     return load('orders', function () { return db().from('orders').select('*').order('created_at', { ascending: false }).limit(5000).then(must); }).then(function (rows) {
       var withCoins = rows.filter(function (o) { return o.status === 'paid' && o.currency === 'COINS'; });
-      var paid = rows.filter(function (o) { return o.status === 'paid' && o.currency !== 'COINS'; });
+      var paid = rows.filter(function (o) { return o.status === 'paid' && o.currency !== 'COINS' && o.currency !== 'PRO'; });
       var sum = function (cur) { return paid.filter(function (o) { return o.currency === cur; }).reduce(function (s, o) { return s + o.amount; }, 0); };
       var month = paid.filter(function (o) { return Date.parse(o.paid_at) > Date.now() - days * 86400000; });
       show(panel, tiles([['Paid orders', paid.length], ['Revenue in rupees', money(sum('INR'), 'INR')], ['Revenue in dollars', money(sum('USD'), 'USD')],
@@ -264,6 +265,98 @@
       });
     }).catch(function (err) {
       show(panel, '<p class="small-print">' + esc(/does not exist|function/.test(err.message || '') ? 'Run supabase/025_affiliates.sql first.' : err.message) + '</p>');
+    });
+  }
+
+  // ---------- Pro membership and promo codes (supabase/026_pro.sql) ----------
+  // Pro players by source, claims left per code, promo players who later
+  // paid, the codes (create, pause, edit), the Pro Telegram link and the
+  // export of Pro players who agreed to updates.
+  function proTab(panel) {
+    var usd = function (cents) { return '$' + (Number(cents || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var ist = function (t) { return t ? new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) : ''; };
+    var local = function (t) { return t ? new Date(new Date(t).getTime() + 5.5 * 3600e3).toISOString().slice(0, 16) : ''; };
+    return db().rpc('admin_pro_overview').then(must).then(function (o) {
+      var by = {};
+      (o.by_source || []).forEach(function (x) { by[x.label] = x.players; });
+      var src = [['Pro players now', o.total || 0], ['Paid monthly', by['Paid monthly'] || 0], ['Paid yearly', by['Paid yearly'] || 0]];
+      (o.codes || []).forEach(function (c) { src.push([c.code, by[c.code] || 0]); });
+      var rev = (o.revenue || []).map(function (r) { return r.payments + ' ' + r.plan + ' payment' + (r.payments === 1 ? '' : 's') + ': ' + (r.currency === 'USD' ? usd(r.amount) : r.amount + ' ' + r.currency); }).join(' · ');
+      var codes = o.codes || [];
+      panel.innerHTML = tiles(src) +
+        '<p class="small-print">Pro paid so far: ' + esc(rev || 'nothing yet') + '. Promo players who later paid: ' + codes.reduce(function (n, c) { return n + (c.then_paid || 0); }, 0) + '.</p>' +
+        '<h3 class="pf-h">Promo codes</h3><div class="adm-scroll"><table class="tk-table adm-table"><thead><tr><th>Code</th><th>Days</th><th>Claimed</th><th>Left</th><th>Then paid</th><th>Open (India time)</th><th>Status</th><th></th></tr></thead><tbody>' +
+        codes.map(function (c) {
+          return '<tr><td><b>' + esc(c.code) + '</b>' + (c.note ? '<br><span class="small-print">' + esc(c.note) + '</span>' : '') + '</td><td>' + c.days + '</td><td>' + c.claims_count + ' of ' + c.max_claims + '</td><td>' + c.left_count + '</td><td>' + (c.then_paid || 0) + '</td>' +
+            '<td>' + esc(ist(c.starts_at)) + ' to<br>' + esc(ist(c.ends_at)) + '</td><td>' + (c.active ? '<span class="chip is-mint">On</span>' : '<span class="chip is-white">Paused</span>') + '</td>' +
+            '<td><div class="btn-row"><button type="button" class="btn btn--small" data-pro-edit="' + esc(c.code) + '">Edit</button><button type="button" class="btn btn--small" data-pro-toggle="' + esc(c.code) + '">' + (c.active ? 'Pause' : 'Switch on') + '</button></div></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<form class="card stack stack--tight" data-pro-form><h3 class="title-sm" data-pro-form-title>New code</h3>' +
+        '<div class="adm-form-row"><label class="label">Code <input class="field" name="code" required maxlength="20" pattern="[A-Za-z0-9]{3,20}" placeholder="ZEALY30" /></label>' +
+        '<label class="label">Days of Pro <input class="field" name="days" type="number" min="1" max="366" value="30" required /></label>' +
+        '<label class="label">Most claims <input class="field" name="max" type="number" min="1" max="100000" value="1000" required /></label></div>' +
+        '<div class="adm-form-row"><label class="label">Opens (India time) <input class="field" name="starts" type="datetime-local" required /></label>' +
+        '<label class="label">Ends (India time) <input class="field" name="ends" type="datetime-local" required /></label></div>' +
+        '<label class="label">Note (only you see it) <input class="field" name="note" maxlength="200" placeholder="Zealy campaign" /></label>' +
+        '<label class="mk-check"><input type="checkbox" name="active" checked /> <span>Switched on</span></label>' +
+        '<div class="btn-row"><button type="submit" class="btn btn--ink btn--small">Save code</button><button type="reset" class="btn btn--small" data-pro-new>Clear</button></div>' +
+        '<p class="small-print" data-pro-msg aria-live="polite"></p></form>' +
+        '<h3 class="pf-h">Pro Telegram room</h3><form class="stack stack--tight" data-pro-tg><label class="label" for="pro-tg">Private invite link (only Pro players see it, on their profile)</label>' +
+        '<div class="lk-row"><input class="field" id="pro-tg" name="url" type="url" placeholder="https://t.me/+..." value="' + esc((o.settings || {}).telegram_url || '') + '" /><button type="submit" class="btn btn--small btn--ink">Save</button></div>' +
+        '<p class="small-print" data-pro-tg-msg aria-live="polite"></p></form>' +
+        '<h3 class="pf-h">Export</h3><p class="small-print">Pro players who agreed to updates (they ticked "Email me Pro news and offers"), with how they got Pro and the code they used.</p>' +
+        '<button type="button" class="btn btn--small" data-pro-csv>Export Pro players CSV</button>';
+      var form = panel.querySelector('[data-pro-form]');
+      var msg = panel.querySelector('[data-pro-msg]');
+      var fromLocal = function (v) { return new Date(v + ':00+05:30').toISOString(); };
+      var fill = function (c) {
+        form.code.value = c.code; form.code.readOnly = true;
+        form.days.value = c.days; form.max.value = c.max_claims;
+        form.starts.value = local(c.starts_at); form.ends.value = local(c.ends_at);
+        form.note.value = c.note || ''; form.active.checked = c.active;
+        panel.querySelector('[data-pro-form-title]').textContent = 'Edit ' + c.code;
+        form.scrollIntoView({ block: 'center' });
+      };
+      var save = function (c) {
+        return db().rpc('admin_save_promo', { p_code: c.code, p_days: c.days, p_max: c.max, p_active: c.active, p_starts: c.starts, p_ends: c.ends, p_note: c.note || null }).then(must);
+      };
+      panel.querySelector('[data-pro-new]').addEventListener('click', function () { form.code.readOnly = false; panel.querySelector('[data-pro-form-title]').textContent = 'New code'; });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        msg.textContent = 'Saving…';
+        save({ code: form.code.value.trim().toUpperCase(), days: Number(form.days.value), max: Number(form.max.value), active: form.active.checked, starts: fromLocal(form.starts.value), ends: fromLocal(form.ends.value), note: form.note.value.trim() })
+          .then(function () { render(); }, function (err) { msg.textContent = 'Could not save: ' + err.message; });
+      });
+      panel.querySelectorAll('[data-pro-edit]').forEach(function (b) {
+        b.addEventListener('click', function () { fill(codes.filter(function (c) { return c.code === b.getAttribute('data-pro-edit'); })[0]); });
+      });
+      panel.querySelectorAll('[data-pro-toggle]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var c = codes.filter(function (x) { return x.code === b.getAttribute('data-pro-toggle'); })[0];
+          b.disabled = true;
+          save({ code: c.code, days: c.days, max: c.max_claims, active: !c.active, starts: c.starts_at, ends: c.ends_at, note: c.note }).then(function () { render(); }, function (err) { b.disabled = false; window.alert('Could not save: ' + err.message); });
+        });
+      });
+      var tg = panel.querySelector('[data-pro-tg]');
+      tg.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var m = panel.querySelector('[data-pro-tg-msg]');
+        m.textContent = 'Saving…';
+        db().rpc('admin_set_pro_telegram', { p_url: tg.url.value.trim() }).then(must).then(function () { m.textContent = 'Saved. Pro players see it on their profile.'; }, function (err) { m.textContent = err.message; });
+      });
+      panel.querySelector('[data-pro-csv]').addEventListener('click', function () {
+        db().rpc('admin_pro_export').then(must).then(function (rows) {
+          table = { name: 'pro-players', head: ['Email', 'Name', 'X', 'Plan', 'Source', 'Pro until', 'Promo code'], rows: rows.map(function (r) { return [r.email, r.display_name, r.x_handle ? '@' + r.x_handle : '', r.plan, r.source, date(r.pro_until), r.promo_code || '']; }) };
+          var holder = document.createElement('div');
+          holder.innerHTML = '<button type="button" data-csv hidden></button>';
+          panel.appendChild(holder);
+          bindCsv(holder);
+          holder.querySelector('[data-csv]').click();
+          holder.remove();
+        }, function (err) { window.alert('Could not export: ' + err.message); });
+      });
+    }).catch(function (err) {
+      panel.innerHTML = '<p class="small-print">' + esc(/does not exist|function/.test(err.message || '') ? 'Run supabase/026_pro.sql first (after running 017_ops.sql again).' : err.message) + '</p>';
     });
   }
 

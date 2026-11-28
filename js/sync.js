@@ -56,7 +56,9 @@
   }
 
   function fetchCertificates() {
-    return db.from('certificates').select('toy,title,score,code,name,cert_date').then(must);
+    // All columns: "pro" (earned while a Pro member) exists once
+    // supabase/026_pro.sql has run.
+    return db.from('certificates').select('*').then(must);
   }
 
   function fetchLedger() {
@@ -87,7 +89,7 @@
       writing = true;
       var progress = Web3Progress.load(localStorage);
       certs.forEach(function (c) {
-        Web3Progress.addCertificate(progress, { toy: c.toy, title: c.title, score: c.score, code: c.code, name: c.name, date: c.cert_date, pro: c.toy.indexOf('academy:') === 0 || undefined });
+        Web3Progress.addCertificate(progress, { toy: c.toy, title: c.title, score: c.score, code: c.code, name: c.name, date: c.cert_date, pro: c.toy.indexOf('academy:') === 0 || undefined, member: c.pro === true || undefined });
       });
       Web3Progress.save(localStorage, progress);
       var w = readJson(COINS_KEY, { balance: 0, claimed: {}, history: [] });

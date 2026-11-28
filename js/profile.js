@@ -35,6 +35,7 @@
   // Re-draw when the account loads, logs out or finishes syncing.
   document.addEventListener('web3auth:ready', function () { window.Web3Auth.onChange(function () { if (home) render(); }); });
   document.addEventListener('web3toys:synced', function () { if (home) render(); });
+  document.addEventListener('web3toys:pro', function () { if (home) render(); });
   document.addEventListener('web3earlybird:change', function () { if (home) render(); });
   document.addEventListener('web3toys:purchased', function () { orders = null; if (home) render(); });
   document.addEventListener('web3pay:ready', function () { if (home && tab === 'purchases') render(); });
@@ -107,14 +108,14 @@
     // tabs for Spend coins, Purchases and Settings.
     app.innerHTML =
       '<section class="card pf-head" aria-label="Your profile">' + avatar +
-      '<div class="pf-who"><h1 class="pf-name">' + esc(name) + '</h1>' + C.rankBadge(s.rank, lvl) + '</div>' +
+      '<div class="pf-who"><h1 class="pf-name">' + esc(name) + (proOn() ? ' <span class="pro-badge">PRO</span>' : '') + '</h1>' + C.rankBadge(s.rank, lvl) + '</div>' +
       '<a class="pf-coins" href="#shop" aria-label="' + s.w.balance + ' coins">' + site.icon('coin') + '<b data-coin-count>' + s.w.balance.toLocaleString('en-US') + '</b></a>' +
       '<div class="pf-next"><div class="meter" role="img" aria-label="' + pct + ' percent to the next rank"><span style="width:' + pct + '%"></span></div>' +
       '<p class="small-print">' + (s.nextRank ? (s.nextRank.min - s.n) + ' more certificate' + (s.nextRank.min - s.n === 1 ? '' : 's') + ' to ' + esc(s.nextRank.name) : 'Top rank reached') +
       (s.user ? '' : ' · <button type="button" class="text-button" data-login>Log in to save</button>') + '</p></div>' +
       '<ul class="pf-stats">' + stat(s.done.length + '/' + s.toys.length, 'Toys done') + stat(s.certs.length + s.pros.length, 'Certificates') + stat(s.streak + (s.streak === 1 ? ' day' : ' days'), 'Streak') + '</ul></section>' +
-      (tab ? '' : '<p class="pf-say" data-say aria-live="polite">' + esc(say) + '</p>') +
-      '<div class="pf-dash">' + earnCard(s) + inviteCard(s) + certsCard(s) + '<section class="card pf-card aff-card" data-aff hidden></section></div>' +
+      (tab ? '' : '<p class="pf-say" data-say aria-live="polite">' + esc(say) + '</p>') + proEnding() +
+      '<div class="pf-dash">' + earnCard(s) + inviteCard(s) + certsCard(s) + proCard(s) + '<section class="card pf-card aff-card" data-aff hidden></section></div>' +
       (s.next.length ? '<section class="pf-section pf-section--play" aria-labelledby="h-play"><h2 class="pf-card-title" id="h-play">🎮 Keep playing</h2><ul class="pf-row pf-row--toys">' + s.next.slice(0, 8).map(function (c) {
         return '<li><a class="xcard xcard--' + esc(c.id) + ' pf-toy" href="../' + esc(c.path) + '" aria-label="' + esc(c.title) + '">' + (Web3Cards.card(c.id, c.title, esc) || '<span class="xtitle">' + esc(c.title) + '</span>') + '</a></li>';
       }).join('') + '</ul></section>' : '') +
@@ -126,9 +127,81 @@
 
     applyTheme(s.user ? s.cx.theme : null);
     bind(s);
+    bindPro();
     // Invite and earn, for people with a page (js/affiliate.js).
     var ab = app.querySelector('[data-aff]');
     if (ab && s.user && window.Web3Affiliate) window.Web3Affiliate.render(ab, { root: '../', compact: true }).then(function () { ab.hidden = !ab.innerHTML; });
+  }
+
+  // ---------- Pro (js/pro.js; every benefit is checked on the server) ----------
+  function pro() {
+    return window.Web3Pro ? window.Web3Pro.state() : { pro: false };
+  }
+
+  function proOn() {
+    return Boolean(site.pro && site.pro.active());
+  }
+
+  function proDay(iso) {
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+  }
+
+  function proSource(p) {
+    if (p.source === 'razorpay') return p.plan === 'yearly' ? 'Paid yearly' : 'Paid monthly';
+    return 'Code ' + p.source;
+  }
+
+  function proMoney(n) {
+    return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  }
+
+  // Three days before free (or cancelled) Pro ends: how to keep it.
+  function proEnding() {
+    var p = pro();
+    if (!proOn() || !p.ending_soon) return '';
+    return '<p class="pro-banner" role="status"><span>⏳ Your Pro ends on ' + esc(proDay(p.until)) + '. Keep it for ' + proMoney(p.monthly_usd || 4.99) + ' a month or ' + proMoney(p.yearly_usd || 39) + ' a year.</span>' +
+      '<a class="btn btn--ink btn--small" href="../pro/">Keep Pro</a></p>';
+  }
+
+  function proCard(s) {
+    if (!s.user) return '';
+    var p = pro();
+    var body;
+    if (!proOn()) {
+      body = '<p class="text">New toys 24 hours early, 2x coins, unlimited quiz retries, no sponsor ads in toys and a free book each month.</p>' +
+        '<div class="pro-row"><a class="btn btn--ink btn--small" href="../pro/">Go Pro</a><a class="btn btn--small" href="../claim/">Redeem a code</a></div>';
+    } else {
+      var free = p.freebie
+        ? 'This month\'s free pick: claimed ✓ (in Purchases).'
+        : 'This month\'s free book or report is waiting: <a href="../books/">claim it on the Books page</a>.';
+      body = '<p class="text"><b>Pro until ' + esc(proDay(p.until)) + '</b> · ' + esc(proSource(p)) + (p.auto_renew ? ' · renews automatically' : '') + '</p>' +
+        '<p class="small-print">' + free + '</p>' +
+        (p.telegram ? '<p><a class="btn btn--small" href="' + esc(p.telegram) + '" target="_blank" rel="noopener">✈️ Join the Pro Telegram room</a></p><p class="small-print">Private to Pro players: please do not share this link.</p>' : '') +
+        (p.auto_renew ? '<p><button type="button" class="text-button" data-pro-cancel>Stop renewing</button></p>' : '') +
+        (!p.auto_renew && p.source !== 'razorpay' ? '<p class="small-print">Free Pro ends by itself. <a href="../pro/">Keep Pro going</a></p>' : '');
+    }
+    body += '<label class="mk-check"><input type="checkbox" data-pro-updates' + (p.updates ? ' checked' : '') + ' /> <span>Email me Pro news and offers. I can stop any time.</span></label>' +
+      '<p class="small-print" data-pro-msg aria-live="polite"></p>';
+    return card('pro', '<span class="pro-badge">PRO</span> Pro', '', body);
+  }
+
+  function bindPro() {
+    var P = window.Web3Pro;
+    var msg = app.querySelector('[data-pro-msg]');
+    var c = app.querySelector('[data-pro-cancel]');
+    if (c) c.addEventListener('click', function () {
+      if (!P) return;
+      if (!window.confirm('Stop renewing Pro? You keep Pro until ' + proDay(pro().until) + ' and are not charged again.')) return;
+      c.disabled = true;
+      msg.textContent = 'Stopping renewals…';
+      P.cancel().then(function () { say = 'Renewals stopped. You keep Pro until ' + proDay(pro().until) + '.'; render(); }, function (err) { c.disabled = false; msg.textContent = err.message; });
+    });
+    var u = app.querySelector('[data-pro-updates]');
+    if (u) u.addEventListener('change', function () {
+      if (!P) return;
+      msg.textContent = 'Saving…';
+      P.setUpdates(u.checked).then(function () { msg.textContent = 'Saved.'; }, function (err) { u.checked = !u.checked; msg.textContent = err.message; });
+    });
   }
 
   function card(id, title, extra, body) {
@@ -140,7 +213,7 @@
   // coins, #shop, #purchases and #settings to the tabs.
   function jump() {
     var h = location.hash.replace('#', '');
-    var to = { certs: 'certs', certificates: 'certs', coins: 'earn', earn: 'earn' }[h];
+    var to = { certs: 'certs', certificates: 'certs', coins: 'earn', earn: 'earn', pro: 'pro' }[h];
     var el = to && document.getElementById(to);
     if (el && to !== 'earn') el.scrollIntoView({ block: 'start' });
   }
@@ -317,6 +390,7 @@
 
   function money(o) {
     if (o.currency === 'COINS') return o.amount.toLocaleString('en-US') + ' coins';
+    if (o.currency === 'PRO') return 'Free with Pro';
     var n = o.amount / 100;
     return o.currency === 'INR' ? '₹' + n.toLocaleString('en-IN') : '$' + n.toFixed(2);
   }
@@ -364,7 +438,7 @@
         : p.type === 'call' && window.Web3Pay.callUrl() ? '<a class="btn btn--small btn--yellow" href="' + esc(window.Web3Pay.callUrl(o.id)) + '" target="_blank" rel="noopener">Pick your time</a>'
         : '<span class="chip is-mint">Unlocked</span>';
       var rq = refundReqs[o.id];
-      var refund = o.status !== 'paid' || o.currency === 'COINS' ? ''
+      var refund = o.status !== 'paid' || o.currency === 'COINS' || o.currency === 'PRO' ? ''
         : rq === 'open' ? '<span class="small-print">Refund requested. We will reply by email.</span>'
         : rq === 'declined' ? '<span class="small-print">Refund declined. Questions? Use the Contact page.</span>'
         : '<button type="button" class="text-button pf-refund" data-refund-order="' + esc(o.id) + '">Request a refund</button>';

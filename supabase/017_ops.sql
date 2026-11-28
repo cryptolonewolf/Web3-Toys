@@ -130,7 +130,7 @@ declare o public.orders; v_id uuid;
 begin
   if auth.uid() is null then raise exception 'Log in first.'; end if;
   select * into o from public.orders where id = p_order and user_id = auth.uid();
-  if not found or o.status <> 'paid' or o.currency = 'COINS' then raise exception 'This purchase cannot be refunded here. Email hi@web3.toys.'; end if;
+  if not found or o.status <> 'paid' or o.currency in ('COINS', 'PRO') then raise exception 'This purchase cannot be refunded here. Email hi@web3.toys.'; end if;
   if length(btrim(coalesce(p_reason, ''))) < 3 then raise exception 'Tell us briefly why.'; end if;
   select id into v_id from public.refund_requests where order_id = p_order and status = 'open';
   if v_id is not null then return v_id; end if;
@@ -337,7 +337,7 @@ begin
       'revenue', coalesce((select jsonb_agg(jsonb_build_object('product', product_id, 'currency', currency, 'now', s1, 'before', s2)) from (
         select product_id, currency,
           sum(amount) filter (where paid_at > w1) s1, sum(amount) filter (where paid_at <= w1) s2
-        from public.orders where status = 'paid' and currency <> 'COINS' and paid_at > w2 group by product_id, currency) x), '[]')
+        from public.orders where status = 'paid' and currency in ('INR', 'USD') and paid_at > w2 group by product_id, currency) x), '[]')
     ),
     'today', jsonb_build_object(
       'overrides', coalesce((select jsonb_agg(to_jsonb(o)) from public.release_overrides o), '[]'),
@@ -409,6 +409,7 @@ begin
     'sql-022', to_regclass('public.biz_leads') is not null,
     'sql-023', to_regprocedure('public.admin_set_ready(text, boolean)') is not null,
     'sql-025', to_regclass('public.affiliate_earnings') is not null,
+    'sql-026', to_regclass('public.memberships') is not null,
     'books', (select count(*) from storage.objects where bucket_id = 'paid-files'),
     'todos', coalesce((select jsonb_object_agg(key, done_at) from public.ops_todos where done_at is not null), '{}')
   );

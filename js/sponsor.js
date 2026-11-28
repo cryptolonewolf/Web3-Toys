@@ -59,8 +59,17 @@
     io.observe(el);
   }
 
+  // Pro players see no sponsor cards inside toys.
+  function proHidden() {
+    return Boolean(site.pro && site.pro.active());
+  }
+
   function place() {
     if (!ready) return;
+    if (proHidden()) {
+      document.querySelectorAll('.sponsor-start, .sponsor-result').forEach(function (el) { el.remove(); });
+      return;
+    }
     // Start screen: under the toy, until play starts.
     var start = document.querySelector('.sponsor-start');
     var resultBoxes = Array.prototype.filter.call(app.querySelectorAll('[data-offers]'), function (b) { return b.getAttribute('data-offers') !== 'certificate'; });
@@ -119,6 +128,8 @@
     ready = true;
     place();
   });
+
+  document.addEventListener('web3toys:pro', function () { place(); });
 
   window.Web3Sponsor = { current: function () { return sponsor; } };
 })();

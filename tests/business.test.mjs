@@ -163,6 +163,8 @@ describe('Profile pages', () => {
     const folders = readdirSync(root).filter((n) => !n.startsWith('.') && statSync(new URL(n, root)).isDirectory());
     folders.concat(['admin', 'api', 'pages']).forEach((f) => assert.ok(P.reserved.includes(f), 'pages.json reserved is missing ' + f));
     assert.deepEqual(list('function public.page_reserved').sort(), P.reserved.slice().sort());
+    const pro = read('supabase/026_pro.sql');
+    assert.deepEqual([...pro.slice(pro.indexOf('function public.page_reserved')).split('$$')[1].matchAll(/'([^']+)'/g)].map((m) => m[1]).sort(), P.reserved.slice().sort(), '026_pro.sql has the same list');
   });
 
   it('flags the same words in the JSON and the database', () => {

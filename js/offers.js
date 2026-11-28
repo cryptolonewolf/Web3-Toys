@@ -52,6 +52,15 @@
     return list.slice(0, 3);
   }
 
+  // Pro: one free book or report each calendar month (claim_pro_freebie in
+  // supabase/026_pro.sql decides; this only shows the button).
+  function proFree(id) {
+    var P = window.Web3Pro;
+    if (!P || !P.isPro()) return false;
+    var s = P.state();
+    return !s.freebie && (s.free_products || []).indexOf(id) >= 0;
+  }
+
   function key(id, item) {
     return id + '|' + (item || '');
   }
@@ -67,10 +76,11 @@
     var have = has(p.id, forItem);
     var icon = { book: '📘', report: '📄', certificate: '🏅', export: '🎨' }[p.type] || '✨';
     // Short labels keep each offer on one compact line.
-    var label = have ? (data.owned[o.kind === 'book' ? 'book' : p.id] || 'Open') : 'Get it';
+    var free = !have && proFree(p.id);
+    var label = have ? (data.owned[o.kind === 'book' ? 'book' : p.id] || 'Open') : free ? 'Claim free' : 'Get it';
     return '<li class="offer' + (have ? ' is-owned' : '') + '"><span class="offer-icon" aria-hidden="true">' + icon + '</span><div><b>' + esc(p.title) + '</b>' +
       '<span class="small-print">' + esc(p.line || '') + '</span>' +
-      (have ? '<span class="offer-price">Yours ✓</span>' : '<span class="offer-price">' + esc(price(p)) + (p.coins ? ' <span class="small-print">or ' + p.coins.toLocaleString('en-US') + ' coins</span>' : '') + '</span>') + '</div>' +
+      (have ? '<span class="offer-price">Yours ✓</span>' : free ? '<span class="offer-price"><span class="pro-badge">PRO</span> Free: your pick this month</span>' : '<span class="offer-price">' + esc(price(p)) + (p.coins ? ' <span class="small-print">or ' + p.coins.toLocaleString('en-US') + ' coins</span>' : '') + '</span>') + '</div>' +
       '<button type="button" class="btn btn--small' + (have ? ' btn--yellow' : '') + '" data-offer="' + esc(p.id) + '" data-offer-item="' + esc(forItem || '') + '">' + esc(label) + '</button></li>';
   }
 
@@ -108,6 +118,17 @@
 
   function act(slot, id, item) {
     if (has(id, item)) return use(slot, id, item);
+    if (proFree(id)) {
+      say(slot, 'Claiming your free pick…');
+      return window.Web3Pro.freebie(id, item).then(function () {
+        owned[key(id, item)] = true;
+        if (window.Web3Pay && window.Web3Pay.forget) window.Web3Pay.forget();
+        document.dispatchEvent(new CustomEvent('web3toys:purchased', { detail: { id: id } }));
+        refresh();
+        say(slot, 'Yours, free with Pro. Your next free pick opens on the 1st.');
+        return use(slot, id, item);
+      }, function (err) { say(slot, err.message); });
+    }
     if (!window.Web3Pay) { say(slot, 'Buying opens soon.'); return; }
     window.Web3Pay.buy(id, item, function () {
       owned[key(id, item)] = true;
@@ -132,6 +153,8 @@
       rows.forEach(function (o) { if (o.status === 'paid') owned[key(o.product_id, o.item)] = true; });
     })]).catch(function () {});
   }
+
+  document.addEventListener('web3toys:pro', function () { refresh(); });
 
   function refresh() {
     if (!data) return;

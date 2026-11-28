@@ -53,7 +53,7 @@ create or replace function public.page_reserved(p_handle text) returns boolean l
     'about', 'academy', 'advertise', 'assets', 'book-a-call', 'books', 'builder', 'contact', 'crypto-in-5', 'data', 'dead-projects', 'docs', 'dont-lose-money',
     'earn-small', 'getting-started', 'hall-of-fame', 'images', 'invest-100', 'js', 'launch-your-toy', 'leaderboard', 'marketing', 'privacy', 'progress',
     'quizzes', 'real-toys', 'refunds', 'scam', 'simulator', 'soon', 'styles', 'supabase', 'terms', 'test-your-product', 'testers', 'tests', 'token-split',
-    'tools', 'verify', 'web3-hacks', 'web3-roles', 'work-with-us', 'buildwithaki'])
+    'tools', 'verify', 'web3-hacks', 'web3-roles', 'work-with-us', 'buildwithaki', 'claim', 'pro'])
 $$;
 
 -- Words that send a page to your review (the same list as pages.json flagWords).

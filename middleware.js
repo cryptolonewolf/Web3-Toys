@@ -111,6 +111,27 @@ function previewOk(request, url) {
   return { ok: cookie.split(/;\s*/).includes(`w3preview=${encodeURIComponent(key)}`) };
 }
 
+// Pro players: api/pro-pass.js sets a signed cookie (w3pro=EXPIRY.SIGNATURE,
+// signed with CERT_SECRET) after checking Pro on the server. With it, a toy
+// opens 24 hours before its release time (from 10:00 IST the day before).
+export const PRO_EARLY = DAY;
+
+export async function proSignature(secret, exp) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('w3pro|' + exp));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function proOk(cookie, nowMs, secret) {
+  if (!secret) return false;
+  const m = String(cookie || '').match(/(?:^|;\s*)w3pro=(\d{10,15})\.([0-9a-f]{64})/);
+  if (!m || Number(m[1]) <= nowMs) return false;
+  const want = await proSignature(secret, m[1]);
+  let diff = 0;
+  for (let i = 0; i < 64; i++) diff |= want.charCodeAt(i) ^ m[2].charCodeAt(i);
+  return diff === 0;
+}
+
 export default async function middleware(request) {
   const url = new URL(request.url);
   const preview = previewOk(request, url);
@@ -131,7 +152,11 @@ export default async function middleware(request) {
     if (!toy) return; // not scheduled: carry on as normal
     id = toy.id;
     const now = preview.ok ? asOf : Date.now();
-    if (decide(toy, now, await override(toy.id), rel.newDays).status === 'live') return;
+    const o = await override(toy.id);
+    if (decide(toy, now, o, rel.newDays).status === 'live') return;
+    // Pro early access: open if it would be live 24 hours from now.
+    if (!preview.ok && decide(toy, now + PRO_EARLY, o, rel.newDays).status === 'live'
+      && await proOk(cookie, now, process.env.CERT_SECRET)) return;
   } catch {
     // Could not check: keep it locked.
   }

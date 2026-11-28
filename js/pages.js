@@ -121,8 +121,44 @@
     return b.product && (pay.enabled || pay.crypto);
   }
 
+  // Pro: one free book or report each calendar month (claim_pro_freebie in
+  // supabase/026_pro.sql). Books that are on sale and on the Pro free list
+  // get a Claim button; until then this box says where to pick a report.
+  function proBooks(data) {
+    var box = app.querySelector('[data-pro-books]');
+    var P = window.Web3Pro;
+    if (!box) return;
+    var st = P ? P.state() : { pro: false };
+    var isPro = P && P.isPro();
+    var free = (st.free_products || []);
+    var claimable = isPro && !st.freebie ? data.books.filter(function (b) { return sells(b) && free.indexOf(b.product) >= 0; }) : [];
+    var html = '<p><span class="pro-badge">PRO</span> One free book or report every month</p>';
+    if (!isPro) {
+      html += '<p class="text">Pro players get one book or full report free each calendar month.</p><a class="btn btn--small" href="../pro/">See Pro</a>';
+    } else if (st.freebie) {
+      html += '<p class="text">You have claimed this month\'s free pick. It is in My Progress, Purchases. The next one opens on the 1st.</p>';
+    } else if (claimable.length) {
+      html += '<div class="btn-row">' + claimable.map(function (b) { return '<button type="button" class="btn btn--ink btn--small" data-pro-claim="' + esc(b.product) + '">Claim this month\'s free book: ' + esc(b.title) + '</button>'; }).join('') + '</div>';
+    } else {
+      html += '<button type="button" class="btn btn--ink btn--small" disabled>Claim this month\'s free book</button>' +
+        '<p class="small-print">The books are still being written. Until the first one is out, use this month\'s free pick on a full report: finish any toy and tap Claim free.</p>';
+    }
+    box.innerHTML = html + '<p class="small-print" data-pro-books-msg aria-live="polite"></p>';
+    box.querySelectorAll('[data-pro-claim]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var m = box.querySelector('[data-pro-books-msg]');
+        btn.disabled = true;
+        m.textContent = 'Claiming…';
+        P.freebie(btn.getAttribute('data-pro-claim'), null).then(function () {
+          if (window.Web3Pay && window.Web3Pay.forget) window.Web3Pay.forget();
+          m.textContent = 'Yours! Download it from My Progress, Purchases.';
+        }, function (err) { btn.disabled = false; m.textContent = err.message; });
+      });
+    });
+  }
+
   function books(data) {
-    app.innerHTML = hero(data, 'grin') +
+    app.innerHTML = hero(data, 'grin') + '<section class="card pro-card stack stack--tight" data-pro-books></section>' +
       '<ul class="book-grid">' + data.books.map(function (b) {
         return '<li><article class="card book-card">' + bookCover(b) +
           '<div class="shop-info"><h2 class="title-sm">' + esc(b.title) + '</h2>' +
@@ -150,6 +186,8 @@
     app.querySelectorAll('[data-item]').forEach(function (a) {
       a.addEventListener('click', function () { C.track('book_clicked', { book: a.getAttribute('data-item') }); });
     });
+    proBooks(data);
+    document.addEventListener('web3toys:pro', function () { proBooks(data); });
   }
 
   // ---------- About Aki ----------

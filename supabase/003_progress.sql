@@ -205,6 +205,8 @@ end; $$;
 grant execute on function public.equip_cosmetic(text, text) to authenticated;
 
 -- ---------- Leaderboard (display names only) ----------
+-- (026_pro.sql adds a Pro column; run the files in order after re-running this one.)
+drop function if exists public.leaderboard(int);
 create or replace function public.leaderboard(p_limit int default 50)
 returns table (display_name text, avatar_seed text, badge_frame text, certificates int, coins int, is_me boolean)
 language sql stable security definer set search_path = '' as $$

@@ -76,7 +76,7 @@
    "item": "(whole file)",
    "label": "data/business/pages.json",
    "note": "Profile pages at web3.toys/@handle (js/page-view.js, js/page-edit.js, supabase/019_pages.sql). Edit the wording freely. reserved: handles nobody can use (every folder of the site is added automaticall",
-   "hash": "dd2815182d22"
+   "hash": "a0470e52f0d7"
   },
   {
    "file": "data/business/sponsored_rounds.json",
@@ -881,14 +881,14 @@
    "item": "(whole file)",
    "label": "Refunds and delivery",
    "note": "The Refunds and delivery page (Razorpay asks for refund and delivery policies). Plain-English draft: have a lawyer check it.",
-   "hash": "f3032bbca9fc"
+   "hash": "473efb953a76"
   },
   {
    "file": "data/legal/terms.json",
    "item": "(whole file)",
    "label": "Terms of use",
    "note": "The Terms page. Plain-English draft: have a lawyer check it before taking payments. Lines starting with TODO are placeholders.",
-   "hash": "e4641e333e2f"
+   "hash": "99b7eec7a36b"
   },
   {
    "file": "data/prices/ADA.json",
@@ -1001,6 +1001,13 @@
    "label": "data/prices/index.json",
    "note": "CryptoCompare (CoinDesk Data), daily close in USD, last day of each month",
    "hash": "e36f2d4ad04a"
+  },
+  {
+   "file": "data/pro.json",
+   "item": "(whole file)",
+   "label": "web3.toys Pro",
+   "note": "The Go Pro page (pro/, js/pro-page.js) and the Pro words used around the site. Prices here are what the page shows; what Razorpay charges is set by the two plans in Razorpay (Subscriptions, Plans), so",
+   "hash": "535b4b2291a2"
   },
   {
    "file": "data/products.json",

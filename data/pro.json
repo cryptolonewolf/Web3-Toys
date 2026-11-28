@@ -1,0 +1,28 @@
+{
+  "_help": "The Go Pro page (pro/, js/pro-page.js) and the Pro words used around the site. Prices here are what the page shows; what Razorpay charges is set by the two plans in Razorpay (Subscriptions, Plans), so change both together. Keep Pro about learning and fun: coins have no cash value, and Pro is never a way to make money.",
+  "review": true,
+  "title": "web3.toys Pro",
+  "intro": "Play new toys first, earn coins twice as fast and retry quizzes as often as you like. Cancel any time.",
+  "monthly": { "usd": 4.99, "label": "Monthly", "per": "a month", "line": "Cancel any time. Pro stays on until the month you paid for ends." },
+  "yearly": { "usd": 39, "label": "Yearly", "per": "a year", "line": "Save 35% compared with monthly.", "ribbon": "Best value" },
+  "perks": [
+    { "icon": "🔓", "title": "New toys 24 hours early", "line": "Play every new toy from 10:00 IST the day before it opens to everyone." },
+    { "icon": "🪙", "title": "2x coins", "line": "Every coin you earn counts twice. Coins are site points with no cash value." },
+    { "icon": "🧪", "title": "Testing tasks first", "line": "First access to paid testing tasks when available, 24 hours before everyone else." },
+    { "icon": "★", "title": "Pro badge", "line": "On your profile, on the leaderboard and on every certificate you earn while Pro." },
+    { "icon": "🔁", "title": "Unlimited quiz retries", "line": "Free players get one attempt per quiz a day. Pro players can retry straight away." },
+    { "icon": "🙈", "title": "No sponsor ads in toys", "line": "Toys show no sponsor cards while you are Pro." },
+    { "icon": "📘", "title": "A free book or report every month", "line": "Claim one each calendar month from the Books page or a toy's report." },
+    { "icon": "✈️", "title": "Pro Telegram room", "line": "A private room for Pro players. The invite link is on your profile." }
+  ],
+  "faq": [
+    { "q": "How do I cancel?", "a": "Open My Progress, find the Pro card and press Stop renewing. You keep Pro until the end of the period you already paid for and you are not charged again." },
+    { "q": "Can I get a refund?", "a": "We do not refund part of a period already started. If you were charged by mistake, tell us within 7 days and we refund it in full. See the Refunds page." },
+    { "q": "Do coins turn into money?", "a": "No. Coins are site points with no cash value, with or without Pro. Pro is for learning and fun, not a way to make money." },
+    { "q": "What are testing tasks?", "a": "Some projects pay testers to try their product and report what they find. Pro players get first access to paid testing tasks when available. There is no promise of a task or a payment." },
+    { "q": "I have a ZEALY30 or TASKON30 code.", "a": "Redeem it on the Redeem a code page while signed in with X. One code per X account. If you pay for Pro later, the paid period starts the day you pay." },
+    { "q": "Which payment methods work?", "a": "Cards, in US dollars, through Razorpay. International cards work. We never see your card number." },
+    { "q": "Will you ever ask for my wallet keys?", "a": "Never. We will never ask for your seed phrase or private key, for Pro or anything else. Anyone who does is a scammer." }
+  ],
+  "limitMessage": "That was your attempt for today. Come back tomorrow for another go, or go Pro for unlimited retries."
+}

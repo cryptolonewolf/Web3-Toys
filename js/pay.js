@@ -314,6 +314,6 @@
 
   A.onChange(function () { bought = null; });
 
-  window.Web3Pay = { businessProducts: businessProducts, callUrl: callUrl, money: !!(CFG.enabled || CFG.crypto), enabled: true, crypto: !!CFG.crypto, checkCrypto: checkCrypto, products: products, price: price, currency: guessCurrency, buy: buy, download: download, purchases: purchases, owns: owns };
+  window.Web3Pay = { businessProducts: businessProducts, callUrl: callUrl, money: !!(CFG.enabled || CFG.crypto), enabled: true, crypto: !!CFG.crypto, checkCrypto: checkCrypto, products: products, price: price, currency: guessCurrency, buy: buy, download: download, purchases: purchases, owns: owns, forget: function () { bought = null; } };
   document.dispatchEvent(new CustomEvent('web3pay:ready'));
 })();

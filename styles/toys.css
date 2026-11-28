@@ -7806,3 +7806,41 @@ body:is([data-page="launch-your-toy"], [data-page="test-your-product"], [data-pa
 .ac-draft { font-weight: 800; background: var(--yellow); }
 /* Course pages have their own Back / Next bar at the bottom: no Earn button over it. */
 body[data-course-page] .earn-fab { display: none !important; }
+/* ---------- Pro membership (js/pro.js, js/pro-page.js, js/claim.js) ---------- */
+.topnav-pro::before { content: '★'; margin-right: 4px; color: var(--violet); }
+.pro-badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; font: 700 12px/1.6 var(--font-display); letter-spacing: .6px; color: var(--ink); background: var(--violet); border: 2px solid var(--ink); border-radius: 999px; vertical-align: middle; white-space: nowrap; }
+.pro-badge::before { content: '★'; }
+.pro-badge--big { padding: 3px 12px; font-size: 16px; }
+.pro-2x { padding: 0 6px; font: 700 12px var(--font-display); background: var(--violet); border-radius: 999px; }
+.pro-hero { background: linear-gradient(135deg, #efe8ff, var(--cream)); }
+.pro-plans { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.pro-plan { position: relative; display: grid; gap: 8px; align-content: start; }
+.pro-plan.is-best { background: #f3eeff; }
+.pro-plan .pro-price { margin: 0; font: 700 34px var(--font-display); color: var(--ink); }
+.pro-plan .pro-price small { font-size: 16px; font-weight: 600; color: var(--ink-muted); }
+.pro-ribbon { position: absolute; top: -12px; right: 12px; padding: 2px 10px; font: 700 13px var(--font-display); background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; }
+.pro-perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.pro-perks li { display: grid; grid-template-columns: 32px 1fr; gap: 2px 10px; align-items: start; padding: 12px; background: var(--white); border: 2px solid var(--ink); border-radius: 14px; }
+.pro-perks li > span { grid-row: span 2; font-size: 24px; line-height: 1; }
+.pro-perks b { font-family: var(--font-display); }
+.pro-perks p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.pro-preview { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px; background: var(--white); border: 2px dashed var(--ink); border-radius: 14px; }
+.pro-faq details { padding: 10px 12px; background: var(--white); border: 2px solid var(--ink); border-radius: 12px; }
+.pro-faq details + details { margin-top: 8px; }
+.pro-faq summary { cursor: pointer; font: 700 16px var(--font-display); }
+.pro-faq p { margin: 8px 0 0; }
+.pro-banner { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 10px 14px; font-weight: 700; background: #efe8ff; border: 2px solid var(--ink); border-radius: 14px; }
+.pro-banner .btn { width: auto; }
+.pro-card { background: #f6f2ff; }
+.pro-card .pro-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pro-early { display: inline-block; padding: 1px 8px; font: 700 12px var(--font-display); background: var(--violet); border: 2px solid var(--ink); border-radius: 999px; }
+.claim-code { display: flex; flex-wrap: wrap; gap: 8px; }
+.claim-code input { flex: 1 1 180px; min-width: 0; min-height: 48px; padding: 8px 12px; font: 700 20px var(--font-display); letter-spacing: 1px; text-transform: uppercase; border: var(--line-thin); border-radius: 12px; }
+.claim-code .btn { width: auto; }
+.quiz-limit { background: #f3eeff; }
+.tile-notify.tile-pro { text-decoration-color: var(--violet); }
+.tile-sticker.tile-pro-early { background: var(--violet); }
+.adm-form-row { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.adm-form-row .label { display: grid; gap: 4px; }
+.pro-ending { margin: 0 auto 12px; max-width: 1100px; }
+.pro-ending .btn-row { display: flex; gap: 6px; align-items: center; }

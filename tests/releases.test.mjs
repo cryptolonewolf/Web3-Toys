@@ -160,6 +160,33 @@ describe('Release schedule', () => {
     }
   });
 
+  it('Pro players with a signed pass open a toy 24 hours early, and only then', async () => {
+    const { createRequire } = await import('node:module');
+    const pass = createRequire(import.meta.url)('../api/pro-pass.js');
+    const real = globalThis.fetch;
+    const soon = new Date(Date.now() + 20 * 3600e3).toISOString();
+    const later = new Date(Date.now() + 30 * 3600e3).toISOString();
+    const toys = [{ id: 'web3-roles', path: 'web3-roles/', date: soon, ready: true },
+      { id: 'first-job', path: 'first-job/', date: later, ready: true }];
+    globalThis.fetch = async (u) => (String(u).endsWith('/data/releases.json') ? new Response(JSON.stringify({ newDays: 7, toys })) : new Response('[]'));
+    process.env.CERT_SECRET = 'test-secret';
+    try {
+      const exp = String(Date.now() + 3600e3);
+      assert.equal(await mw.proSignature('test-secret', exp), pass.sign('test-secret', exp), 'same signature on both sides');
+      const good = { cookie: 'w3pro=' + exp + '.' + pass.sign('test-secret', exp) };
+      assert.equal(await mw.default(new Request('https://web3.toys/web3-roles/', { headers: good })), undefined, 'Pro opens within 24h');
+      assert.equal((await mw.default(new Request('https://web3.toys/first-job/', { headers: good }))).status, 307, 'not more than 24h early');
+      assert.equal((await mw.default(new Request('https://web3.toys/web3-roles/'))).status, 307, 'free players wait');
+      const forged = { cookie: 'w3pro=' + exp + '.' + pass.sign('wrong', exp) };
+      assert.equal((await mw.default(new Request('https://web3.toys/web3-roles/', { headers: forged }))).status, 307, 'forged pass');
+      const old = String(Date.now() - 1000);
+      assert.equal((await mw.default(new Request('https://web3.toys/web3-roles/', { headers: { cookie: 'w3pro=' + old + '.' + pass.sign('test-secret', old) } }))).status, 307, 'expired pass');
+    } finally {
+      globalThis.fetch = real;
+      delete process.env.CERT_SECRET;
+    }
+  });
+
   it('the database keeps overrides admin only and needs consent for Notify me', () => {
     const sql = read('supabase/010_releases.sql');
     assert.ok(sql.includes("if not public.is_admin() then raise exception 'Admins only'"));

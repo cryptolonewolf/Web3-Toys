@@ -2,7 +2,7 @@
   "_help": "The Terms page. Plain-English draft: have a lawyer check it before taking payments. Lines starting with TODO are placeholders.",
   "review": true,
   "title": "Terms of use",
-  "updated": "17 November 2026",
+  "updated": "28 November 2026",
   "intro": "By using web3.toys you agree to these terms. They are written to be short and readable.",
   "sections": [
     {
@@ -66,6 +66,18 @@
         "Prices are shown before you pay, in Indian rupees or US dollars. Crypto payments are for the US dollar price, converted at checkout. Taxes are added where the law requires.",
         "Digital products (reports, certificates, exports and books) are delivered as downloads in your account straight after payment.",
         "Refunds follow our Refunds page."
+      ]
+    },
+    {
+      "id": "pro",
+      "title": "Pro membership",
+      "list": [
+        "Pro is an optional membership: $4.99 a month or $39 a year. It renews automatically until you cancel. Cancel any time on your profile; Pro stays on until the end of the period you paid for.",
+        "What Pro includes: new toys 24 hours before everyone else, 2x coins, first access to paid testing tasks when available, unlimited quiz retries, a Pro badge, no sponsor ads inside toys, one free book or report each calendar month, and the Pro Telegram room.",
+        "Coins are site points with no cash value, with or without Pro. Pro is for learning and fun, not a way to make money. Paid testing tasks are separate work with their own rules (see Paid product testing), and Pro does not promise any task or payment.",
+        "Promo codes (like ZEALY30 and TASKON30) give free Pro for the days shown, only while the code is open and has claims left. One promo code per X account, ever. If you already have Pro, the free days are added after your current Pro ends.",
+        "We will never ask for your seed phrase or private key, for Pro or anything else.",
+        "We may change what Pro includes or its price. Changes to the price apply from your next renewal, and we tell you first. Refunds: see the Refunds and delivery page."
       ]
     },
     {

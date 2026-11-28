@@ -102,15 +102,17 @@
     b.querySelector('[data-change]').addEventListener('click', function () { certs = Math.max(certs, minCerts()); joinForm(); });
     A.client.rpc('open_tests').then(must).then(function (rows) {
       var el = b.querySelector('[data-open]');
-      if (!rows.length) { el.innerHTML = '<p class="text">No open tests right now. New tests appear here, usually a few each month.</p>'; return; }
+      var proLine = window.WEB3TOYS.pro && window.WEB3TOYS.pro.active() ? '' : '<p class="small-print"><a href="../pro/">Pro players</a> get first access to paid testing tasks when available, 24 hours before everyone else.</p>';
+      if (!rows.length) { el.innerHTML = '<p class="text">No open tests right now. New tests appear here, usually a few each month.</p>' + proLine; return; }
       el.innerHTML = '<ul class="tst-list">' + rows.map(function (t) {
         var st = t.my_status;
         return '<li class="card stack stack--tight"><div class="cap-row"><b>' + esc(t.project) + ': ' + esc(t.title) + '</b>' + (st ? '<span class="chip is-mint">' + esc(P.statuses[st] || st) + '</span>' : '') + '</div>' +
+          (t.pro_early ? '<p><span class="pro-early">★ Pro early access</span> <span class="small-print">Open to everyone 24 hours after Pro players.</span></p>' : '') +
           (t.intro ? '<p class="text">' + esc(t.intro) + '</p>' : '') +
           '<p class="small-print">' + (t.tasks || []).length + ' tasks · about ' + t.minutes + ' min · ' + money(t.reward_usd) + ' in stablecoins + ' + t.coins + ' coins if approved · ' + t.spots_left + ' spots left' + (t.network_note ? ' · ' + esc(t.network_note) : '') + '</p>' +
           (!st && t.spots_left > 0 ? '<button type="button" class="btn btn--ink btn--small" data-start="' + esc(t.id) + '">Start this test</button>' : '') +
           (st === 'started' ? '<button type="button" class="btn btn--ink btn--small" data-start="' + esc(t.id) + '">Continue</button>' : '') + '</li>';
-      }).join('') + '</ul>';
+      }).join('') + '</ul>' + proLine;
       el.querySelectorAll('[data-start]').forEach(function (btn) {
         btn.addEventListener('click', function () { var t = rows.filter(function (x) { return x.id === btn.getAttribute('data-start'); })[0]; t.my_status === 'started' ? begin(t, {}) : safety(t); });
       });

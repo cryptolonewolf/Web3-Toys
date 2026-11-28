@@ -6,6 +6,7 @@
   var C = window.Web3Common;
   var esc = C.esc;
   var app = document.getElementById('app');
+  var site = window.WEB3TOYS;
   var progress = Web3Progress.load(window.localStorage);
   // The release schedule (js/releases.js) decides which scheduled toys are
   // live; if it cannot load, home.json's own status is used.
@@ -15,6 +16,16 @@
   Promise.all([C.loadJson('data/home.json'), C.loadJson('data/ranks.json'), rel])
     .then(function (r) { homeData = r[0]; rankList = r[1].ranks; R = r[2]; render(homeData, rankList); tick(); })
     .catch(function (err) { app.innerHTML = C.loadError(err); });
+
+  // Pro changed (logged in, paid, code redeemed): redraw for early access.
+  document.addEventListener('web3toys:pro', function () { if (homeData && R) render(homeData, rankList); });
+  // A Pro early toy: get a fresh early-access pass first (api/pro-pass.js).
+  app.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-pro-early]');
+    if (!a || !window.Web3Pro) return;
+    e.preventDefault();
+    window.Web3Pro.pass(true).then(function () { location.href = a.href; });
+  });
 
   // Countdowns on locked cards; when one reaches zero the page redraws and
   // the toy moves up to its section.
@@ -62,6 +73,8 @@
   // unlocks, a countdown in the last 7 days, and Notify me. The card opens
   // the teaser page (soon/).
   function locked(c, ri) {
+    var early = R.proEarly && R.proEarly(c.id);
+    if (early && site.pro && site.pro.active() && c.path) return proOpen(c, ri);
     var future = ri.at && ri.at.getTime() > R.now().getTime();
     var when = future ? 'Unlocks ' + R.dayLabel(ri.at) : 'Coming soon';
     var said = c.title + '. ' + (ri.toy.hook || c.blurb || '') + ' ' + when + '.';
@@ -72,7 +85,16 @@
     var cd = future ? '<span data-cd="' + ri.at.getTime() + '">' + R.countdown(ri.at) + '</span>' : '';
     return '<li class="tile-locked"><a class="xcard xcard--' + esc(c.id) + ' is-soon is-locked" href="' + href + '" aria-label="' + esc(said) + '">' + inner + '</a>' +
       '<p class="tile-when"><span class="tile-name">' + esc(c.title) + '</span><b>' + esc(when) + '</b>' + cd + '</p>' +
-      '<a class="tile-notify" href="' + href + '#notify">' + (R.asked(c.id) ? '✓ We will tell you' : '🔔 Notify me') + '</a></li>';
+      (early ? '<a class="tile-notify tile-pro" href="pro/">★ Play it now with Pro</a>' : '<a class="tile-notify" href="' + href + '#notify">' + (R.asked(c.id) ? '✓ We will tell you' : '🔔 Notify me') + '</a>') + '</li>';
+  }
+
+  // Pro players: a toy in its 24 hour early window is open to them.
+  function proOpen(c, ri) {
+    var said = c.title + '. ' + (ri.toy.hook || c.blurb || '') + ' Pro early access: open now.';
+    var inner = (Web3Cards.card(c.id, c.title, esc) || '<span class="xtitle">' + esc(c.title) + '</span>') +
+      '<img class="tile-img" src="' + coverPath(c.id) + '" alt="" loading="lazy" onload="this.parentNode.classList.add(\'has-cover\')" onerror="this.remove()" />' +
+      '<span class="tile-sticker tile-new tile-pro-early" aria-hidden="true">★ Pro early</span>';
+    return '<li><a class="xcard xcard--' + esc(c.id) + '" href="' + esc(c.path) + '" data-pro-early aria-label="' + esc(said) + '">' + inner + '</a></li>';
   }
 
   function render(home, ranks) {

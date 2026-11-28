@@ -14,6 +14,7 @@
     { label: 'Toys', href: '' },
     { label: 'Tools', href: 'builder/' },
     { label: 'Project Quests', href: 'academy/' },
+    { label: 'Pro', href: 'pro/', cls: 'topnav-pro' },
   ];
   var CALL = { label: 'Book a Call', href: 'book-a-call/' };
   // For Projects (switched on by business.live in config.js, planned for
@@ -108,7 +109,7 @@
 
   function menuLinks(cls) {
     return MENU.map(function (m) {
-      return '<a class="' + cls + '" href="' + ROOT + m.href + '"' + (here(m.href) ? ' aria-current="page"' : '') + '>' + m.label + '</a>';
+      return '<a class="' + cls + (m.cls ? ' ' + m.cls : '') + '" href="' + ROOT + m.href + '"' + (here(m.href) ? ' aria-current="page"' : '') + '>' + m.label + '</a>';
     }).join('');
   }
 
@@ -167,7 +168,7 @@
   // already has (Educational only, by BuildWithAki).
   var FOOTER_COLS = [
     { title: 'Play and learn', links: [['Toys', ''], ['Tools', 'builder/'], ['Project Quests', 'academy/'], ['Real Toys', 'real-toys/'], ['Books', 'books/'], ['Leaderboard', 'leaderboard/']] },
-    { title: 'You', links: [['My Progress', 'progress/'], ['Check a certificate', 'verify/'], ['Become a tester', 'testers/', 'biz'], ['Claim My Page', 'my-page/', 'biz']] },
+    { title: 'You', links: [['My Progress', 'progress/'], ['Check a certificate', 'verify/'], ['Go Pro', 'pro/'], ['Redeem a Pro code', 'claim/'], ['Become a tester', 'testers/', 'biz'], ['Claim My Page', 'my-page/', 'biz']] },
     { title: 'For projects', links: [['Launch Your Own Toy', 'launch-your-toy/', 'biz'], ['Test Your Product', 'test-your-product/', 'biz'], ['Advertise', 'advertise/', 'biz'], ['List your Quest', 'academy/list-your-project/'], ['Pages directory', 'pages/', 'biz'], ['Work with us', 'work-with-us/', 'nobiz'], ['Book a Call', 'book-a-call/']] },
     { title: 'About', links: [['About Aki', 'about/'], ['Contact', 'contact/'], ['Privacy', 'privacy/'], ['Terms', 'terms/'], ['Refunds', 'refunds/']] },
   ];
@@ -407,6 +408,16 @@
     return p[kind] != null ? p[kind] : COIN_DEFAULTS[kind] || 0;
   }
 
+  // Pro players earn 2x coins. js/pro.js keeps this copy up to date; the
+  // account's coins are doubled on the server (supabase/026_pro.sql), this
+  // copy only makes the numbers on screen match.
+  function proActive() {
+    try {
+      var s = JSON.parse(localStorage.getItem('web3toys.pro.v1') || 'null');
+      return Boolean(s && s.pro && Date.parse(s.until) > Date.now());
+    } catch (e) { return false; }
+  }
+
   // award('share', 'scam', 'Shared Spot the Scam', button). Returns the coins
   // given (0 if this was already claimed).
   function award(kind, key, label, el) {
@@ -414,14 +425,16 @@
     var id = kind + ':' + key;
     var n = coinAmount(kind);
     if (!n || w.claimed[id]) return 0;
+    var pro = proActive();
+    if (pro) n *= 2;
     w.claimed[id] = Date.now();
     w.balance += n;
-    w.history.unshift({ id: id, at: new Date().toISOString().slice(0, 10), label: label, coins: n });
+    w.history.unshift({ id: id, at: new Date().toISOString().slice(0, 10), label: label + (pro ? ' (2x Pro)' : ''), coins: n });
     w.history = w.history.slice(0, 50);
     saveWallet(w);
     showCoins();
     queueTags();
-    popCoins(n, el);
+    popCoins(n, el, pro);
     // Logged-in players: js/sync.js saves it to their account.
     document.dispatchEvent(new CustomEvent('web3toys:changed', { detail: { kind: kind, key: key } }));
     if (kind === 'finish' || kind === 'certificate') logEvent('finish', key);
@@ -431,13 +444,13 @@
   }
 
   // "+10" floating up from the button that earned it.
-  function popCoins(n, el) {
+  function popCoins(n, el, pro) {
     var counter = document.querySelector('.coin-count');
     var target = el || (counter && counter.offsetParent ? counter : document.querySelector('.menu-btn'));
     var tag = document.createElement('span');
     tag.className = 'coin-pop';
     tag.setAttribute('role', 'status');
-    tag.innerHTML = '+' + n + ' ' + icon('coin') + '<span class="sr-only"> coins</span>';
+    tag.innerHTML = '+' + n + ' ' + icon('coin') + '<span class="sr-only"> coins</span>' + (pro ? ' <span class="pro-2x">2x Pro</span>' : '');
     var r = target ? target.getBoundingClientRect() : { left: innerWidth / 2, top: 80, width: 0 };
     tag.style.left = Math.min(innerWidth - 80, Math.max(8, r.left + r.width / 2 - 30)) + 'px';
     tag.style.top = Math.max(70, r.top - 10) + 'px';
@@ -473,7 +486,7 @@
     var claimed = wallet().claimed;
     document.querySelectorAll('[data-share], ' + X_LINKS).forEach(function (el) {
       var kind = el.matches(X_LINKS) ? 'x' : 'share';
-      var n = coinAmount(kind);
+      var n = coinAmount(kind) * (proActive() ? 2 : 1);
       if (!n) return;
       var done = Boolean(claimed[kind + ':' + pageKey()]);
       var tag = el.querySelector('.coin-tag');
@@ -527,6 +540,7 @@
     businessOn: businessOn,
     keepReferral: function (c) { keepReferral(c); },
     coins: { award: award, wallet: wallet, amount: coinAmount, refresh: showCoins, pageKey: pageKey },
+    pro: { active: proActive },
   };
 
   // Accounts load only when config.js has the Supabase settings.
@@ -543,7 +557,7 @@
     var need = window.Web3Progress ? [] : ['js/progress.js'];
     if (!window.Web3Avatar) need.push('js/avatar.js');
     var after = (window.Web3EarnTasks ? [] : ['js/earn-tasks.js']).concat(['js/earn-fab.js']);
-    load(need.concat(['js/vendor/supabase-2.117.3.js', 'js/auth.js', 'js/log.js', 'js/sync.js', 'js/pay.js'], after));
+    load(need.concat(['js/vendor/supabase-2.117.3.js', 'js/auth.js', 'js/log.js', 'js/sync.js', 'js/pay.js', 'js/pro.js'], after));
   }
 
   // Loading screen: the hexagon icon until the page draws its content

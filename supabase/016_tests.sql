@@ -91,6 +91,8 @@ drop policy if exists "own runs read" on public.test_runs;
 create policy "own runs read" on public.test_runs for select using (auth.uid() = user_id or public.is_admin());
 
 -- Open tests for this tester, with spots left (no project secrets beyond the task list).
+-- (026_pro.sql adds Pro early access; run the files in order after re-running this one.)
+drop function if exists public.open_tests();
 create or replace function public.open_tests()
 returns table (id uuid, project text, title text, intro text, url text, network_note text, tasks jsonb, reward_usd numeric, coins int, minutes int, spots_left int, my_status text)
 language sql stable security definer set search_path = '' as $$
