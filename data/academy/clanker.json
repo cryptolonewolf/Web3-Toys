@@ -6,7 +6,9 @@
   "editorial": true,
   "badge": "Clanker Explained",
   "tagline": "How Clanker launches tokens from a post on X or Farcaster: supply, taxes, fees and warning tags.",
+  "hook": "How Clanker turns a post into a token",
   "logo": "assets/academy/clanker/logo.svg",
+  "cover": "assets/academy/clanker/cover.svg",
   "colors": {
     "primary": "#2E2258",
     "accent": "#C9B6FF",
@@ -17,7 +19,7 @@
   "chain": "Base",
   "category": "Launchpads",
   "minutes": 5,
-  "vetted": false,
+  "vetted": true,
   "checked": "2026-11-26",
   "sources": [
     "https://clanker.gitbook.io/documentation/tokens/token-deployments",

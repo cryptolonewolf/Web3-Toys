@@ -137,6 +137,17 @@
       }).join('') + '</div></details>';
   }
 
+  // The player button in the top bar. A page can give it its own main
+  // action (body data-play-label and data-play-href), so the top bar and the
+  // page's hero say the same thing; data-play-solo also shows it on
+  // computers in place of the Launch button (Launch stays in For Projects).
+  function playButton() {
+    var b = document.body;
+    var label = b.getAttribute('data-play-label') || 'Start playing';
+    var href = b.getAttribute('data-play-href') || ROOT + '#shelf-beginners';
+    return '<a class="btn btn--ink btn--play" href="' + href.replace(/"/g, '') + '">' + label.replace(/[<>&"]/g, '') + '</a>';
+  }
+
   function buildTopbar() {
     var bar = document.getElementById('topbar');
     if (!bar) return;
@@ -150,7 +161,7 @@
       '<nav class="topnav" id="topnav" aria-label="Main">' + menuLinks('topnav-link') + (biz ? projectsMenu() : '') +
       '<a class="topnav-link menu-coins" href="' + ROOT + 'progress/#coins" hidden>' + icon('coin') + '&nbsp;<span data-coin-count>0</span>&nbsp;coins</a></nav>' +
       '<a class="coin-count" href="' + ROOT + 'progress/#coins" hidden title="Your coins">' + icon('coin') + '<span data-coin-count>0</span><span class="sr-only"> coins</span></a>' +
-      '<a class="btn btn--ink btn--play" href="' + ROOT + '#shelf-beginners">Start playing</a>' +
+      playButton() +
       cta +
       '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="topnav"><span class="sr-only">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>' +
       '</div>';

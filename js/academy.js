@@ -11,6 +11,7 @@
   var courses = [];
   var chain = '';
   var category = '';
+  var bound = false;
 
   C.loadJson('../data/academy/index.json')
     .then(function (idx) {
@@ -38,28 +39,73 @@
       }).join('') + '</div></div>';
   }
 
+  // One sentence of 12 words or fewer: the hook, else the tagline up to its first colon or comma.
+  function line(c) {
+    var t = String(c.hook || c.tagline || c.name).split(/[:,]/)[0].trim().split(/\s+/);
+    return t.slice(0, 12).join(' ') + (t.length > 12 ? '…' : '');
+  }
+
+  // A card is one sentence and one picture (the project's sign), with the
+  // Sponsored label on the picture. Time and chain go in the caption below.
   function card(c) {
     var done = progress.certificates['academy:' + c.id];
-    return '<li><a class="card ac-card" href="course/?id=' + encodeURIComponent(c.id) + '" style="--p:' + esc(c.colors.primary) + ';--a:' + esc(c.colors.accent) + ';--t:' + esc(c.colors.text) + '">' +
-      '<div class="ac-card-top"><img class="ac-logo" src="../' + esc(c.logo) + '" alt="" width="56" height="56" />' +
-      '<span class="ac-sponsored' + (c.editorial ? ' is-editorial' : '') + '">' + Academy.label(c) + '</span>' + (done ? '<span class="ac-done" title="Passed">✓</span>' : '') + '</div>' +
-      '<div class="ac-card-body"><h2 class="title-sm">' + esc(c.name) + '</h2>' +
-      (c.tagline ? '<p class="small-print">' + esc(c.tagline) + '</p>' : '') +
-      '<div class="chips"><span class="chip is-white">' + c.minutes + ' min</span><span class="chip is-white">' + c.lessons.length + ' lessons</span>' +
-      '<span class="chip is-white">' + esc(c.chain) + '</span><span class="chip is-white">' + esc(c.category) + '</span></div>' +
-      '<p class="ac-pro-preview">Earn: <span class="pro-tag" style="--p:' + esc(c.colors.primary) + ';--a:' + esc(c.colors.accent) + '">' + esc(Academy.badge(c)) + '</span></p>' +
-      '</div></a></li>';
+    var cap = [c.minutes + ' min', 'Quiz + certificate'];
+    return '<li><a class="card ac-tile" href="course/?id=' + encodeURIComponent(c.id) + '">' +
+      '<span class="ac-tile-line">' + esc(line(c)) + '</span>' +
+      '<span class="ac-tile-pic" style="--p:' + esc(c.colors.primary) + ';--t:' + esc(c.colors.text) + '">' +
+      (c.cover ? '<img class="ac-tile-art" src="../' + esc(c.cover) + '" alt="" loading="lazy" />' : '') + sign(c, 'ac-sign') + '<span class="ac-go" aria-hidden="true">→</span>' +
+      '<span class="ac-sponsored' + (c.editorial ? ' is-editorial' : '') + '">' + Academy.label(c) + '</span></span></a>' +
+      '<p class="tile-cap" aria-hidden="true">' + cap.join(' · ') + (done ? '<b>✓ Passed</b>' : '') + '</p></li>';
+  }
+
+  // A quest's sign: its own logo on its own colour, like a little banner.
+  function sign(c, cls) {
+    return '<span class="' + cls + '" style="--p:' + esc(c.colors.primary) + ';--t:' + esc(c.colors.text) + '">' +
+      '<img src="../' + esc(c.logo) + '" alt="" loading="lazy" /><b>' + esc(c.name) + '</b></span>';
+  }
+
+  // Hero: a count chip, one headline, one line, one button, and the picture:
+  // the first quest as you finish it (its sign, quiz passed, the badge).
+  function kicker() {
+    var names = courses.filter(function (x) { return !x.fictional; }).map(function (x) { return x.project && x.project.name || x.name || x.title; }).filter(Boolean);
+    if (!names.length) return 'Project Quests';
+    if (names.length === 1) return 'A quest on ' + names[0];
+    if (names.length <= 3) return 'Quests on ' + names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+    return 'Quests on ' + names.slice(0, 2).join(', ') + ' + ' + (names.length - 2) + ' more';
+  }
+  function hero() {
+    var n = courses.length;
+    // The picture uses a real project when there is one (fictional test
+    // quests only if nothing else is listed).
+    var c = courses.filter(function (x) { return !x.fictional; })[0] || courses[0];
+    // The picture is the reward: the certificate you get, with the badge seal.
+    var shot = c ? '<div class="ac-cert-wrap" aria-hidden="true"><span class="ac-cert-back"></span><div class="ac-cert">' + sign(c, 'ac-sign') +
+      '<div class="ac-cert-body"><small>Certificate</small><b>' + esc(Academy.badge(c)) + '</b>' +
+      '<span class="ac-cert-to">Awarded to <u>you</u></span><span class="ac-cert-pass">✓ Quiz passed</span></div>' +
+      '<span class="ac-seal">★</span></div></div>' : '';
+    return '<section class="home-hero hub-hero ac-hero" aria-labelledby="ac-title"><div class="hh-copy">' +
+      '<p class="hh-kicker">' + esc(kicker()) + '</p>' +
+      '<h1 class="hh-title" id="ac-title">Learn a real web3 project in 5 minutes.</h1>' +
+      '<p class="hh-line">Pass the free quiz. Get the certificate.</p>' +
+      '<a class="btn btn--ink hh-cta" href="#quests">Start a quest</a></div>' + shot + '</section>';
   }
 
   function render() {
     var list = Academy.filterCourses(courses, chain, category);
     app.innerHTML =
-      '<section class="tool-head stack stack--tight"><h1 class="tool-title">Project Quests</h1>' +
-      '<p class="text text--ink">Pick a real web3 project, learn how it works in 5 minutes, then beat the quiz to unlock its Pro badge and a certificate you can share.</p>' +
-      '<p class="tool-disclaimer">Sponsored Project Quests are paid for by the project. Ones marked Not sponsored are our own explainers: nobody paid for them. web3.toys does not endorse any token. Not financial advice.</p></section>' +
-      (courses.length ? '<div class="ac-filters">' + chips('Chain', 'chain', chain) + chips('Category', 'category', category) + '</div>' : '') +
-      (list.length ? '<ul class="ac-grid">' + list.map(card).join('') + '</ul>' : '<p class="card text">No quests match. Try All.</p>') +
-      '<a class="card ac-list" href="list-your-project/"><span class="title-sm">Run a web3 project?</span><span class="text">Turn it into a Quest players love. See how it works →</span></a>';
+      hero() +
+      (courses.length > 6 ? '<div class="ac-filters">' + chips('Chain', 'chain', chain) + chips('Category', 'category', category) + '</div>' : '') +
+      (list.length ? Web3Chapters.html({ id: 'quests', anchor: 'quests', icon: '🎓', color: 'violet', title: 'Pick a quest', line: list.length > 1 ? list.length + ' quests. Each ends with a quiz and a certificate.' : 'Ends with a quiz and a certificate.' }, list.map(card)) : '<p class="card text">No quests match. Try All.</p>') +
+      (courses.length ? '<section class="home-outro ac-outro"><h2 class="home-outro-title">Your first certificate is 5 minutes away.</h2>' +
+        '<p class="home-outro-line">Free. Every quest is checked against the project\'s own docs.</p>' +
+        '<a class="btn btn--ink home-outro-cta" href="#quests">Start a quest</a></section>' : '') +
+      '<a class="ac-list-link" href="list-your-project/">Run a web3 project? Get a quest made about it →</a>' +
+      '<p class="tool-disclaimer ac-small">Sponsored quests are paid for by the project. Not sponsored ones are our own explainers. We endorse no token.</p>';
+    // Phones swipe the row (no See all there), so the line says so.
+    var ql = app.querySelector('#quests') && app.querySelector('.chapter-line');
+    if (ql && list.length > 1) ql.innerHTML = '<span class="ac-on-phone">' + list.length + ' quests. Swipe to see them all.</span><span class="ac-on-wide">' + esc(ql.textContent) + '</span>';
+    if (!bound) { Web3Chapters.bind(app); bound = true; }
+    Web3Chapters.fit(app);
     app.querySelectorAll('[data-chain]').forEach(function (b) {
       b.addEventListener('click', function () { chain = b.getAttribute('data-chain'); render(); site.sound.play('tick'); });
     });

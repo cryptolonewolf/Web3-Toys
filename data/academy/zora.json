@@ -6,7 +6,9 @@
   "editorial": true,
   "badge": "Zora Explained",
   "tagline": "How creator coins and post coins work on Zora: supply, fees, rewards and the risks.",
+  "hook": "How Zora turns posts into coins",
   "logo": "assets/academy/zora/logo.svg",
+  "cover": "assets/academy/zora/cover.svg",
   "colors": {
     "primary": "#1E2A44",
     "accent": "#9BD0FF",
@@ -17,7 +19,7 @@
   "chain": "Base",
   "category": "Launchpads",
   "minutes": 5,
-  "vetted": false,
+  "vetted": true,
   "checked": "2026-11-26",
   "sources": [
     "https://docs.zora.co/coins",

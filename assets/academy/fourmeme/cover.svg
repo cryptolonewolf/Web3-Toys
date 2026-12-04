@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="Meme coins stacked on a launch ramp">
+  <g stroke="#1F1B2E" stroke-width="4" stroke-linejoin="round">
+    <path d="M20 132 H220 L220 118 L60 118 Z" fill="#F3C64B"/>
+    <path d="M60 118 L200 42 L214 54 L84 118 Z" fill="#FFFFFF"/>
+    <ellipse cx="110" cy="96" rx="22" ry="9" fill="#FFD93D"/>
+    <path d="M88 96 V86 M132 96 V86" />
+    <ellipse cx="110" cy="86" rx="22" ry="9" fill="#FFD93D"/>
+    <ellipse cx="110" cy="76" rx="22" ry="9" fill="#FFD93D"/>
+    <circle cx="176" cy="40" r="20" fill="#FFD93D"/>
+    <circle cx="170" cy="36" r="3" fill="#1F1B2E"/><circle cx="182" cy="36" r="3" fill="#1F1B2E"/>
+    <path d="M168 46 C172 50 180 50 184 46" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M150 52 L136 58 M152 62 L140 70" stroke="#F3C64B" stroke-width="5" stroke-linecap="round"/>
+</svg>

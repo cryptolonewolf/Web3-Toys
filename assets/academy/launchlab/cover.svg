@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="Small rockets taking off from one launch pad">
+  <g stroke="#1F1B2E" stroke-width="4" stroke-linejoin="round">
+    <rect x="30" y="118" width="180" height="18" rx="6" fill="#A88BFF"/>
+    <path d="M120 16 C138 32 142 56 140 86 H100 C98 56 102 32 120 16 Z" fill="#FFFFFF"/>
+    <circle cx="120" cy="52" r="9" fill="#A88BFF"/>
+    <path d="M100 70 L86 92 L100 88 Z M140 70 L154 92 L140 88 Z" fill="#FFD93D"/>
+    <path d="M108 86 L120 112 L132 86 Z" fill="#FF6B6B"/>
+    <path d="M56 70 C64 78 66 90 64 104 H48 C46 90 48 78 56 70 Z" fill="#FFFFFF"/>
+    <path d="M50 104 L56 114 L62 104 Z" fill="#FFD93D"/>
+    <path d="M184 62 C192 70 194 84 192 100 H176 C174 84 176 70 184 62 Z" fill="#FFFFFF"/>
+    <path d="M178 100 L184 112 L190 100 Z" fill="#FFD93D"/>
+  </g>
+</svg>

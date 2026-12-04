@@ -6,7 +6,9 @@
   "editorial": true,
   "badge": "Four.meme Explained",
   "tagline": "How the BNB Chain memecoin launchpad works: the bonding curve, PancakeSwap, fees and tax tokens.",
+  "hook": "How Four.meme launches BNB Chain memecoins",
   "logo": "assets/academy/fourmeme/logo.svg",
+  "cover": "assets/academy/fourmeme/cover.svg",
   "colors": {
     "primary": "#2A2412",
     "accent": "#F3C64B",
@@ -17,7 +19,7 @@
   "chain": "BNB Chain",
   "category": "Launchpads",
   "minutes": 5,
-  "vetted": false,
+  "vetted": true,
   "checked": "2026-11-26",
   "sources": [
     "https://four-meme.gitbook.io/four.meme/guide/how-it-works",

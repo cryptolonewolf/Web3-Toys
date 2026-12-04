@@ -6,7 +6,9 @@
   "editorial": true,
   "badge": "LaunchLab Explained",
   "tagline": "How Raydium's launch program on Solana works, and the launchpads built on top of it.",
+  "hook": "How Raydium's Solana launch program works",
   "logo": "assets/academy/launchlab/logo.svg",
+  "cover": "assets/academy/launchlab/cover.svg",
   "colors": {
     "primary": "#231C4A",
     "accent": "#A88BFF",
@@ -17,7 +19,7 @@
   "chain": "Solana",
   "category": "Launchpads",
   "minutes": 5,
-  "vetted": false,
+  "vetted": true,
   "checked": "2026-11-26",
   "sources": [
     "https://docs.raydium.io/products/launchlab",

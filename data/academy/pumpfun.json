@@ -6,7 +6,9 @@
   "editorial": true,
   "badge": "Pump.fun Explained",
   "tagline": "How the Solana memecoin launchpad works: the bonding curve, graduation, fees and the risks.",
+  "hook": "How Pump.fun launches Solana memecoins",
   "logo": "assets/academy/pumpfun/logo.svg",
+  "cover": "assets/academy/pumpfun/cover.svg",
   "colors": {
     "primary": "#0E3B2E",
     "accent": "#7CFFB2",
@@ -17,7 +19,7 @@
   "chain": "Solana",
   "category": "Launchpads",
   "minutes": 5,
-  "vetted": false,
+  "vetted": true,
   "checked": "2026-11-26",
   "sources": [
     "https://pump.fun/docs/create-coin",

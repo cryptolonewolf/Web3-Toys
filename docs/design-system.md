@@ -9,6 +9,7 @@ rendered page. Phone first: judge at 390px wide, then at 1280px.
 | Token | Value | Use |
 |---|---|---|
 | cream | #fff8e1 | Page background. Every page. |
+| tints | about 22% of a colour on cream | Hero fills and chapter panels. Flat, no gradients. |
 | ink | #1f1b2e | All text, all outlines, all hard shadows. |
 | ink-soft | #3d3750 | Body copy. |
 | ink-muted | #5a5470 | Labels, small print. |
@@ -19,13 +20,14 @@ rendered page. Phone first: judge at 390px wide, then at 1280px.
 | violet | #a98bff | Pro and Project Quests. |
 | white | #ffffff | Cards, chips. |
 
-- Text is always ink (or ink-soft, ink-muted). The one exception: yellow text on an ink button.
+- Text is always ink (or ink-soft, ink-muted). Exceptions: yellow text on an ink button, and pictures (below).
+- Pictures keep their own colours: drawn toy and tool banners, and a project's sign (its logo and name on its own brand colour, in its own text colour). These are artwork, like a logo, not page colour.
 - Chapter panels use a soft tint of their colour (about 22% colour on cream), never the full colour.
 - A full-strength colour block is for one thing per screen: the hero, or the closing box, or a button.
 
 ## 2. Type
 
-- **Page headline:** Luckiest Guy, uppercase look, 36px phone to 60px laptop, line height 1. One per page.
+- **Page headline:** Luckiest Guy as typed (the font draws lower case as small capitals, which is the uppercase look), 36 to 40px on a phone, 48 to 60px on a laptop, line height 1. One per page.
 - **Chapter titles:** Luckiest Guy, 32px phone to 46px laptop.
 - **Titles inside cards and forms:** Fredoka 700, 19 to 28px.
 - **Body:** Nunito 700, 15 to 16px. Small print: Nunito 700, 12 to 13px, ink-muted.
@@ -42,12 +44,12 @@ rendered page. Phone first: judge at 390px wide, then at 1280px.
 
 ## 4. Components (use these, do not invent new ones)
 
-- **Main button (`btn btn--ink`):** ink fill, yellow text, yellow-and-ink shadow, at least 52px tall. One per screen. On phones in a hero it is full width.
+- **Main button (`btn btn--ink`):** ink fill, yellow text, yellow-and-ink shadow, at least 52px tall. One action per screen: the top bar's button may repeat the page's main action with the same words, as a compact copy at least 44px tall; nothing else may be ink. On phones in a hero it is full width.
 - **Second button (`btn`):** white fill, ink text. Never two ink buttons side by side.
 - **Text link:** ink, underlined, ends with " →".
 - **Chip (`chip`, `hh-chip`):** white, 2px ink outline, round. Facts and news only, never actions except the news chip.
-- **Hero (`home-hero`, `hh-*`):** optional chip, one headline, one line, one main button, art on the right (laptop) or peeking at the bottom (phone). Nothing else.
-- **Chapter (`chapter`, js/chapters.js):** icon in a white circle, title, one line, then one row of same-size cards that swipes on phones; arrows and "See all" on laptops, hidden when everything fits.
+- **Hero (`home-hero`, `hh-*`):** optional chip or one muted line above, one headline, at most one line under it, one main button, art on the right (laptop) or below the button (phone). On a phone the art may be cropped by the hero's bottom edge only if what it shows stays readable. Nothing else.
+- **Chapter (`chapter`, js/chapters.js):** icon in a white circle, title, one line, then one row of same-size cards that swipes on phones; arrows and "See all" on laptops, hidden when everything fits. The arrows and See all are the chapter's own small controls, not buttons: white, round, 2px ink outline, no shadow, Nunito 800 15px, at least 44px tall. A card that opens a game or course may show the same round → control in its picture's bottom corner, as the cue that the whole card is tappable.
 - **Card caption (`tile-cap`):** one line under a card, Nunito 13px, ink-soft. Time and type ("5 min · Beginner") or a one-line description.
 - **Coming soon strip (`soon-strip`):** one folded line; locked cards inside.
 - **Closing box (`home-outro`):** yellow, ink outline, big shadow, Luckiest Guy title, one line, the main button.

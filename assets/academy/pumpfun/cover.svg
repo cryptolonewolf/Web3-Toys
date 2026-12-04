@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="A price curve rising to a graduation cap">
+  <path d="M28 20 V126 H214" fill="none" stroke="#7CFFB2" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+  <path d="M30 122 C90 120 130 100 160 70 C178 52 190 42 204 36" fill="none" stroke="#1F1B2E" stroke-width="12" stroke-linecap="round"/>
+  <path d="M30 122 C90 120 130 100 160 70 C178 52 190 42 204 36" fill="none" stroke="#7CFFB2" stroke-width="7" stroke-linecap="round"/>
+  <g stroke="#1F1B2E" stroke-width="4">
+    <circle cx="70" cy="119" r="11" fill="#FFD93D"/><circle cx="125" cy="102" r="11" fill="#FFD93D"/><circle cx="165" cy="66" r="11" fill="#FFD93D"/>
+    <path d="M178 22 L206 10 L234 22 L206 34 Z" fill="#FFFFFF" stroke-linejoin="round"/>
+    <path d="M192 28 V40 C200 46 212 46 220 40 V28" fill="#FFFFFF" stroke-linejoin="round"/>
+    <path d="M234 22 V36" stroke-linecap="round"/>
+  </g>
+</svg>

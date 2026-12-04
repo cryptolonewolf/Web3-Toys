@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="A post with an arrow turning into a token">
+  <g stroke="#1F1B2E" stroke-width="4" stroke-linejoin="round">
+    <path d="M18 28 H118 A10 10 0 0 1 128 38 V90 A10 10 0 0 1 118 100 H56 L36 120 V100 H28 A10 10 0 0 1 18 90 V38 A10 10 0 0 1 28 28 Z" fill="#FFFFFF"/>
+    <circle cx="40" cy="48" r="9" fill="#C9B6FF"/>
+    <path d="M58 46 H108 M34 68 H112 M34 82 H90" stroke-linecap="round" stroke-width="6" stroke="#D9D2EE"/>
+    <path d="M138 64 H168" stroke="#C9B6FF" stroke-width="8" stroke-linecap="round"/>
+    <path d="M160 52 L176 64 L160 76" fill="none" stroke="#C9B6FF" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="204" cy="64" r="28" fill="#FFD93D"/>
+    <circle cx="204" cy="64" r="18" fill="none" stroke-width="3"/>
+  </g>
+  <text x="204" y="73" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1F1B2E" text-anchor="middle">$</text>
+</svg>
