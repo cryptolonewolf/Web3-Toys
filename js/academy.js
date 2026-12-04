@@ -95,15 +95,12 @@
     app.innerHTML =
       hero() +
       (courses.length > 6 ? '<div class="ac-filters">' + chips('Chain', 'chain', chain) + chips('Category', 'category', category) + '</div>' : '') +
-      (list.length ? Web3Chapters.html({ id: 'quests', anchor: 'quests', icon: '🎓', color: 'violet', title: 'Pick a quest', line: list.length > 1 ? list.length + ' quests. Each ends with a quiz and a certificate.' : 'Ends with a quiz and a certificate.' }, list.map(card)) : '<p class="card text">No quests match. Try All.</p>') +
+      (list.length ? Web3Chapters.html({ id: 'quests', anchor: 'quests', icon: '🎓', color: 'violet', title: 'Pick a quest', line: list.length > 1 ? list.length + ' quests. Each ends with a quiz and a certificate.' : 'Ends with a quiz and a certificate.', phone: list.length > 1 ? list.length + ' quests. Swipe to see them all.' : '' }, list.map(card)) : '<p class="card text">No quests match. Try All.</p>') +
       (courses.length ? '<section class="home-outro ac-outro"><h2 class="home-outro-title">Your first certificate is 5 minutes away.</h2>' +
         '<p class="home-outro-line">Free. Every quest is checked against the project\'s own docs.</p>' +
         '<a class="btn btn--ink home-outro-cta" href="#quests">Start a quest</a></section>' : '') +
       '<a class="ac-list-link" href="list-your-project/">Run a web3 project? Get a quest made about it →</a>' +
       '<p class="tool-disclaimer ac-small">Sponsored quests are paid for by the project. Not sponsored ones are our own explainers. We endorse no token.</p>';
-    // Phones swipe the row (no See all there), so the line says so.
-    var ql = app.querySelector('#quests') && app.querySelector('.chapter-line');
-    if (ql && list.length > 1) ql.innerHTML = '<span class="ac-on-phone">' + list.length + ' quests. Swipe to see them all.</span><span class="ac-on-wide">' + esc(ql.textContent) + '</span>';
     if (!bound) { Web3Chapters.bind(app); bound = true; }
     Web3Chapters.fit(app);
     app.querySelectorAll('[data-chain]').forEach(function (b) {

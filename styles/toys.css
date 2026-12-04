@@ -8494,3 +8494,73 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
 @media (max-width: 759px) { .ac-outro { padding: 76px 24px 80px; gap: 18px; } }
 .ac-outro .home-outro-cta { width: auto; min-width: 0; padding: 0 36px; }
 .ac-list-link { padding: 12px 0; }
+
+/* Chapters: a phone-only line (the count) */
+.ch-phone { display: none; }
+@media (max-width: 699px) {
+  .chapter-line:has(.ch-phone) .ch-wide { display: none; }
+  .chapter-line .ch-phone { display: inline; }
+  .chapter:has(.toy-tile) .chapter-nav { display: none; }
+}
+
+/* Home toy cards: one sentence plus the toy's picture (design-patterns 7, 11) */
+.toy-pic { min-height: 0; background: var(--white); }
+.toy-pic > .xcard { display: block; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+.chapter .chapter-row:has(.toy-tile) { grid-auto-columns: 82%; }
+@media (min-width: 700px) { .chapter .chapter-row:has(.toy-tile) { grid-auto-columns: calc((100% - 18px) / 2.15); } }
+@media (min-width: 1100px) { .chapter .chapter-row:has(.toy-tile) { grid-auto-columns: calc((100% - 40px) / 3.2); } }
+
+/* Home hero: real moments from inside toys, fanned (design-patterns 2) */
+.hm { display: grid; align-content: start; gap: 7px; padding: 12px 12px 14px; background: var(--white); border-radius: 16px; text-align: left; font-family: var(--font-body); color: var(--ink); }
+.hm-label { font: 800 11px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.hm-q { font: 700 15px/1.2 var(--font-display); }
+.hm-opt { padding: 6px 10px; font: 700 13px var(--font-body); border: 2px solid var(--ink); border-radius: 10px; background: var(--white); }
+.hm-opt.is-right { background: var(--mint-tint); }
+.hm-bar { display: flex; height: 16px; overflow: hidden; border: 2px solid var(--ink); border-radius: 8px; }
+.hm-bar i { display: block; height: 100%; border-right: 2px solid var(--ink); }
+.hm-bar i:last-child { border-right: 0; }
+.hm-keys { font: 700 11px var(--font-body); color: var(--ink-soft); }
+.hm-btns { display: flex; gap: 6px; }
+.hm-btn { flex: 1; padding: 6px 0; text-align: center; font: 700 13px var(--font-display); border: 2px solid var(--ink); border-radius: 10px; background: var(--white); }
+.hm-from { font: 800 12px var(--font-body); }
+.hm-bubble { padding: 8px 10px; font: 700 12px/1.35 var(--font-body); background: var(--cream); border: 2px solid var(--ink); border-radius: 4px 12px 12px 12px; }
+.home-hero .hh-fan { height: 236px; }
+.home-hero .hh-card.hm { bottom: auto; top: 18px; width: 196px; margin-left: -98px; }
+.home-hero .hh-card--0.hm { transform: translateX(-128px) translateY(14px) rotate(-8deg); }
+.home-hero .hh-card--1.hm { transform: none; }
+.home-hero .hh-card--2.hm { transform: translateX(128px) translateY(14px) rotate(8deg); }
+@media (min-width: 760px) {
+  .home-hero .hh-fan { height: 340px; }
+  .home-hero .hh-card.hm { top: 50%; width: 220px; margin: -110px 0 0 -110px; }
+  .home-hero .hh-card--0.hm { transform: translate(-80px, -70px) rotate(-6deg); }
+  .home-hero .hh-card--1.hm { transform: translate(40px, 0) rotate(3deg); }
+  .home-hero .hh-card--2.hm { transform: translate(-50px, 80px) rotate(-3deg); }
+}
+.toy-pic { display: block; min-height: 0; }
+.toy-pic > .xcard { display: flex; height: auto; aspect-ratio: 2.7 / 1; }
+.toy-tile .ac-tile-line { min-height: 2.4em; }
+@media (min-width: 760px) {
+  .home-hero .hh-fan { height: 400px; }
+  .home-hero .hh-card--0.hm { transform: translate(-96px, -118px) rotate(-5deg); }
+  .home-hero .hh-card--1.hm { transform: translate(78px, -18px) rotate(4deg); z-index: 2; }
+  .home-hero .hh-card--2.hm { transform: translate(-70px, 100px) rotate(-2deg); z-index: 1; }
+}
+@media (min-width: 760px) {
+  .home-hero .hh-card--0.hm { transform: translate(-96px, -96px) rotate(-5deg); }
+  .home-hero .hh-card--1.hm { transform: translate(78px, 4px) rotate(4deg); z-index: 2; }
+  .home-hero .hh-card--2.hm { transform: translate(-70px, 118px) rotate(-2deg); z-index: 1; }
+  .home-hero .hh-fan { height: 430px; }
+}
+/* home review fixes: clean phone fan, → always on top, air above the chapter link */
+.ac-go { z-index: 3; }
+@media (max-width: 759px) {
+  .home-hero .hh-fan { height: 250px; }
+  .home-hero .hh-card.hm { top: 10px; }
+  .home-hero .hh-card--0.hm { transform: translateX(-150px) translateY(22px) rotate(-6deg) scale(.88); }
+  .home-hero .hh-card--2.hm { transform: translateX(150px) translateY(22px) rotate(6deg) scale(.88); }
+}
+.chapter-more { margin-top: 6px; }
+.toy-tile { position: relative; }
+.toy-tile .ac-go { top: 14px; right: 14px; bottom: auto; }
+.toy-tile .ac-tile-line { padding-right: 52px; }
+.toy-tile .toy-pic { position: static; }

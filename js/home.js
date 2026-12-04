@@ -69,6 +69,14 @@
       if (c.time && c.time !== shelf.tag) cap.push(esc(c.time));
       if (shelf.tag) cap.push(esc(shelf.tag));
     }
+    // A live toy is one sentence plus its picture, like the quest cards
+    // (docs/design-patterns.md 7 and 11); soon toys keep the plain picture.
+    if (live && c.hook) {
+      return '<li><a class="card ac-tile toy-tile" href="' + esc(c.path) + '" aria-label="' + esc(said) + '">' +
+        '<span class="ac-tile-line">' + esc(c.hook) + '</span>' +
+        '<span class="ac-tile-pic toy-pic"><span class="' + cls + '">' + inner + '</span><span class="ac-go" aria-hidden="true">→</span></span></a>' +
+        (cap.length ? '<p class="tile-cap" aria-hidden="true">' + cap.join(' · ') + (cert ? '<b>✓ Done</b>' : '') + '</p>' : '') + '</li>';
+    }
     return '<li>' + (live
       ? '<a class="' + cls + '" href="' + esc(c.path) + '" aria-label="' + esc(said) + '">' + inner + '</a>'
       : '<div class="' + cls + ' is-soon" role="img" aria-label="' + esc(said) + '">' + inner + '</div>') +
@@ -113,7 +121,11 @@
     if (!t) return '<h1 class="tagline">' + esc(home.tagline) + '</h1>' + rankChip;
     var byId = {};
     home.shelves.forEach(function (sh) { sh.cards.forEach(function (x) { byId[x.id] = x; }); });
-    var fan = (t.cards || []).map(function (id, i) {
+    var fan = t.moments ? t.moments.map(function (m, i) {
+      var c = byId[m.toy];
+      var card = '<span class="hh-card hh-card--' + i + ' hm">' + moment(m) + '</span>';
+      return c && c.path ? '<a href="' + esc(c.path) + '" tabindex="-1">' + card + '</a>' : card;
+    }).join('') : (t.cards || []).map(function (id, i) {
       var c = byId[id];
       if (!c) return '';
       var art = window.Web3Cards ? Web3Cards.card(id, c.title, esc) : null;
@@ -124,8 +136,27 @@
       ((news || rankChip) ? '<div class="hh-top">' + news + rankChip + '</div>' : '') +
       '<h1 class="hh-title" id="hh-title">' + esc(t.title) + '</h1>' +
       '<p class="hh-line">' + esc(t.line) + '</p>' +
-      '<a class="btn btn--ink hh-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + ' →</a></div>' +
+      '<a class="btn btn--ink hh-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + '</a></div>' +
       '<div class="hh-fan" aria-hidden="true">' + fan + '</div></section>';
+  }
+
+  // One real moment from inside a toy, drawn as a small card for the hero
+  // fan: a quiz question, a token split to judge, or a message to judge.
+  function moment(m) {
+    var top = '<small class="hm-label">' + esc(m.label) + '</small>';
+    var btns = function (b) { return '<span class="hm-btns">' + b.map(function (x) { return '<span class="hm-btn">' + esc(x) + '</span>'; }).join('') + '</span>'; };
+    if (m.kind === 'quiz') {
+      return top + '<b class="hm-q">' + esc(m.question) + '</b>' + m.options.map(function (o, j) {
+        return '<span class="hm-opt' + (j === m.answer ? ' is-right' : '') + '">' + esc(o) + (j === m.answer ? ' ✓' : '') + '</span>';
+      }).join('');
+    }
+    if (m.kind === 'split') {
+      var tones = ['var(--mint)', 'var(--blue)', 'var(--coral)', 'var(--violet)', 'var(--yellow)'];
+      return top + '<b class="hm-q">' + esc(m.name) + '</b><span class="hm-bar">' + m.slices.map(function (x, j) {
+        return '<i style="width:' + Number(x[1]) + '%;background:' + tones[j % tones.length] + '"></i>';
+      }).join('') + '</span><span class="hm-keys">' + m.slices.slice(0, 3).map(function (x) { return esc(x[0]) + ' ' + Number(x[1]) + '%'; }).join(' · ') + '</span>' + btns(m.buttons);
+    }
+    return top + '<span class="hm-from">' + esc(m.from) + '</span><span class="hm-bubble">' + esc(m.body) + '</span>' + btns(m.buttons);
   }
 
   function render(home, ranks) {
@@ -145,7 +176,7 @@
     if (!o || !home.intro) return '';
     return '<section class="home-outro"><h2 class="home-outro-title">' + esc(o.title) + '</h2>' +
       (o.line ? '<p class="home-outro-line">' + esc(o.line) + '</p>' : '') +
-      '<a class="btn btn--ink home-outro-cta" href="' + esc(home.intro.ctaHref) + '">' + esc(home.intro.cta) + ' →</a></section>';
+      '<a class="btn btn--ink home-outro-cta" href="' + esc(home.intro.ctaHref) + '">' + esc(home.intro.cta) + '</a></section>';
   }
 
   // The news chip above the headline: the newest toy, or the next drop,
@@ -215,7 +246,10 @@
   }
 
   function chapter(ch, items) {
-    return Web3Chapters.html(ch, items.map(function (x) { return tile(x.c, true, x.shelf); }));
+    // Phones swipe the row (no See all there), so the line gives the count.
+    var n = items.length;
+    var c2 = Object.assign({}, ch, { phone: n > 1 ? n + ' ' + (ch.noun || 'toys') + '. Swipe to see them all.' : '' });
+    return Web3Chapters.html(c2, items.map(function (x) { return tile(x.c, true, x.shelf); }));
   }
   Web3Chapters.bind(app);
 

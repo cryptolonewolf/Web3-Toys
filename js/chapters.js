@@ -6,14 +6,15 @@
 (function () {
   var esc = window.Web3Common.esc;
 
-  // ch: { id, anchor, icon, color, title, line, more: { label, href } }
+  // ch: { id, anchor, icon, color, title, line, phone, more: { label, href } }
+  // phone: an optional line shown on phones instead of line ("5 toys. Swipe to see them all.").
   // items: the <li> cards, already built.
   function html(ch, items) {
     var id = ch.anchor || 'ch-' + ch.id;
     return '<section class="chapter chapter--' + esc(ch.color || 'yellow') + '" aria-labelledby="' + esc(id) + '">' +
       '<div class="chapter-head"><div class="chapter-words"><h2 class="chapter-title" id="' + esc(id) + '">' +
       (ch.icon ? '<span class="chapter-icon" aria-hidden="true">' + esc(ch.icon) + '</span>' : '') + esc(ch.title) + '</h2>' +
-      (ch.line ? '<p class="chapter-line">' + esc(ch.line) + '</p>' : '') + '</div>' +
+      (ch.line ? '<p class="chapter-line">' + (ch.phone ? '<span class="ch-wide">' + esc(ch.line) + '</span><span class="ch-phone">' + esc(ch.phone) + '</span>' : esc(ch.line)) + '</p>' : '') + '</div>' +
       (items.length > 1 ? '<div class="chapter-nav"><button type="button" class="chapter-arrow" data-row-step="-1" aria-label="Back">←</button>' +
       '<button type="button" class="chapter-arrow" data-row-step="1" aria-label="More">→</button>' +
       '<button type="button" class="chapter-all" data-row-all aria-expanded="false">See all ' + items.length + '</button></div>' : '') + '</div>' +
