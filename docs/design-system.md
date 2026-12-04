@@ -51,6 +51,8 @@ rendered page. Phone first: judge at 390px wide, then at 1280px.
 - **Chapter (`chapter`, js/chapters.js):** icon in a circle of the chapter's colour, title, one line, then one row of same-size cards that swipes on phones; arrows and "See all" on laptops, hidden when everything fits. The arrows and See all are the chapter's own small controls, not buttons: white, round, 2px ink outline, no shadow, Nunito 800 15px, at least 44px tall. A card that opens a game or course may show the same round → control in its picture's bottom corner, as the cue that the whole card is tappable.
 - **Card caption (`tile-cap`):** one line under a card, Nunito 13px, ink-soft. Time and type ("5 min · Beginner") or a one-line description.
 - **Coming soon strip (`soon-strip`):** one folded line; locked cards inside.
+- **Page hero (`card--hero`, used by every other page):** a white card with a 3px ink outline and shadow; the label above the headline is a muted line, not a pill; the page's drawn banner sits inside it (beside the title on laptops).
+- **Recommended plan:** white like the others, marked by a yellow offset shadow and its chip, never a tinted fill.
 - **Closing box (`home-outro`):** yellow, ink outline, big shadow, Luckiest Guy title, one line, the main button.
 - **Sponsored label:** every sponsored item shows the word "Sponsored" on the item itself, readable without tapping. Our own explainers say "Not sponsored".
 
