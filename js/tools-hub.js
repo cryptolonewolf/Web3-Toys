@@ -69,8 +69,12 @@
         '<ul class="tile-grid">' + list.map(tile).join('') + '</ul></section>' : '';
     };
     app.innerHTML =
-      '<section class="tool-head stack stack--tight"><h1 class="tool-title">' + esc(data.title) + '</h1>' +
-      '<p class="text text--ink">' + esc(data.line) + '</p>' + window.ToolKitNotes() + '</section>' +
+      // One compact row: title and line on the left, the facts on the right.
+      '<section class="tool-head hub-head"><div class="hub-head-main"><h1 class="tool-title">' + esc(data.title) + '</h1>' +
+      '<p class="text text--ink">' + esc(data.line) + '</p></div>' +
+      '<ul class="hub-facts"><li><b>' + live.length + '</b> open now</li>' + (soon.length ? '<li><b>' + soon.length + '</b> coming soon</li>' : '') +
+      '<li>' + site.icon('lock') + ' Data stays in your browser</li></ul>' +
+      '<p class="tool-disclaimer hub-disclaimer">Educational tool, not financial, legal or tax advice.</p></section>' +
       grid('Open now', live) + grid('Coming soon', soon);
   }
 

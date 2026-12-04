@@ -8095,3 +8095,23 @@ body[data-doc] .page, body[data-page="claim"] .page { max-width: 760px; }
 @media (min-width: 1400px) {
   body:not(.home) .tile-grid, body:not(.home) .shelf--soon .tile-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 }
+
+/* ---------- Tools page header: one compact row (js/tools-hub.js) ---------- */
+.hub-head { display: grid; gap: 10px; align-items: end; }
+.hub-head-main { display: grid; gap: 4px; min-width: 0; }
+.hub-head .tool-title { margin: 0; }
+.hub-head p { margin: 0; }
+.hub-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hub-facts li {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  font: 800 13px var(--font-body); color: var(--ink); background: var(--white);
+  border: 2px solid var(--ink); border-radius: 999px;
+}
+.hub-facts li:last-child { background: var(--mint-tint); }
+.hub-facts b { font: 700 16px var(--font-display); }
+.hub-facts svg { width: 15px; height: 15px; }
+.hub-disclaimer { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .hub-head { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  .hub-facts { justify-content: flex-end; }
+}
