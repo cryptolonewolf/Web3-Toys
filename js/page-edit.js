@@ -20,8 +20,8 @@
   function shell(body, intro) {
     var K = (P && P.claimPage) || { title: 'Claim My Page', label: 'Free for everyone', line: '' };
     var full = intro && P && P.claimPage;
-    app.innerHTML = '<section class="home-hero hub-hero cm-hero" aria-labelledby="cm-title"><div class="hh-copy">' +
-      '<p class="hh-kicker">' + esc(K.label) + '</p><h1 class="hh-title" id="cm-title">' + esc(K.headline || K.title) + '</h1>' +
+    app.innerHTML = '<section class="home-hero hub-hero cm-hero' + (full ? '' : ' cm-hero--slim') + '" aria-labelledby="cm-title"><div class="hh-copy">' +
+      '<p class="hh-kicker">' + esc(K.label) + '</p><h1 class="hh-title" id="cm-title">' + esc(full ? (K.headline || K.title) : K.title) + '</h1>' +
       '<p class="hh-line">' + esc(K.line) + '</p>' + (full ? '<a class="btn btn--ink hh-cta" href="#claim">' + esc(K.cta || K.title) + '</a>' : '') + '</div>' +
       (full ? sampleArt() : '') + '</section>' + (full ? introHtml() : '') + body +
       (full && K.outro ? '<section class="home-outro"><h2 class="home-outro-title">' + esc(K.outro.title) + '</h2>' + (K.outro.line ? '<p class="home-outro-line">' + esc(K.outro.line) + '</p>' : '') +

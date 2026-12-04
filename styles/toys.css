@@ -8701,3 +8701,8 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
 @media (min-width: 760px) { .biz-hero, .adv-hero { padding: 30px 32px; } }
 .typ-title, .adv-title, .biz-hero .biz-title, .card--hero .title-xl, .card--hero .title-lg, .page-hero .title-xl { font: 400 clamp(36px, 8.5vw, 54px) / 1 'Luckiest Guy', var(--font-display); letter-spacing: .5px; color: var(--ink); }
 .adv-kicker, .biz-hero > .label, .typ-hero .label { padding: 0; font: 800 14px / 1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-muted); background: none; border: 0; }
+/* Logged in (claiming or editing): a slim one-column header, no picture. */
+.cm-hero--slim { display: grid; grid-template-columns: minmax(0, 1fr); padding: 18px 18px 20px; }
+.cm-hero--slim .hh-title { font-size: clamp(32px, 7vw, 44px); }
+.cm-hero--slim .hh-line { max-width: none; }
+@media (min-width: 760px) { .cm-hero--slim { grid-template-columns: minmax(0, 1fr); padding: 22px 28px; } }
