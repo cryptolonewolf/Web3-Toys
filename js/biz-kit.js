@@ -41,7 +41,7 @@
 
   function hero(P, extra) {
     return '<section class="card bk-sec bk-hero"><p class="label">' + esc(P.label) + '</p><h1 class="biz-title">' + esc(P.title) + '</h1>' +
-      (P.subtitle ? '<p class="bk-sub">' + esc(P.subtitle) + '</p>' : '') + (P.intro ? '<p class="text">' + esc(P.intro) + '</p>' : '') +
+      ((P.subtitle || P.intro) ? '<p class="bk-sub">' + esc(P.subtitle || P.intro) + '</p>' : '') +
       '<div class="btn-row"><a class="btn btn--ink" href="#request" data-cta>' + esc(P.ctaPrimary || 'Get started') + '</a>' + (extra || '') + '</div></section>';
   }
 
@@ -69,7 +69,18 @@
 
   // items: [[icon, text]]
   function list(title, items, cls) {
-    return section(esc(title), '<ul class="bk-list">' + items.map(function (x) { return '<li><span aria-hidden="true">' + x[0] + '</span><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>', cls);
+    var tones = ['yellow', 'mint', 'blue', 'violet', 'coral'];
+    // Tiles with coloured icons when each line has its own icon; a plain list otherwise.
+    var tiles = items.some(function (x) { return x[0] !== items[0][0]; });
+    return section(esc(title), '<ul class="bk-list' + (tiles ? ' bk-tiles' : '') + '">' + items.map(function (x, i) {
+      return '<li><span' + (tiles ? ' class="bk-tile-ic" style="--pc:var(--' + tones[i % tones.length] + ')"' : '') + ' aria-hidden="true">' + x[0] + '</span><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>', cls);
+  }
+
+  // The yellow closing box: one title, one line, the page's main button.
+  function outro(o, href, cta) {
+    if (!o) return '';
+    return '<section class="home-outro"><h2 class="home-outro-title">' + esc(o.title) + '</h2>' + (o.line ? '<p class="home-outro-line">' + esc(o.line) + '</p>' : '') +
+      '<a class="btn btn--ink home-outro-cta" href="' + esc(href) + '" data-cta>' + esc(cta) + '</a></section>';
   }
 
   function compare(title, c) {
@@ -325,6 +336,6 @@
     if (cta) new IntersectionObserver(function (es) { es.forEach(function (e) { seen.cta = e.isIntersecting; }); update(); }).observe(cta);
   }
 
-  window.Web3BizKit = { money: money, log: log, rpc: rpc, calUrl: calUrl, scrollTo: scrollTo, section: section, pair: pair, hero: hero, banner: banner, pricing: pricing,
+  window.Web3BizKit = { money: money, log: log, rpc: rpc, calUrl: calUrl, scrollTo: scrollTo, section: section, pair: pair, hero: hero, outro: outro, banner: banner, pricing: pricing,
     steps: steps, list: list, compare: compare, video: video, who: who, faq: faq, cases: cases, modal: modal, form: form, sticky: sticky, tabs: tabs, bindTabs: bindTabs, openTab: openTab };
 })();

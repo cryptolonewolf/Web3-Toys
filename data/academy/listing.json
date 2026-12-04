@@ -6,6 +6,7 @@
   "subtitle": "Players learn it, pass the quiz, and wear your Pro badge.",
   "intro": "Short lessons and a quiz about your project, in your colours.",
   "ctaPrimary": "List your Quest",
+  "outro": { "title": "Turn your product into a Quest.", "line": "Every Quest is vetted first. Declined? Full refund." },
   "getTitle": "What you get",
   "get": [
     [

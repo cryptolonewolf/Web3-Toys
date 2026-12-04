@@ -47,6 +47,7 @@
         { id: 'about', label: 'Who we are', html: K.who(P.who) + K.cases(P.caseTitle, P.caseStudies) },
         { id: 'start', label: 'Get started', html: K.pair(K.section(esc(P.formTitle), '<div data-form></div><div data-mine></div>', 'bk-request', 'request'), K.faq(P.faqTitle, P.faq)) },
       ]) +
+      K.outro(P.outro, '#request', P.ctaPrimary) +
       '<p class="tool-disclaimer">web3.toys does not endorse any token. No token rewards, ever. Not financial advice.</p>';
 
     ctl = K.form(app.querySelector('[data-form]'), {

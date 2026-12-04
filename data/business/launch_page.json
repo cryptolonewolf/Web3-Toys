@@ -97,7 +97,7 @@
     "reply": "We reply within 24 hours and book a 20 minute call to plan your toy."
   },
   "loginNote": "Log in first so you can follow your request. Your answers stay on this page.",
-  "subtitle": "A small game that teaches your product.",
+  "subtitle": "A small game that teaches your product. Players earn a certificate and share it.",
   "intro": "Players learn how it works, earn a certificate, and share it.",
   "ctaPrimary": "Request your toy",
   "getTitle": "What you get",
@@ -195,5 +195,6 @@
     "share": "Copy link to share with a co-founder",
     "copied": "Link copied"
   },
-  "stickyCta": "Request your toy"
+  "stickyCta": "Request your toy",
+  "outro": { "title": "Get a toy made about your product.", "line": "Every project is vetted first. Declined? Full deposit refund." }
 }

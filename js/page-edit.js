@@ -19,26 +19,34 @@
   // page (shown until you have a page of your own).
   function shell(body, intro) {
     var K = (P && P.claimPage) || { title: 'Claim My Page', label: 'Free for everyone', line: '' };
-    app.innerHTML = '<section class="biz-hero stack stack--tight"><p class="label">' + esc(K.label) + '</p><h1 class="biz-title">' + esc(K.title) + '</h1>' +
-      '<p class="text text--ink">' + esc(K.line) + '</p>' + (intro && P && P.claimPage ? '<div class="btn-row"><a class="btn btn--ink" href="#claim">' + esc(K.title) + '</a></div>' : '') + '</section>' + (intro && P && P.claimPage ? introHtml() : '') + body;
-    var go = app.querySelector('a[href="#claim"]');
-    if (go) go.addEventListener('click', function (e) { var t = document.getElementById('claim'); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
-    if (intro && P && P.claimPage) {
-      // The claim box and house rules go under the list, beside the sample.
-      var left = app.querySelector('.cm-left');
-      ['#claim', '[data-rules]'].forEach(function (q) { var el = app.querySelector(q); if (el && left) left.appendChild(el); });
-      bindSample();
-    }
+    var full = intro && P && P.claimPage;
+    app.innerHTML = '<section class="home-hero hub-hero cm-hero" aria-labelledby="cm-title"><div class="hh-copy">' +
+      '<p class="hh-kicker">' + esc(K.label) + '</p><h1 class="hh-title" id="cm-title">' + esc(K.headline || K.title) + '</h1>' +
+      '<p class="hh-line">' + esc(K.line) + '</p>' + (full ? '<a class="btn btn--ink hh-cta" href="#claim">' + esc(K.cta || K.title) + '</a>' : '') + '</div>' +
+      (full ? sampleArt() : '') + '</section>' + (full ? introHtml() : '') + body +
+      (full && K.outro ? '<section class="home-outro"><h2 class="home-outro-title">' + esc(K.outro.title) + '</h2>' + (K.outro.line ? '<p class="home-outro-line">' + esc(K.outro.line) + '</p>' : '') +
+        '<a class="btn btn--ink home-outro-cta" href="#claim">' + esc(K.cta || K.title) + '</a></section>' : '');
+    app.querySelectorAll('a[href="#claim"]').forEach(function (go) {
+      go.addEventListener('click', function (e) { var t = document.getElementById('claim'); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
+    });
+    if (full) bindSample();
+  }
+
+  // The hero picture: a made-up sample page, with a switch between a
+  // project page and a creator page.
+  function sampleArt() {
+    var K = P.claimPage;
+    return '<div class="cm-hero-art"><div class="cm-art-top"><span class="bk-tag">' + esc(K.sampleLabel) + '</span>' +
+      '<div class="cm-switch" role="tablist" aria-label="Kind of sample page"><button type="button" role="tab" aria-selected="true" data-sample="project">🧩 Project</button><button type="button" role="tab" aria-selected="false" data-sample="creator">🎙️ Creator</button></div></div>' +
+      '<div class="cm-frame" data-sample-box>' + sample('project') + '</div></div>';
   }
 
   function introHtml() {
     var K = P.claimPage;
-    return '<div class="bk-pair cm-intro"><div class="cm-left"><section class="card bk-sec"><h2 class="bk-h">' + esc(K.canTitle) + '</h2><ul class="bk-list">' +
-      K.can.map(function (x, i) { return '<li><span class="cm-pin" aria-hidden="true">' + (i + 1) + '</span><span>' + x[0] + ' ' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>' +
-      (K.earnLine ? '<p class="cm-earn">💸 ' + esc(K.earnLine) + '</p>' : '') + '<p class="small-print">⭐ ' + esc(K.proLine) + '</p></section></div>' +
-      '<section class="card bk-sec cm-sample"><h2 class="bk-h">' + esc(K.sampleTitle) + ' <span class="bk-tag">' + esc(K.sampleLabel) + '</span></h2>' +
-      '<div class="cm-switch" role="tablist" aria-label="Kind of page"><button type="button" role="tab" aria-selected="true" data-sample="project">🧩 Project</button><button type="button" role="tab" aria-selected="false" data-sample="creator">🎙️ Creator</button></div>' +
-      '<div class="cm-frame" data-sample-box>' + sample('project') + '</div><p class="small-print">' + esc(K.sampleNote) + '</p></section></div>';
+    var tones = ['yellow', 'mint', 'blue', 'violet', 'coral'];
+    return '<section class="stack stack--tight cm-can" aria-labelledby="cm-can"><h2 class="chapter-title" id="cm-can">' + esc(K.canTitle) + '</h2><ul class="bk-list bk-tiles">' +
+      K.can.map(function (x, i) { return '<li><span class="bk-tile-ic" style="--pc:var(--' + tones[i % tones.length] + ')" aria-hidden="true">' + x[0] + '</span><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>' +
+      '<p class="small-print">⭐ ' + esc(K.proLine) + (K.earnLine ? ' 💸 ' + esc(K.earnLine) : '') + '</p></section>';
   }
 
   // A made-up page drawn with the real page's styles. The numbers in the

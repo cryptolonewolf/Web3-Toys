@@ -27,7 +27,7 @@
    "item": "(whole file)",
    "label": "Turn your product into a Quest.",
    "note": "Words for the List your Quest page (academy/list-your-project/, js/academy-list.js, built with js/biz-kit.js). Packages and prices: data/work.json (points) and data/products.json (course-4, course-6, ",
-   "hash": "587eb5bf697c"
+   "hash": "61786f11aa5c"
   },
   {
    "file": "data/academy/pumpfun.json",
@@ -69,14 +69,14 @@
    "item": "(whole file)",
    "label": "Don't pay for posts. Let people play your product.",
    "note": "Words for /launch-your-toy/ (js/biz-launch.js, built with js/biz-kit.js). Prices, the guarantee and add-ons: toy_tiers.json. examples: made-up concepts with 30 second demos (js/biz-demos.js). video.sr",
-   "hash": "341d1136d15a"
+   "hash": "91d7d9b36bbd"
   },
   {
    "file": "data/business/pages.json",
    "item": "(whole file)",
    "label": "data/business/pages.json",
    "note": "Profile pages at web3.toys/@handle (js/page-view.js, js/page-edit.js, supabase/019_pages.sql). Edit the wording freely. reserved: handles nobody can use (every folder of the site is added automaticall",
-   "hash": "a0470e52f0d7"
+   "hash": "8bb0a88884cd"
   },
   {
    "file": "data/business/sponsored_rounds.json",
@@ -1007,7 +1007,7 @@
    "item": "(whole file)",
    "label": "web3.toys Pro",
    "note": "The Go Pro page (pro/, js/pro-page.js) and the Pro words used around the site. Prices here are what the page shows; what Razorpay charges is set by the two plans in Razorpay (Subscriptions, Plans), so",
-   "hash": "535b4b2291a2"
+   "hash": "670112e37a60"
   },
   {
    "file": "data/products.json",

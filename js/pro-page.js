@@ -50,30 +50,41 @@
       (s.auto_renew ? ' Renews automatically.' : '') + '</span><a class="btn btn--small" href="../progress/#pro">My Pro</a></p>';
   }
 
-  function preview() {
+  // The hero picture: your name with the Pro badge, as it shows on your
+  // profile, the leaderboard and a certificate.
+  function badgeArt() {
     var me = (window.Web3Auth && window.Web3Auth.profile() && window.Web3Auth.profile().display_name) || 'You';
-    return '<section class="card stack stack--tight"><h2 class="title-md">Your Pro badge</h2>' +
-      '<p class="text">This is how your name looks on your profile, the leaderboard and certificates you earn while Pro.</p>' +
-      '<div class="pro-preview" aria-label="Pro badge preview"><b>' + esc(me) + '</b> <span class="pro-badge pro-badge--big">PRO</span>' +
-      '<span class="small-print">Leaderboard: <b>' + esc(me) + '</b> <span class="pro-badge">PRO</span></span>' +
-      '<span class="small-print">Certificate: <span class="pro-badge">PRO MEMBER</span></span></div></section>';
+    var face = window.Web3Avatar ? '<img src="' + Web3Avatar.dataUri(me) + '" alt="" width="56" height="56" />' : '';
+    return '<div class="pro-art" aria-hidden="true">' +
+      '<div class="pro-art-card"><span class="pro-art-head"><span class="pro-art-face">' + face + '</span><span class="pro-art-name"><b>' + esc(me) + '</b><span class="pro-badge pro-badge--big">PRO</span></span></span>' +
+      '<span class="pro-art-row"><span class="pro-art-chip">🪙 2x coins</span><span class="pro-art-chip">🔓 Early access</span></span></div>' +
+      '<div class="pro-art-lb"><span class="pro-art-pos">1</span><b>' + esc(me) + '</b><span class="pro-badge">PRO</span></div>' +
+      '<div class="pro-art-cert"><small>Certificate</small><b>Crypto in 5</b><span class="pro-badge">PRO MEMBER</span></div></div>';
   }
+
+  var TONES = ['yellow', 'mint', 'blue', 'violet', 'coral'];
 
   function draw() {
     var d = data;
+    var o = d.outro || {};
     app.innerHTML =
-      '<div class="pro-top"><section class="card pro-hero stack stack--tight">' +
-      '<h1 class="title-xl"><span class="pro-badge pro-badge--big">PRO</span> ' + esc(d.title) + '</h1>' +
-      '<p class="text text--ink">' + esc(d.intro) + '</p>' + status() +
-      '<p class="small-print" data-pro-msg aria-live="polite">' + esc(msg) + '</p></section>' +
-      '<div class="pro-plans">' + plan('monthly', d.monthly) + plan('yearly', d.yearly) + '</div></div>' +
-      '<p class="small-print">Cards in US dollars through Razorpay (international cards work). Renews until you cancel; cancel any time and keep Pro until the paid period ends. By paying you agree to the <a href="../terms/#pro">Terms</a> and <a href="../refunds/#pro">Refunds</a> rules. Have a code? <a href="../claim/">Redeem it here</a>.</p>' +
-      '<section class="stack stack--tight"><h2 class="title-lg">What you get</h2><ul class="pro-perks">' +
-      d.perks.map(function (p) { return '<li><span aria-hidden="true">' + esc(p.icon) + '</span><b>' + esc(p.title) + '</b><p>' + esc(p.line) + '</p></li>'; }).join('') +
-      '</ul></section>' + preview() +
+      '<section class="home-hero hub-hero pro-hero2" aria-labelledby="pro-title"><div class="hh-copy">' +
+      '<p class="hh-kicker">' + esc(d.kicker) + '</p>' +
+      '<h1 class="hh-title" id="pro-title">' + esc(d.headline) + '</h1>' +
+      '<p class="hh-line">' + esc(d.line) + '</p>' +
+      '<a class="btn btn--ink hh-cta" href="#plans">' + esc(d.cta) + '</a>' + status() +
+      '<p class="small-print" data-pro-msg aria-live="polite">' + esc(msg) + '</p></div>' + badgeArt() + '</section>' +
+      '<section class="pro-plans-wrap" id="plans" aria-labelledby="plans-title"><h2 class="chapter-title" id="plans-title">Pick a plan</h2>' +
+      '<div class="pro-plans">' + plan('monthly', d.monthly) + plan('yearly', d.yearly) + '</div>' +
+      '<p class="small-print">Cards in US dollars through Razorpay; international cards work. Renews until you cancel. By paying you agree to the <a href="../terms/#pro">Terms</a> and <a href="../refunds/#pro">Refunds</a>. Have a code? <a href="../claim/">Redeem it</a>.</p></section>' +
+      '<section class="stack stack--tight" aria-labelledby="perks-title"><h2 class="chapter-title" id="perks-title">What you get</h2><ul class="pro-perks pro-perks2">' +
+      d.perks.map(function (p, i) { return '<li><span class="pro-perk-ic" style="--pc:var(--' + TONES[i % TONES.length] + ')" aria-hidden="true">' + esc(p.icon) + '</span><b>' + esc(p.title) + '</b><p>' + esc(p.line) + '</p></li>'; }).join('') +
+      '</ul></section>' +
       '<section class="card pro-faq stack stack--tight"><h2 class="title-md">Questions</h2>' +
       d.faq.map(function (f) { return '<details><summary>' + esc(f.q) + '</summary><p class="text">' + esc(f.a) + '</p></details>'; }).join('') +
       '</section>' +
+      '<section class="home-outro"><h2 class="home-outro-title">' + esc(o.title || d.headline) + '</h2>' + (o.line ? '<p class="home-outro-line">' + esc(o.line) + '</p>' : '') +
+      '<a class="btn btn--ink home-outro-cta" href="#plans">' + esc(d.cta) + '</a></section>' +
       '<p class="small-print">Coins are site points with no cash value. Pro is for learning and fun, not a way to make money. We will never ask for your seed phrase or private key.</p>';
     app.querySelectorAll('[data-plan]').forEach(function (b) { b.addEventListener('click', function () { buy(b.getAttribute('data-plan'), b); }); });
   }
