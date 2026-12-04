@@ -121,7 +121,7 @@
     if (!t) return '<h1 class="tagline">' + esc(home.tagline) + '</h1>' + rankChip;
     var byId = {};
     home.shelves.forEach(function (sh) { sh.cards.forEach(function (x) { byId[x.id] = x; }); });
-    var fan = t.moments ? t.moments.map(function (m, i) {
+    var fan = t.paths ? t.paths.map(path).join('') : t.moments ? t.moments.map(function (m, i) {
       var c = byId[m.toy];
       var card = '<span class="hh-card hh-card--' + i + ' hm">' + moment(m) + '</span>';
       return c && c.path ? '<a href="' + esc(c.path) + '" tabindex="-1">' + card + '</a>' : card;
@@ -134,11 +134,45 @@
     }).join('');
     return '<section class="home-hero" aria-labelledby="hh-title"><div class="hh-copy">' +
       ((news || rankChip) ? '<div class="hh-top">' + news + rankChip + '</div>' : '') +
-      '<h1 class="hh-title" id="hh-title">' + esc(t.title) + '</h1>' +
+      '<h1 class="hh-title" id="hh-title">' + colourful(t.title) + '</h1>' +
       '<p class="hh-line">' + esc(t.line) + '</p>' +
       '<a class="btn btn--ink hh-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + '</a></div>' +
-      '<div class="hh-fan" aria-hidden="true">' + fan + '</div></section>';
+      (t.paths ? '<nav class="hh-paths" aria-label="Ways in">' + fan + '</nav>' + DECO : '<div class="hh-fan" aria-hidden="true">' + fan + '</div>') + '</section>';
   }
+
+  // The headline, one brand colour per word, outlined in ink.
+  function colourful(title) {
+    var tones = ['coral', 'yellow', 'blue', 'mint', 'violet'];
+    return title.split(' ').map(function (w, i) {
+      return '<span class="hh-w" style="--w:var(--' + tones[i % tones.length] + ')">' + esc(w) + '</span>';
+    }).join(' ');
+  }
+
+  // One way in: a drawn picture on its brand colour, a title, one line.
+  function path(p) {
+    return '<a class="hh-path" href="' + esc(p.href) + '" style="--pc:var(--' + esc(p.color) + ')">' +
+      '<span class="hh-path-pic" aria-hidden="true">' + (ART[p.art] || '') + '</span>' +
+      '<span class="hh-path-text"><b>' + esc(p.title) + '</b><small>' + esc(p.line) + '</small></span>' +
+      '<span class="ac-go" aria-hidden="true">→</span></a>';
+  }
+
+  var S = 'fill="none" stroke="#1f1b2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  var ART = {
+    game: '<svg viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10l-2 12a7 7 0 0 1-12 3l-5-6H23l-5 6a7 7 0 0 1-12-3L4 32a10 10 0 0 1 10-10z" fill="#fff" ' + S + '/><path d="M18 30v10M13 35h10" ' + S + '/><circle cx="44" cy="31" r="3" fill="#ff6b6b" stroke="#1f1b2e" stroke-width="2"/><circle cx="50" cy="37" r="3" fill="#4d9de0" stroke="#1f1b2e" stroke-width="2"/></svg>',
+    create: '<svg viewBox="0 0 64 64"><path d="M32 6c9 7 13 17 11 30H21C19 23 23 13 32 6z" fill="#fff" ' + S + '/><circle cx="32" cy="22" r="5" fill="#ffd93d" stroke="#1f1b2e" stroke-width="3"/><path d="M21 32l-8 10 9-1M43 32l8 10-9-1" fill="#ff6b6b" ' + S + '/><path d="M27 42l5 12 5-12" fill="#ffd93d" ' + S + '/></svg>',
+    page: '<svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="48" rx="6" fill="#fff" ' + S + '/><circle cx="32" cy="24" r="8" fill="#ffd93d" stroke="#1f1b2e" stroke-width="3"/><path d="M20 40h24M24 47h16" ' + S + '/><path d="M44 4l4 5 6 1-4 5 1 6-5-3-6 3 1-6-4-5 6-1z" fill="#a98bff" stroke="#1f1b2e" stroke-width="2.5" stroke-linejoin="round"/></svg>'
+  };
+
+  // Web3 doodles in the hero's empty space: linked blocks, a coin,
+  // a little network and sparkles. Drawing only, no logos.
+  var DECO = '<span class="hh-deco" aria-hidden="true">' +
+    '<svg class="hh-d hh-d--chain" viewBox="0 0 150 60"><g ' + S + '><path d="M38 30h18M94 30h18"/></g>' +
+      [0, 56, 112].map(function (x, i) { return '<g transform="translate(' + x + ' 8)"><path d="M19 0l19 10v22L19 42 0 32V10z" fill="' + ['#ffd93d', '#4d9de0', '#6bcb77'][i] + '" ' + S + '/><path d="M0 10l19 10 19-10M19 20v22" ' + S + '/></g>'; }).join('') + '</svg>' +
+    '<svg class="hh-d hh-d--coin" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#ffd93d" ' + S + '/><circle cx="30" cy="30" r="16" ' + S + '/><text x="30" y="37" text-anchor="middle" font-family="Luckiest Guy, sans-serif" font-size="20" fill="#1f1b2e">3</text></svg>' +
+    '<svg class="hh-d hh-d--net" viewBox="0 0 90 70"><g ' + S + '><path d="M15 50L45 15 78 40 45 60z M45 15v45"/></g><circle cx="15" cy="50" r="7" fill="#ff6b6b" stroke="#1f1b2e" stroke-width="3"/><circle cx="45" cy="15" r="7" fill="#a98bff" stroke="#1f1b2e" stroke-width="3"/><circle cx="78" cy="40" r="7" fill="#4d9de0" stroke="#1f1b2e" stroke-width="3"/><circle cx="45" cy="60" r="7" fill="#6bcb77" stroke="#1f1b2e" stroke-width="3"/></svg>' +
+    '<svg class="hh-d hh-d--spark" viewBox="0 0 40 40"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#ffd93d" stroke="#1f1b2e" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
+    '<svg class="hh-d hh-d--spark2" viewBox="0 0 40 40"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#ff6b6b" stroke="#1f1b2e" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
+    '</span>';
 
   // One real moment from inside a toy, drawn as a small card for the hero
   // fan: a quiz question, a token split to judge, or a message to judge.

@@ -19,7 +19,7 @@ rendered page. Phone first: judge at 390px wide, then at 1280px.
 | violet | #a98bff | Pro and Project Quests. |
 | white | #ffffff | Cards, chips. |
 
-- Text is always ink (or ink-soft, ink-muted). Exceptions: yellow text on an ink button, and pictures (below).
+- Text is always ink (or ink-soft, ink-muted). Exceptions: yellow text on an ink button, the home page headline (one brand colour per word, 2px ink outline and a 3px ink shadow), and pictures (below).
 - Pictures keep their own colours: drawn toy and tool banners, and a project's sign (its logo and name on its own brand colour, in its own text colour). These are artwork, like a logo, not page colour.
 - No pale tints or pastel panels. Brand colours are used at full strength, in small doses: chapter icons, buttons, chips, pictures, the closing box. Only the good/bad answer states use mint-tint and coral-tint.
 - A full-strength colour block is for one thing per screen: the hero, or the closing box, or a button.

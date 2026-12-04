@@ -91,11 +91,16 @@
   ],
   "tagline": "Little web3 toys that teach you something. Free, five minutes each.",
   "intro": {
-    "_help": "The box at the top of the home page. title: one fixed line. line: one short sentence under it. cards: three toy ids shown fanned out beside it (the real toy art). moments: three real moments copied from inside toys (kind quiz, split or chat), drawn as small cards in the fan; they replace cards when present. Keep the words the same as in the toy data. The small chip above the title shows the newest toy or the next drop by itself (from data/releases.json).",
+    "_help": "The box at the top of the home page. title: one fixed line. line: one short sentence under it. cards: three toy ids shown fanned out beside it (the real toy art). paths: the three ways in, shown as tappable cards beside the headline (art: game, create or page; color: a brand colour; href: where it goes); they replace moments and cards when present. moments: three real moments copied from inside toys (kind quiz, split or chat), drawn as small cards in the fan; they replace cards when present. The headline words are drawn in brand colours by js/home.js. Keep the words the same as in the toy data. The small chip above the title shows the newest toy or the next drop by itself (from data/releases.json).",
     "title": "Learn web3 by playing.",
     "line": "Little games, five minutes each. Free, no wallet needed.",
     "cta": "Start playing",
     "ctaHref": "#shelf-beginners",
+    "paths": [
+      {"art": "game", "color": "yellow", "title": "Play a game", "line": "Scam or legit? Rug or real?", "href": "#ch-play"},
+      {"art": "create", "color": "blue", "title": "Create your own", "line": "A playable toy about your product.", "href": "launch-your-toy/"},
+      {"art": "page", "color": "mint", "title": "Claim Your Page", "line": "web3.toys/@yourname. Free.", "href": "my-page/"}
+    ],
     "moments": [
       {"toy": "crypto-in-5", "label": "Crypto in 5 · Quiz", "kind": "quiz", "question": "Who published the Bitcoin paper in 2008?", "options": ["Satoshi Nakamoto", "Vitalik Buterin"], "answer": 0},
       {"toy": "token-split", "label": "Rug or Real?", "kind": "split", "name": "Breezly (BRZ)", "slices": [["Community", 45], ["Treasury", 20], ["Team", 15], ["Investors", 12], ["Liquidity", 8]], "buttons": ["Rug", "Real"]},
