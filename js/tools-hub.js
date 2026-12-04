@@ -42,7 +42,8 @@
     var live = i ? i.status === 'live' : t.status === 'live';
     if (live) {
       return '<li><a class="xcard xcard--' + esc(id) + '" href="' + esc(t.path) + '" aria-label="' + esc(t.title + '. ' + t.blurb) + '">' + cover(id, t.title) +
-        (i && i.isNew ? '<span class="tile-sticker tile-new" aria-hidden="true">New</span>' : '') + '</a></li>';
+        (i && i.isNew ? '<span class="tile-sticker tile-new" aria-hidden="true">New</span>' : '') + '</a>' +
+        '<p class="tile-cap tile-cap--blurb" aria-hidden="true">' + esc(t.blurb) + '</p></li>';
     }
     if (!i) {
       return '<li><div class="xcard xcard--' + esc(id) + ' is-soon" role="img" aria-label="' + esc(t.title + '. Coming soon.') + '">' + cover(id, t.title) +
@@ -57,6 +58,10 @@
       '<a class="tile-notify" href="' + href + '#notify">' + (R.asked(id) ? '✓ We will tell you' : '🔔 Notify me') + '</a></li>';
   }
 
+  // The page: a hero (count chip, title, line, one button, three tool cards
+  // fanned out), then one chapter per group (data/tools/tools.json "groups")
+  // with a row of cards, then the tools still to come in one folded strip,
+  // then a closing box.
   function render() {
     var live = [], soon = [];
     data.tools.forEach(function (t) { var i = info(t); ((i ? i.status === 'live' : t.status === 'live') ? live : soon).push(t); });
@@ -64,19 +69,44 @@
     live = live.filter(isNew).concat(live.filter(function (t) { return !isNew(t); }));
     var at = function (t) { var i = info(t); return i && i.at && i.at.getTime() > R.now().getTime() ? i.at.getTime() : Infinity; };
     soon.sort(function (a, b) { return at(a) - at(b); });
-    var grid = function (title, list) {
-      return list.length ? '<section class="shelf shelf--blue" style="--s2:' + Math.min(list.length, 2) + ';--s3:' + Math.min(list.length, 3) + '"><div class="shelf-head"><h2 class="shelf-title">' + esc(title) + '</h2></div>' +
-        '<ul class="tile-grid">' + list.map(tile).join('') + '</ul></section>' : '';
-    };
+    var groups = data.groups || [];
+    var first = null;
+    var chapters = groups.map(function (g) {
+      var list = live.filter(function (t) { return t.group === g.id; });
+      if (!list.length) return '';
+      if (!first) first = g.id;
+      return Web3Chapters.html({ id: g.id, anchor: 'tools-' + g.id, icon: g.icon, color: g.color, title: g.title, line: g.line }, list.map(tile));
+    }).join('');
+    // A live tool in no group still shows, in its own row at the end.
+    var other = live.filter(function (t) { return !groups.some(function (g) { return g.id === t.group; }); });
+    if (other.length) chapters += Web3Chapters.html({ id: 'more', anchor: 'tools-more', icon: '🧰', color: 'blue', title: 'More tools' }, other.map(tile));
+    var byId = {};
+    data.tools.forEach(function (t) { byId['tool-' + t.id] = t; });
+    var fan = (data.heroCards || []).map(function (id, i) {
+      var t = byId[id];
+      if (!t) return '';
+      return '<a href="' + esc(t.path || '#') + '" tabindex="-1"><span class="hh-card hh-card--' + i + ' xcard xcard--' + esc(id) + '">' + cover(id, t.title) + '</span></a>';
+    }).join('');
+    var next = soon[0] && info(soon[0]);
+    var o = data.outro;
+    var biz = site.businessOn && site.businessOn();
     app.innerHTML =
-      // One compact row: title and line on the left, the facts on the right.
-      '<section class="tool-head hub-head"><div class="hub-head-main"><h1 class="tool-title">' + esc(data.title) + '</h1>' +
-      '<p class="text text--ink">' + esc(data.line) + '</p></div>' +
-      '<ul class="hub-facts"><li><b>' + live.length + '</b> open now</li>' + (soon.length ? '<li><b>' + soon.length + '</b> coming soon</li>' : '') +
-      '<li>' + site.icon('lock') + ' Data stays in your browser</li></ul>' +
-      '<p class="tool-disclaimer hub-disclaimer">Educational tool, not financial, legal or tax advice.</p></section>' +
-      grid('Open now', live) + grid('Coming soon', soon);
+      '<section class="home-hero hub-hero" aria-labelledby="hub-title"><div class="hh-copy">' +
+      '<div class="hh-top"><span class="hh-chip">' + live.length + ' open now' + (soon.length ? ' · ' + soon.length + ' coming' : '') + '</span></div>' +
+      '<h1 class="hh-title" id="hub-title">' + esc(data.title) + '</h1>' +
+      '<p class="hh-line">' + esc(data.line) + '</p>' +
+      '<a class="btn btn--ink hh-cta" href="#tools-' + esc(first || 'more') + '">' + esc(data.cta || 'Pick a tool') + ' →</a>' +
+      '<p class="hub-note">' + site.icon('lock') + ' Your data stays in your browser. Educational tool, not financial, legal or tax advice.</p></div>' +
+      '<div class="hh-fan" aria-hidden="true">' + fan + '</div></section>' +
+      chapters +
+      (soon.length ? '<details class="shelf soon-strip"><summary><span aria-hidden="true">⏳</span><b>' + soon.length + ' more ' + (soon.length === 1 ? 'tool' : 'tools') + ' on the way</b>' +
+        '<span class="soon-next">' + (next && next.at && next.at.getTime() > R.now().getTime() ? esc('Next: ' + soon[0].title + ', ' + R.dayLabel(next.at)) : '') + '</span><span class="soon-open">See them</span></summary>' +
+        '<ul class="tile-grid">' + soon.map(tile).join('') + '</ul></details>' : '') +
+      (o ? '<section class="home-outro"><h2 class="home-outro-title">' + esc(o.title) + '</h2>' + (o.line ? '<p class="home-outro-line">' + esc(o.line) + '</p>' : '') +
+        '<a class="btn btn--ink home-outro-cta" href="' + esc(biz ? o.href : o.fallbackHref) + '">' + esc(biz ? o.cta : o.fallbackCta) + ' →</a></section>' : '');
+    Web3Chapters.fit(app);
   }
+  Web3Chapters.bind(app);
 
   // The privacy and disclaimer lines, without loading the whole tool kit.
   window.ToolKitNotes = function () {

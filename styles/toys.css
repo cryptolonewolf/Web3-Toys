@@ -8318,3 +8318,14 @@ body[data-page="test-your-product"] #app { gap: 40px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hh-fan a:hover .hh-card { transform: translateY(-6px) scale(1.03); z-index: 3; }
 }
+
+/* ---------- Hub pages that reuse the home hero (js/tools-hub.js) ---------- */
+.hub-note { display: flex; align-items: center; gap: 6px; margin: 0; font: 700 12px / 1.4 var(--font-body); color: var(--ink-soft); }
+.hub-note .icon { width: 16px; height: 16px; flex: none; }
+.tile-cap--blurb { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; }
+.chapter-row .tile-cap--blurb { display: -webkit-box; }
+.chapter-nav.is-idle { display: none; }
+@media (min-width: 760px) {
+  .hub-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
+  .hub-hero .hh-title { font-size: clamp(36px, 4.6vw, 52px); }
+}

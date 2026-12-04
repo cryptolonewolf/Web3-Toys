@@ -136,6 +136,7 @@
       '<div class="home-top">' + intro(home, rank, n > 0, notice(home)) + '</div>' +
       sections(home) +
       outro(home);
+    Web3Chapters.fit(app);
   }
 
   // The last thing before the footer: the same one action as the top.
@@ -214,36 +215,9 @@
   }
 
   function chapter(ch, items) {
-    var id = ch.anchor || 'ch-' + ch.id;
-    var n = items.length;
-    return '<section class="chapter chapter--' + esc(ch.color || 'yellow') + '" aria-labelledby="' + esc(id) + '">' +
-      '<div class="chapter-head"><div class="chapter-words"><h2 class="chapter-title" id="' + esc(id) + '">' +
-      (ch.icon ? '<span class="chapter-icon" aria-hidden="true">' + esc(ch.icon) + '</span>' : '') + esc(ch.title) + '</h2>' +
-      (ch.line ? '<p class="chapter-line">' + esc(ch.line) + '</p>' : '') + '</div>' +
-      '<div class="chapter-nav"><button type="button" class="chapter-arrow" data-row-step="-1" aria-label="Back">←</button>' +
-      '<button type="button" class="chapter-arrow" data-row-step="1" aria-label="More">→</button>' +
-      '<button type="button" class="chapter-all" data-row-all aria-expanded="false">See all ' + n + '</button></div></div>' +
-      '<ul class="tile-grid chapter-row">' + items.map(function (x) { return tile(x.c, true, x.shelf); }).join('') + '</ul>' +
-      (ch.more ? '<a class="chapter-more" href="' + esc(ch.more.href) + '">' + esc(ch.more.label) + ' →</a>' : '') + '</section>';
+    return Web3Chapters.html(ch, items.map(function (x) { return tile(x.c, true, x.shelf); }));
   }
-
-  // Arrows move a row by about one screen of cards; See all lays it out as
-  // a grid (and back).
-  app.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-row-step],[data-row-all]');
-    if (!b) return;
-    var sec = b.closest('.chapter');
-    var row = sec.querySelector('.chapter-row');
-    if (b.hasAttribute('data-row-all')) {
-      var open = sec.classList.toggle('is-all');
-      b.setAttribute('aria-expanded', String(open));
-      b.textContent = open ? 'Show less' : 'See all ' + row.children.length;
-      if (!open) row.scrollLeft = 0;
-      return;
-    }
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    row.scrollBy({ left: Number(b.getAttribute('data-row-step')) * row.clientWidth * 0.9, behavior: calm ? 'auto' : 'smooth' });
-  });
+  Web3Chapters.bind(app);
 
   // Coming soon: one line that opens to the locked cards (Notify me is inside).
   function soonStrip(shelf, cards) {
