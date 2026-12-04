@@ -55,7 +55,7 @@
    "item": "(whole file)",
    "label": "Sponsor a toy people actually play.",
    "note": "Words for /advertise/ (js/biz-advertise.js). Prices, toys that take rounds, allowed categories and rules are in ad_slots.json. audience: only true lines. Add real numbers (monthly players, certificate",
-   "hash": "b943f30a31a7"
+   "hash": "73370ee0e1f8"
   },
   {
    "file": "data/business/affiliate.json",
