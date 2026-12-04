@@ -103,19 +103,23 @@
     var lvl = Web3Progress.level(s.rank, ranks);
     var pct = s.nextRank ? Math.round((s.n / s.nextRank.min) * 100) : 100;
 
-    // First screen: a slim profile strip, then the three things to act on
-    // (Earn coins, Invite friends, Certificates). Below: Keep playing, then
-    // tabs for Spend coins, Purchases and Settings.
+    // First screen: a profile strip (name, rank, progress, four numbers),
+    // then two columns: things to do (Earn coins, Certificates) and your
+    // account (Pro, Invite friends). On phones they stack in that order.
+    var rankLine = s.rank ? 'Rank ' + lvl + ' · ' + esc(s.rank.name) : 'No rank yet';
     app.innerHTML =
       '<section class="card pf-head" aria-label="Your profile">' + avatar +
-      '<div class="pf-who"><h1 class="pf-name">' + esc(name) + (proOn() ? ' <span class="pro-badge">PRO</span>' : '') + '</h1>' + C.rankBadge(s.rank, lvl) + '</div>' +
-      '<a class="pf-coins" href="#shop" aria-label="' + s.w.balance + ' coins">' + site.icon('coin') + '<b data-coin-count>' + s.w.balance.toLocaleString('en-US') + '</b></a>' +
+      '<div class="pf-who"><h1 class="pf-name">' + esc(name) + (proOn() ? ' <span class="pro-badge">PRO</span>' : '') + '</h1>' +
+      '<p class="pf-rank">' + rankLine + '</p>' +
       '<div class="pf-next"><div class="meter" role="img" aria-label="' + pct + ' percent to the next rank"><span style="width:' + pct + '%"></span></div>' +
       '<p class="small-print">' + (s.nextRank ? (s.nextRank.min - s.n) + ' more certificate' + (s.nextRank.min - s.n === 1 ? '' : 's') + ' to ' + esc(s.nextRank.name) : 'Top rank reached') +
-      (s.user ? '' : ' · <button type="button" class="text-button" data-login>Log in to save</button>') + '</p></div>' +
-      '<ul class="pf-stats">' + stat(s.done.length + '/' + s.toys.length, 'Toys done') + stat(s.certs.length + s.pros.length, 'Certificates') + stat(s.streak + (s.streak === 1 ? ' day' : ' days'), 'Streak') + '</ul></section>' +
+      (s.user ? '' : ' · <button type="button" class="text-button" data-login>Log in to save</button>') + '</p></div></div>' +
+      '<ul class="pf-stats">' +
+      '<li class="pf-stat-coins"><a class="pf-coins" href="#shop" aria-label="' + s.w.balance + ' coins, spend them"><b data-coin-count>' + s.w.balance.toLocaleString('en-US') + '</b><span>Coins</span></a></li>' +
+      stat(s.done.length + '/' + s.toys.length, 'Toys done') + stat(s.certs.length + s.pros.length, 'Certificates') + stat(s.streak + (s.streak === 1 ? ' day' : ' days'), 'Streak') + '</ul></section>' +
       (tab ? '' : '<p class="pf-say" data-say aria-live="polite">' + esc(say) + '</p>') + proEnding() +
-      '<div class="pf-dash">' + earnCard(s) + inviteCard(s) + certsCard(s) + proCard(s) + '<section class="card pf-card aff-card" data-aff hidden></section></div>' +
+      '<div class="pf-dash"><div class="pf-main">' + earnCard(s) + certsCard(s) + '</div>' +
+      '<div class="pf-side">' + proCard(s) + inviteCard(s) + '<section class="card pf-card aff-card" data-aff hidden></section></div></div>' +
       (s.next.length ? '<section class="pf-section pf-section--play" aria-labelledby="h-play"><h2 class="pf-card-title" id="h-play">🎮 Keep playing</h2><ul class="pf-row pf-row--toys">' + s.next.slice(0, 8).map(function (c) {
         return '<li><a class="xcard xcard--' + esc(c.id) + ' pf-toy" href="../' + esc(c.path) + '" aria-label="' + esc(c.title) + '">' + (Web3Cards.card(c.id, c.title, esc) || '<span class="xtitle">' + esc(c.title) + '</span>') + '</a></li>';
       }).join('') + '</ul></section>' : '') +
@@ -168,21 +172,22 @@
     var p = pro();
     var body;
     if (!proOn()) {
-      body = '<p class="text">New toys 24 hours early, 2x coins, unlimited quiz retries, no sponsor ads in toys and a free book each month.</p>' +
+      body = '<p class="small-print">New toys 24 hours early, 2x coins, unlimited quiz retries and a free book each month.</p>' +
         '<div class="pro-row"><a class="btn btn--ink btn--small" href="../pro/">Go Pro</a><a class="btn btn--small" href="../claim/">Redeem a code</a></div>';
     } else {
-      var free = p.freebie
-        ? 'This month\'s free pick: claimed ✓ (in Purchases).'
-        : 'This month\'s free book or report is waiting: <a href="../books/">claim it on the Books page</a>.';
-      body = '<p class="text"><b>Pro until ' + esc(proDay(p.until)) + '</b> · ' + esc(proSource(p)) + (p.auto_renew ? ' · renews automatically' : '') + '</p>' +
-        '<p class="small-print">' + free + '</p>' +
-        (p.telegram ? '<p><a class="btn btn--small" href="' + esc(p.telegram) + '" target="_blank" rel="noopener">✈️ Join the Pro Telegram room</a></p><p class="small-print">Private to Pro players: please do not share this link.</p>' : '') +
-        (p.auto_renew ? '<p><button type="button" class="text-button" data-pro-cancel>Stop renewing</button></p>' : '') +
-        (!p.auto_renew && p.source !== 'razorpay' ? '<p class="small-print">Free Pro ends by itself. <a href="../pro/">Keep Pro going</a></p>' : '');
+      var how = esc(proSource(p)) + (p.auto_renew ? ' · renews automatically' : '');
+      if (!p.auto_renew && p.source !== 'razorpay') how += ' · <a href="../pro/">Keep Pro going</a>';
+      body = '<p class="pf-pro-until"><b>Until ' + esc(proDay(p.until)) + '</b><span class="small-print">' + how + '</span></p>' +
+        '<div class="pro-row">' +
+        (p.telegram ? '<a class="btn btn--small" href="' + esc(p.telegram) + '" target="_blank" rel="noopener">✈️ Pro chat</a>' : '') +
+        (p.freebie ? '<span class="chip is-mint">📘 Free book claimed ✓</span>' : '<a class="btn btn--small btn--yellow" href="../books/">📘 Free book</a>') +
+        '</div>' +
+        (p.telegram ? '<p class="small-print">The chat link is private to Pro players.</p>' : '') +
+        (p.auto_renew ? '<p><button type="button" class="text-button" data-pro-cancel>Stop renewing</button></p>' : '');
     }
-    body += '<label class="mk-check"><input type="checkbox" data-pro-updates' + (p.updates ? ' checked' : '') + ' /> <span>Email me Pro news and offers. I can stop any time.</span></label>' +
+    body += '<label class="pf-check"><input type="checkbox" data-pro-updates' + (p.updates ? ' checked' : '') + ' /> <span>Email me Pro news and offers</span></label>' +
       '<p class="small-print" data-pro-msg aria-live="polite"></p>';
-    return card('pro', '<span class="pro-badge">PRO</span> Pro', '', body);
+    return card('pro', '★ Pro', '', body);
   }
 
   function bindPro() {
@@ -271,6 +276,7 @@
     var shown = all.slice(0, 3);
     return card('certs', '🏅 Certificates', n ? '<span class="pf-count">' + n + '</span>' : '',
       (n ? '<ul class="pf-certs">' + shown.join('') + '</ul>' : '<p class="text pf-empty">None yet. Pass the quiz at the end of any toy to earn one.</p><a class="btn btn--small btn--ink" href="../">Play a toy</a>') +
+      (n && s.next.length ? '<a class="pf-next-toy" href="../' + esc(s.next[0].path) + '"><span class="small-print">Next certificate</span><b>' + esc(s.next[0].title) + '</b><span aria-hidden="true">→</span></a>' : '') +
       '<p class="small-print pf-card-foot">' + (n > 3 ? '<button type="button" class="text-button pf-toggle" data-sheet="certs">See all ' + n + '</button> · ' : '') +
       '<button type="button" class="text-button pf-toggle" data-sheet="certs">Ranks and Pro tags</button></p>');
   }
@@ -298,7 +304,11 @@
     var claimNow = function (q) { return s.user && q.type !== 'post' && T.ready(q, s) ? 1 : 0; };
     var order = left.slice().sort(function (a, b) { return claimNow(b) - claimNow(a); });
     var shown = order.slice(0, 3);
-    return card('earn', '🎯 Earn coins', left.length ? '<span class="pf-count">+' + worth + '</span>' : '',
+    var now = left.filter(function (q) { return claimNow(q); });
+    var nowWorth = now.reduce(function (n, q) { return n + q.coins; }, 0);
+    var extra = now.length > 1 ? '<button type="button" class="btn btn--small btn--yellow" data-claim-all="' + esc(now.map(function (q) { return q.id; }).join(',')) + '">Claim all +' + nowWorth + '</button>'
+      : left.length ? '<span class="pf-count">+' + worth + '</span>' : '';
+    return card('earn', '🎯 Earn coins', extra,
       (left.length ? '<ul class="qs-list" data-tasks>' + shown.map(function (q) { return T.row(q, s, invite, quests.invite.post, true); }).join('') + '</ul>'
         : '<p class="text">All tasks done. Invite friends for more coins.</p>') +
       '<p class="small-print pf-card-foot">' + (left.length > 3 ? '<button type="button" class="text-button pf-toggle" data-sheet="tasks">+' + (left.length - 3) + ' more tasks</button> · ' : '') +
@@ -314,7 +324,7 @@
       (s.user
         ? '<div class="lk-row"><input class="field" readonly value="' + esc(inviteUrl()) + '" aria-label="Your invite link" data-invite-link /><button type="button" class="btn btn--small" data-copy-invite>Copy</button></div>' +
           '<div class="pf-invite-foot"><a class="btn btn--small btn--ink" href="' + esc(xIntent()) + '" target="_blank" rel="noopener">Share on X</a>' +
-          '<span class="small-print">' + (invite ? invite.paid + ' joined · ' + invite.pending + ' playing' : 'Loading…') + '</span></div>'
+          '<span class="small-print">' + (invite ? invite.paid + ' joined · ' + invite.pending + ' playing' : '') + '</span></div>'
         : '<button type="button" class="btn btn--small btn--yellow" data-login>Log in to get your link</button>'));
   }
 
@@ -336,6 +346,18 @@
     var msg = function (t) { say = t; var el = app.querySelector('[data-say]'); if (el) el.textContent = t; };
     var tasks = app.querySelector('[data-tasks]');
     if (tasks) T.bind(tasks, function (m) { say = m; render(); });
+    var all = app.querySelector('[data-claim-all]');
+    if (all) all.addEventListener('click', function () {
+      all.disabled = true;
+      var ids = all.getAttribute('data-claim-all').split(',');
+      var total = 0;
+      ids.reduce(function (p, id) {
+        return p.then(function () { return window.Web3Sync.claimQuest(id).then(function (n) { total += n || 0; }); });
+      }, Promise.resolve()).then(function () {
+        if (total) { site.fx.coins(all, 8); site.sound.play('cash'); }
+        say = total ? '+' + total + ' coins!' : ''; render();
+      }, function (err) { say = (total ? '+' + total + ' coins. ' : '') + err.message; render(); });
+    });
     var copy = app.querySelector('[data-copy-invite]');
     if (copy) copy.addEventListener('click', function () {
       var input = app.querySelector('[data-invite-link]');

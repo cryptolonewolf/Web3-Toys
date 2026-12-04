@@ -7023,27 +7023,78 @@ body[data-theme='theme-night'] .pf-h .small-print { color: #d9d4f0; }
 .pf-eb { font-weight: 800; color: var(--ink); }
 .pf-section { display: grid; gap: 8px; min-width: 0; }
 .pf-section--play .pf-toy { width: 160px; }
-@media (max-width: 759px) {
-  #app > .pf-head { gap: 2px 10px; padding: 10px 12px; }
-  #app > .pf-head .pf-avatar { width: 48px; height: 48px; }
-  #app > .pf-head .pf-name { font-size: 19px; }
-  #app > .pf-head .rank-badge { font-size: 11px; }
-  #app > .pf-head .pf-stats { gap: 10px; }
-  .pf-card--invite .lk-row .btn, .pf-invite-foot .btn { padding: 4px 12px; }
-}
 .pf-more summary { font: 700 13px var(--font-body); }
 #app > .pf-say { margin: -4px 0; }
 body[data-theme='theme-night'] .pf-card-title, body[data-theme='theme-night'] .pf-section .pf-card-title { color: inherit; }
-@media (min-width: 760px) {
-  .pf-dash { grid-template-columns: 1fr 1fr; }
-  .pf-card--earn { grid-row: span 2; }
-  #app > .pf-head { grid-template-columns: auto auto auto 1fr auto; }
-  #app > .pf-head .pf-next { grid-column: auto; margin: 0 8px; }
-  #app > .pf-head .pf-stats { grid-column: auto; margin: 0; }
+
+/* ---------- My Progress layout (2026-12 redesign) ----------
+   Strip: avatar | name, rank, progress | four number tiles.
+   Below: a wide column of things to do and a narrow column for the account.
+   Phones: one column in the order Earn coins, Pro, Certificates, Invite. */
+#app > .pf-head { grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; padding: 14px 16px; }
+#app > .pf-head .pf-avatar { width: 56px; height: 56px; align-self: start; }
+.pf-who { gap: 2px; justify-items: stretch; }
+.pf-name { display: flex; align-items: center; gap: 8px; font-size: 22px; }
+.pf-name .pro-badge { flex: none; font-size: 11px; }
+.pf-rank { margin: 0; font: 700 13px var(--font-body); color: var(--ink-soft); }
+#app > .pf-head .pf-next { grid-column: auto; margin: 6px 0 0; gap: 3px; max-width: 420px; }
+.pf-next .meter { height: 8px; }
+#app > .pf-head .pf-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+#app > .pf-head .pf-stats li {
+  display: grid; justify-items: center; align-content: center; gap: 2px; padding: 8px 4px; text-align: center;
+  background: #fff8e1; border: 2px solid var(--ink); border-radius: 12px;
 }
-@media (min-width: 1040px) {
-  .pf-dash { grid-template-columns: 1.15fr 1fr 1fr; }
-  .pf-card--earn { grid-row: auto; }
+#app > .pf-head .pf-stats li.pf-stat-coins { padding: 0; background: var(--yellow); }
+#app > .pf-head .pf-stats .pf-coins {
+  display: grid; justify-items: center; align-content: center; gap: 2px; width: 100%; height: 100%; padding: 8px 4px;
+  color: var(--ink); text-decoration: none; background: none; border: 0; border-radius: 10px;
+}
+#app > .pf-head .pf-stats .pf-coins:hover { background: #ffe680; }
+#app > .pf-head .pf-stats b { font: 700 18px / 1.1 var(--font-display); }
+#app > .pf-head .pf-stats span { font: 700 11px / 1.2 var(--font-body); color: var(--ink-soft); }
+
+.pf-dash { display: grid; gap: 12px; align-items: start; }
+.pf-main, .pf-side { display: contents; }
+.pf-card--earn { order: 1; }
+.pf-card--pro { order: 2; }
+.pf-card--certs { order: 3; }
+.pf-card--invite { order: 4; }
+.aff-card { order: 5; }
+.pf-card { padding: 14px 16px; gap: 10px; }
+.pf-card-title { font-size: 18px; }
+
+/* Earn coins: small claim chips, one big "Claim all" in the corner */
+#app .pf-card .qs-list { gap: 0; }
+#app .pf-card .qs-row .btn--small { padding: 3px 10px; font-size: 13px; box-shadow: none; border-width: 2px; }
+#app .pf-card .qs-row { background: none; border: 0; border-bottom: 2px dashed rgba(29, 27, 46, 0.12); border-radius: 0; padding: 8px 0; }
+#app .pf-card .qs-row:last-child { border-bottom: 0; }
+.pf-card-head .btn--small { padding: 4px 12px; font-size: 13px; }
+
+/* Certificates: what to earn next */
+.pf-next-toy { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; padding: 8px 10px; color: var(--ink); text-decoration: none; border: 2px dashed var(--ink); border-radius: 12px; }
+.pf-next-toy .small-print { grid-column: 1; margin: 0; }
+.pf-next-toy b { grid-column: 1; font-size: 14px; }
+.pf-next-toy > span[aria-hidden] { grid-column: 2; grid-row: 1 / 3; font-size: 18px; }
+.pf-next-toy:hover { background: var(--yellow); }
+
+/* Pro: short and tidy */
+.pf-card--pro { background: #f4efff; }
+.pf-card--pro .pf-card-title { color: #5b3fd1; }
+.pf-pro-until { display: grid; gap: 2px; margin: 0; }
+.pf-pro-until b { font-size: 16px; }
+.pf-card--pro .pro-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pf-card--pro p { margin: 0; }
+.pf-check { display: flex; align-items: center; gap: 8px; font: 700 13px var(--font-body); color: var(--ink-soft); cursor: pointer; }
+.pf-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.pf-card [data-pro-msg]:empty { display: none; }
+
+@media (min-width: 760px) {
+  #app > .pf-head { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  #app > .pf-head .pf-avatar { width: 64px; height: 64px; align-self: center; }
+  #app > .pf-head .pf-stats { grid-column: auto; grid-template-columns: repeat(4, 92px); }
+  .pf-name { font-size: 26px; }
+  .pf-dash { grid-template-columns: minmax(0, 1fr) 340px; }
+  .pf-main, .pf-side { display: grid; gap: 12px; align-content: start; min-width: 0; }
 }
 
 /* My Progress pop-ups */
