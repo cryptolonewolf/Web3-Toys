@@ -35,16 +35,16 @@
           out.innerHTML = '<section class="card card--warning"><p class="text text--ink">' + esc(r.body.error) + '</p></section>';
         } else if (r.body.valid) {
           var c = r.body.certificate;
-          out.innerHTML = '<section class="card card--good stack stack--tight"><div class="chips"><span class="chip is-mint">✓ Genuine</span></div>' +
+          out.innerHTML = window.WEB3TOYS.akiSays('<div class="chips"><span class="chip is-mint">✓ Genuine</span></div>' +
             '<h2 class="title-md">' + esc(c.name) + '</h2><p class="text text--ink">passed <strong>' + esc(c.title) + '</strong> on web3.toys with ' + c.score + '% on ' + esc(c.date) + '.</p>' +
-            '<p class="small-print">Code ' + esc(c.code) + '</p></section>';
+            '<p class="small-print">Code ' + esc(c.code) + '</p>', 'good', 'celebrating');
         } else {
-          out.innerHTML = '<section class="card card--warning stack stack--tight"><div class="chips"><span class="chip is-coral">Not found</span></div>' +
-            '<p class="text text--ink">No certificate matches this code and name. Check both carefully, including the spelling of the name.</p></section>';
+          out.innerHTML = window.WEB3TOYS.akiSays('<div class="chips"><span class="chip is-coral">Not found</span></div>' +
+            '<p class="text text--ink">No certificate matches this code and name. Check both carefully, including the spelling of the name.</p>', 'warn', 'thinking');
         }
       })
       .catch(function () {
-        out.innerHTML = '<section class="card card--warning"><p class="text text--ink">The check could not run. Please try again in a moment.</p></section>';
+        out.innerHTML = window.WEB3TOYS.akiSays('<p class="text text--ink">The check could not run. Please try again in a moment.</p>', 'warn', 'worried');
       });
   }
 

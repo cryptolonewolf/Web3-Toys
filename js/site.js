@@ -46,6 +46,13 @@
   }
 
   // <img> for a mascot picture. cls: extra classes, size: width and height.
+  // Aki with a speech bubble, for empty lists, errors and wins.
+  // tone: '' (yellow), 'good' (mint) or 'warn' (coral). html is trusted HTML.
+  function akiSays(html, tone, pose) {
+    return '<div class="aki-says' + (tone ? ' aki-says--' + tone : '') + '">' + mascotImg(pose || 'grin', 'aki-says-face', 64, '') +
+      '<div class="aki-says-bubble">' + html + '</div></div>';
+  }
+
   function mascotImg(pose, cls, size, alt) {
     return '<img class="' + (cls || 'mascot') + '" src="' + mascotSrc(pose) + '" alt="' + (alt || '') + '"' +
       ' width="' + (size || 84) + '" height="' + (size || 84) + '" data-pose="' + (pose || 'grin') + '"' +
@@ -529,6 +536,7 @@
     root: ROOT,
     fixFolderLinks: fixFolderLinks,
     mascotSrc: mascotSrc,
+    akiSays: akiSays,
     mascotImg: mascotImg,
     face: face,
     icon: icon,

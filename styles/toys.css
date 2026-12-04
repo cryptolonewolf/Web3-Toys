@@ -8175,3 +8175,17 @@ body[data-tool-page] .tool-head.has-cover > .page-cover { margin-bottom: 8px; }
   .hub-head.has-cover > * { grid-column: 1; }
   .hub-head.has-cover > .page-cover { grid-column: 2; grid-row: 1 / span var(--cover-rows, 1); }
 }
+/* Aki says: the mascot with a speech bubble (empty lists, errors, wins). */
+.aki-says { display: flex; gap: 12px; align-items: flex-end; list-style: none; }
+.aki-says-face { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--white); border: var(--line-thin); object-fit: cover; object-position: top; }
+.aki-says-bubble { position: relative; flex: 1; min-width: 0; display: grid; gap: 6px; padding: 12px 14px; background: #fff8d6; border: var(--line-thin); border-radius: 16px 16px 16px 4px; box-shadow: var(--shadow-sm); }
+.aki-says-bubble > * { margin: 0; }
+.aki-says-bubble::before { content: ''; position: absolute; left: -9px; bottom: 10px; width: 14px; height: 14px; background: inherit; border-left: var(--line-thin); border-bottom: var(--line-thin); transform: rotate(45deg); }
+.aki-says--good .aki-says-bubble { background: #e8fff1; }
+.aki-says--warn .aki-says-bubble { background: #ffe9e6; }
+.dir-grid > li:has(> .aki-says) { grid-column: 1 / -1; }
+/* Pro questions: a round "?" in front of each one. */
+.pro-faq summary { display: flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 800; padding: 6px 0; list-style: none; }
+.pro-faq summary::-webkit-details-marker { display: none; }
+.pro-faq summary::before { content: '?'; flex: none; display: grid; place-items: center; width: 26px; height: 26px; font: 900 15px var(--font-display); color: var(--ink); background: var(--yellow); border: 2px solid var(--ink); border-radius: 50%; }
+.pro-faq details[open] summary::before { content: '!'; background: #b9a6ff; }

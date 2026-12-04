@@ -50,7 +50,7 @@
           '<span class="dir-names"><b>' + esc(p.name) + '</b><span class="small-print">@' + esc(p.handle) + '</span></span></span>' +
           '<span class="chips"><span class="chip is-white">' + T.icon + ' ' + esc(T.label) + '</span>' + (p.verified ? '<span class="chip is-mint">✓ Verified</span>' : !p.claimed ? '<span class="chip is-white pg-unclaimed">' + esc(P.copy.notClaimed) + '</span>' : '') + '</span>' +
           (p.bio ? '<span class="small-print dir-bio">' + esc(p.bio) + '</span>' : '') + '</a></li>';
-      }).join('') : '<li class="text">No pages match yet.</li>';
-    }).catch(function () { app.querySelector('[data-list]').innerHTML = '<li class="text">Could not load the directory. Try again.</li>'; });
+      }).join('') : '<li>' + window.WEB3TOYS.akiSays('<p class="text text--ink">No pages match yet. Try another name or filter.</p>', '', 'thinking') + '</li>';
+    }).catch(function () { app.querySelector('[data-list]').innerHTML = '<li>' + window.WEB3TOYS.akiSays('<p class="text text--ink">Could not load the directory. Try again in a minute.</p>', 'warn', 'worried') + '</li>'; });
   }
 })();

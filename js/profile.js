@@ -275,7 +275,7 @@
     var n = all.length;
     var shown = all.slice(0, 3);
     return card('certs', '🏅 Certificates', n ? '<span class="pf-count">' + n + '</span>' : '',
-      (n ? '<ul class="pf-certs">' + shown.join('') + '</ul>' : '<p class="text pf-empty">None yet. Pass the quiz at the end of any toy to earn one.</p><a class="btn btn--small btn--ink" href="../">Play a toy</a>') +
+      (n ? '<ul class="pf-certs">' + shown.join('') + '</ul>' : window.WEB3TOYS.akiSays('<p class="text text--ink pf-empty">None yet. Pass the quiz at the end of any toy to earn one.</p>') + '<a class="btn btn--small btn--ink" href="../">Play a toy</a>') +
       (n && s.next.length ? '<a class="pf-next-toy" href="../' + esc(s.next[0].path) + '"><span class="small-print">Next certificate</span><b>' + esc(s.next[0].title) + '</b><span aria-hidden="true">→</span></a>' : '') +
       '<p class="small-print pf-card-foot">' + (n > 3 ? '<button type="button" class="text-button pf-toggle" data-sheet="certs">See all ' + n + '</button> · ' : '') +
       '<button type="button" class="text-button pf-toggle" data-sheet="certs">Ranks and Pro tags</button></p>');
