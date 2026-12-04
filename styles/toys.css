@@ -8564,3 +8564,10 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
 .toy-tile .ac-go { top: 14px; right: 14px; bottom: auto; }
 .toy-tile .ac-tile-line { padding-right: 52px; }
 .toy-tile .toy-pic { position: static; }
+
+/* Brand colours only: no pale tints. White hero card, chapters sit on the
+   cream page split by the original dashed line; colour stays in pictures,
+   icons, buttons and the yellow closing box. */
+.home-hero { background: var(--white); }
+.chapter { background: none; border-radius: 0; padding: 18px 0 0; border-top: 3px dashed rgba(31, 27, 46, 0.25); }
+.chapter-icon { background: var(--ch); }

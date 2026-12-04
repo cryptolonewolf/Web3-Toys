@@ -50,7 +50,7 @@ row of picture cards, closing box. Reuse them; do not redesign them per page.
 9. **A chapter is a label then one row.** The next card peeks in on phones;
    arrows and See all on laptops; a count on phones ("5 quests. Swipe to see
    them all."). *(Phantom)*
-10. **Colour marks chapters, not items.** *(Phantom)* Ours: soft tint panels.
+10. **Colour marks chapters, not items.** *(Phantom)* Ours: the chapter icon in its full brand colour; no tinted panels.
 11. **A card says it can be tapped.** The round → control in the picture's
     corner. *(Brilliant's buttons on every block)*
 

@@ -9,7 +9,6 @@ rendered page. Phone first: judge at 390px wide, then at 1280px.
 | Token | Value | Use |
 |---|---|---|
 | cream | #fff8e1 | Page background. Every page. |
-| tints | about 22% of a colour on cream | Hero fills and chapter panels. Flat, no gradients. |
 | ink | #1f1b2e | All text, all outlines, all hard shadows. |
 | ink-soft | #3d3750 | Body copy. |
 | ink-muted | #5a5470 | Labels, small print. |
@@ -22,7 +21,7 @@ rendered page. Phone first: judge at 390px wide, then at 1280px.
 
 - Text is always ink (or ink-soft, ink-muted). Exceptions: yellow text on an ink button, and pictures (below).
 - Pictures keep their own colours: drawn toy and tool banners, and a project's sign (its logo and name on its own brand colour, in its own text colour). These are artwork, like a logo, not page colour.
-- Chapter panels use a soft tint of their colour (about 22% colour on cream), never the full colour.
+- No pale tints or pastel panels. Brand colours are used at full strength, in small doses: chapter icons, buttons, chips, pictures, the closing box. Only the good/bad answer states use mint-tint and coral-tint.
 - A full-strength colour block is for one thing per screen: the hero, or the closing box, or a button.
 
 ## 2. Type
@@ -40,7 +39,7 @@ rendered page. Phone first: judge at 390px wide, then at 1280px.
 - Outlines: 3px ink on heroes, cards and buttons; 2px ink on chips and small cards.
 - Corners: 16px buttons, 18px cards, 22 to 24px heroes and chapter panels, fully round chips.
 - Hard offset shadows only, never blurred: 2px (small), 4px (cards, buttons), 5 to 6px (hero, closing box).
-- Chapter panels have no outline and no shadow: tint only. That is what keeps them calm next to the loud cards.
+- Chapters have no panel: they sit on the cream page, split by a 3px dashed ink line at 25%. The hero is a white card.
 
 ## 4. Components (use these, do not invent new ones)
 
@@ -49,7 +48,7 @@ rendered page. Phone first: judge at 390px wide, then at 1280px.
 - **Text link:** ink, underlined, ends with " →".
 - **Chip (`chip`, `hh-chip`):** white, 2px ink outline, round. Facts and news only, never actions except the news chip.
 - **Hero (`home-hero`, `hh-*`):** optional chip or one muted line above, one headline, at most one line under it, one main button, art on the right (laptop) or below the button (phone). On a phone the art may be cropped by the hero's bottom edge only if what it shows stays readable. Nothing else.
-- **Chapter (`chapter`, js/chapters.js):** icon in a white circle, title, one line, then one row of same-size cards that swipes on phones; arrows and "See all" on laptops, hidden when everything fits. The arrows and See all are the chapter's own small controls, not buttons: white, round, 2px ink outline, no shadow, Nunito 800 15px, at least 44px tall. A card that opens a game or course may show the same round → control in its picture's bottom corner, as the cue that the whole card is tappable.
+- **Chapter (`chapter`, js/chapters.js):** icon in a circle of the chapter's colour, title, one line, then one row of same-size cards that swipes on phones; arrows and "See all" on laptops, hidden when everything fits. The arrows and See all are the chapter's own small controls, not buttons: white, round, 2px ink outline, no shadow, Nunito 800 15px, at least 44px tall. A card that opens a game or course may show the same round → control in its picture's bottom corner, as the cue that the whole card is tappable.
 - **Card caption (`tile-cap`):** one line under a card, Nunito 13px, ink-soft. Time and type ("5 min · Beginner") or a one-line description.
 - **Coming soon strip (`soon-strip`):** one folded line; locked cards inside.
 - **Closing box (`home-outro`):** yellow, ink outline, big shadow, Luckiest Guy title, one line, the main button.
