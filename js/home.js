@@ -103,39 +103,29 @@
     return '<li><a class="xcard xcard--' + esc(c.id) + '" href="' + esc(c.path) + '" data-pro-early aria-label="' + esc(said) + '">' + inner + '</a></li>';
   }
 
-  // The animated intro at the top: what web3.toys is, in three little
-  // scenes that loop (play a toy, pass the quiz, get a certificate). Words:
-  // data/home.json "intro". Still for people who prefer less motion.
+  // The box at the top: a small news chip, one fixed headline, one line,
+  // one button, and three real toy cards fanned out beside it.
+  // Words: data/home.json "intro".
   function intro(home, rank, played, news) {
     var t = home.intro;
     var rankChip = !played ? '' : '<a class="rank-link" href="progress/" aria-label="Your rank: ' + esc(rank.name) + '. Open My Progress">' +
       '<span class="rank-badge rank-badge--name">' + esc(rank.name) + '</span></a>';
     if (!t) return '<h1 class="tagline">' + esc(home.tagline) + '</h1>' + rankChip;
-    var cards = (t.cards || []).map(function (id, i) {
-      var c = null;
-      home.shelves.forEach(function (sh) { sh.cards.forEach(function (x) { if (x.id === id) c = x; }); });
-      var art = c && window.Web3Cards ? Web3Cards.card(id, c.title, esc) : null;
-      return '<span class="hi-card hi-card--' + i + ' xcard xcard--' + esc(id) + '">' + (art || '<span class="xtitle">' + esc(c ? c.title : id) + '</span>') + '</span>';
+    var byId = {};
+    home.shelves.forEach(function (sh) { sh.cards.forEach(function (x) { byId[x.id] = x; }); });
+    var fan = (t.cards || []).map(function (id, i) {
+      var c = byId[id];
+      if (!c) return '';
+      var art = window.Web3Cards ? Web3Cards.card(id, c.title, esc) : null;
+      var inner = '<span class="hh-card hh-card--' + i + ' xcard xcard--' + esc(id) + '">' + (art || '<span class="xtitle">' + esc(c.title) + '</span>') + '</span>';
+      return c.path ? '<a href="' + esc(c.path) + '" tabindex="-1">' + inner + '</a>' : inner;
     }).join('');
-    return '<section class="home-intro" aria-labelledby="hi-title">' +
-      '<div class="hi-copy">' +
-      '<div class="hi-top"><p class="hi-kicker">' + esc(t.kicker) + '</p>' + rankChip + '</div>' +
-      '<h1 class="hi-title" id="hi-title">' + esc(t.title) + ' <span class="hi-words" aria-hidden="true">' +
-      t.words.map(function (w, i) { return '<span style="--i:' + i + '">' + esc(w) + '</span>'; }).join('') + '</span>' +
-      '<span class="sr-only">' + esc(t.words[0]) + '</span></h1>' +
-      '<p class="hi-line">' + esc(t.line) + '</p>' +
-      '<ol class="hi-steps">' + t.steps.map(function (st, i) { return '<li style="--i:' + i + '"><b>' + (i + 1) + '</b>' + esc(st) + '</li>'; }).join('') + '</ol>' +
-      '<a class="btn btn--ink hi-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + ' →</a>' +
-      news +
-      '</div>' +
-      '<div class="hi-stage" aria-hidden="true">' +
-      '<div class="hi-scene hi-scene--play" style="--i:0">' + cards + '<span class="hi-tap">👆</span></div>' +
-      '<div class="hi-scene hi-scene--quiz" style="--i:1"><div class="hi-quiz"><p>' + esc(t.quiz.q) + '</p>' +
-      '<span class="hi-opt">' + esc(t.quiz.wrong) + '</span><span class="hi-opt hi-opt--right">' + esc(t.quiz.right) + ' <i>✓</i></span></div></div>' +
-      '<div class="hi-scene hi-scene--cert" style="--i:2"><div class="hi-cert"><small>Certificate</small><b>' + esc(t.cert.title) + '</b>' +
-      '<span class="hi-score">' + esc(t.cert.score) + '</span><span class="hi-stamp">PASSED</span></div>' +
-      '<span class="hi-coin hi-coin--n" style="--x:-140px">' + esc(t.cert.coins) + '</span><span class="hi-coin" style="--x:128px;--d:.25s">🪙</span><span class="hi-coin" style="--x:150px;--d:.5s">🪙</span></div>' +
-      '</div></section>';
+    return '<section class="home-hero" aria-labelledby="hh-title"><div class="hh-copy">' +
+      ((news || rankChip) ? '<div class="hh-top">' + news + rankChip + '</div>' : '') +
+      '<h1 class="hh-title" id="hh-title">' + esc(t.title) + '</h1>' +
+      '<p class="hh-line">' + esc(t.line) + '</p>' +
+      '<a class="btn btn--ink hh-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + ' →</a></div>' +
+      '<div class="hh-fan" aria-hidden="true">' + fan + '</div></section>';
   }
 
   function render(home, ranks) {
@@ -146,11 +136,6 @@
       '<div class="home-top">' + intro(home, rank, n > 0, notice(home)) + '</div>' +
       sections(home) +
       outro(home);
-    var x = app.querySelector('[data-notice-x]');
-    if (x) x.addEventListener('click', function () {
-      try { localStorage.setItem(NOTICE_KEY, x.getAttribute('data-notice-x')); } catch (e) { /* private mode */ }
-      x.parentNode.remove();
-    });
   }
 
   // The last thing before the footer: the same one action as the top.
@@ -159,12 +144,11 @@
     if (!o || !home.intro) return '';
     return '<section class="home-outro"><h2 class="home-outro-title">' + esc(o.title) + '</h2>' +
       (o.line ? '<p class="home-outro-line">' + esc(o.line) + '</p>' : '') +
-      '<a class="btn btn--ink hi-cta home-outro-cta" href="' + esc(home.intro.ctaHref) + '">' + esc(home.intro.cta) + ' →</a></section>';
+      '<a class="btn btn--ink home-outro-cta" href="' + esc(home.intro.ctaHref) + '">' + esc(home.intro.cta) + ' →</a></section>';
   }
 
-  // "New on web3.toys": one line at the top about the newest toy or the
-  // next drop, from the release schedule. Its × hides that one message.
-  var NOTICE_KEY = 'web3toys.notice.v1';
+  // The news chip above the headline: the newest toy, or the next drop,
+  // from the release schedule. Short, one tap.
   function notice(home) {
     if (!R) return '';
     var cards = {};
@@ -177,14 +161,12 @@
     var next = list.filter(function (t) { var i = R.info(t.id); return i && i.status === 'locked' && i.at && i.at.getTime() > now && t.ready !== undefined; })
       .sort(function (a, b) { return R.info(a.id).at - R.info(b.id).at; })[0];
     var msg = null;
-    if (fresh) msg = { id: 'new:' + fresh.id, icon: '🆕', text: 'New on web3.toys: ' + cards[fresh.id].title + '. Early Bird spots are open.', href: cards[fresh.id].path, cta: 'Play now' };
-    else if (launchAt && now < launchAt) msg = { id: 'prelaunch', icon: '🐣', text: 'Early Bird opens ' + R.dayLabel(new Date(launchAt)) + ' at 10:00 India time: the first 1,000 on each toy get 2x coins.', href: 'progress/', cta: 'Log in early' };
-    else if (launchAt && now - launchAt < 7 * 864e5) msg = { id: 'launch', icon: '🎉', text: 'web3.toys just launched. Every toy has 1,000 Early Bird spots with 2x coins.', href: '#shelf-beginners', cta: 'Start here' };
-    else if (next && R.info(next.id).at.getTime() - now < 7 * 864e5) msg = { id: 'next:' + next.id, icon: '⏳', text: 'Next drop: ' + ((cards[next.id] || {}).title || next.id) + ', ' + R.dayLabel(R.info(next.id).at) + '.', href: 'soon/?toy=' + next.id + '#notify', cta: 'Notify me' };
+    if (fresh) msg = { icon: '🆕', text: 'New: ' + cards[fresh.id].title, href: cards[fresh.id].path };
+    else if (launchAt && now < launchAt) msg = { icon: '🐣', text: 'Early Bird opens ' + R.dayLabel(new Date(launchAt)), href: 'progress/' };
+    else if (launchAt && now - launchAt < 7 * 864e5) msg = { icon: '🎉', text: 'Just launched: 2x coins for early birds', href: '#shelf-beginners' };
+    else if (next && R.info(next.id).at.getTime() - now < 7 * 864e5) msg = { icon: '⏳', text: 'Next: ' + ((cards[next.id] || {}).title || next.id) + ', ' + R.dayLabel(R.info(next.id).at), href: 'soon/?toy=' + next.id + '#notify' };
     if (!msg) return '';
-    try { if (localStorage.getItem(NOTICE_KEY) === msg.id) return ''; } catch (e) { /* private mode */ }
-    return '<p class="home-notice hi-news" role="status"><span aria-hidden="true">' + msg.icon + '</span><span>' + esc(msg.text) + ' <a href="' + esc(msg.href) + '">' + esc(msg.cta) + ' →</a></span>' +
-      '<button type="button" class="home-notice-x" aria-label="Hide this message" data-notice-x="' + esc(msg.id) + '">×</button></p>';
+    return '<a class="hh-chip" href="' + esc(msg.href) + '"><span aria-hidden="true">' + msg.icon + '</span>' + esc(msg.text) + ' <b aria-hidden="true">→</b></a>';
   }
 
   // The page in three chapters (data/home.json "chapters"): Learn, Play and

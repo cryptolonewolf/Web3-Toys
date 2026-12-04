@@ -7115,11 +7115,6 @@ body.has-sheet { overflow: hidden; }
 }
 
 /* "New on web3.toys" line on the home page (js/home.js) */
-.home-notice { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px; font: 700 14px/1.35 var(--font-body); background: var(--yellow); border: var(--line-thin); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
-.home-notice a { color: var(--ink); font-weight: 800; white-space: nowrap; }
-.home-notice > span:first-child { font-size: 20px; }
-.home-notice > span:nth-child(2) { flex: 1; }
-.home-notice-x { width: 28px; height: 28px; flex: none; font: 800 16px var(--font-body); color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 50%; cursor: pointer; }
 
 /* ---------- For Projects menu and Launch CTA (js/site.js) ---------- */
 .btn--cta { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font: 800 15px var(--font-body); color: var(--ink); text-decoration: none; white-space: nowrap; background: linear-gradient(135deg, #ffd93d, #ff9f45); border: var(--line-thin); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
@@ -7930,157 +7925,6 @@ body[data-doc] .page, body[data-page="claim"] .page { max-width: 760px; }
 .acct-drop .acct-drop-pro { background: #f1ebff; }
 .acct-drop [data-acct-out] { margin-top: 4px; border-top: 2px dashed rgba(29, 27, 46, 0.15); border-radius: 0 0 10px 10px; }
 
-/* ---------- Home: animated intro (js/home.js intro(), data/home.json "intro") ----------
-   Three scenes loop every 9 seconds: play a toy, pass the quiz, get a
-   certificate. The step list highlights in time. Still for reduced motion. */
-.home-top:has(.home-intro) { display: block; }
-.home-intro {
-  display: grid; gap: 14px; padding: 18px;
-  background: linear-gradient(135deg, #fff3b8 0%, #fff 55%, #e6f4ff 100%);
-  border: var(--line); border-radius: var(--radius-hero); box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.hi-copy { display: grid; gap: 10px; align-content: start; min-width: 0; }
-.hi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.hi-kicker { margin: 0; padding: 2px 10px; font: 800 13px var(--font-body); color: var(--ink); background: var(--mint); border: 2px solid var(--ink); border-radius: 999px; }
-.hi-title { margin: 0; font: 400 clamp(30px, 8vw, 46px) / 1.05 'Luckiest Guy', var(--font-display); letter-spacing: .5px; color: var(--ink); }
-.hi-words { display: inline-grid; vertical-align: bottom; overflow: hidden; padding: 4px 6px 6px 0; }
-.hi-words > span {
-  grid-area: 1 / 1; justify-self: start; padding: 2px 10px 0; color: var(--ink); opacity: 0;
-  background: var(--yellow); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink);
-  animation: hi-word 8s calc(var(--i) * 2s) infinite;
-}
-@keyframes hi-word {
-  0% { opacity: 0; transform: translateY(70%); }
-  3%, 25% { opacity: 1; transform: none; }
-  28%, 100% { opacity: 0; transform: translateY(-70%); }
-}
-.hi-line { margin: 0; font: 700 15px / 1.4 var(--font-body); color: var(--ink-soft); }
-.hi-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.hi-steps li {
-  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px;
-  font: 800 13px var(--font-body); color: var(--ink); background: var(--white);
-  border: 2px solid var(--ink); border-radius: 999px;
-  animation: hi-step 9s calc(var(--i) * 3s) infinite;
-}
-.hi-steps b { display: grid; place-items: center; width: 22px; height: 22px; font-size: 12px; color: var(--yellow); background: var(--ink); border-radius: 50%; }
-@keyframes hi-step {
-  0%, 32% { background: var(--yellow); }
-  34%, 100% { background: var(--white); }
-}
-.hi-cta { justify-self: start; }
-
-.hi-stage { position: relative; height: 190px; border-radius: 16px; background: radial-gradient(circle at 50% 40%, #fff 0%, rgba(255, 255, 255, 0) 70%); }
-.hi-scene {
-  position: absolute; inset: 0; display: grid; place-items: center; opacity: 0;
-  animation: hi-scene 9s calc(var(--i) * 3s) infinite;
-}
-@keyframes hi-scene {
-  0% { opacity: 0; transform: translateY(10px) scale(.97); }
-  4%, 30% { opacity: 1; transform: none; }
-  34%, 100% { opacity: 0; transform: translateY(-8px); }
-}
-
-/* Scene 1: three toys fan out, a finger taps the middle one */
-.hi-card { position: absolute; width: 140px; border: 2px solid var(--ink); box-shadow: var(--shadow-sm); animation: hi-fan 9s infinite; }
-.hi-card--0 { --to: translateX(-92px) translateY(16px) rotate(-10deg); }
-.hi-card--1 { --to: translateY(-12px); z-index: 2; }
-.hi-card--2 { --to: translateX(92px) translateY(16px) rotate(10deg); }
-@keyframes hi-fan {
-  0% { transform: scale(.85); }
-  8%, 26% { transform: var(--to); }
-  29% { transform: var(--to) scale(1.04); }
-  33%, 100% { transform: var(--to); }
-}
-.hi-tap { position: absolute; z-index: 3; top: 58%; left: 52%; font-size: 30px; animation: hi-tap 9s infinite; }
-@keyframes hi-tap {
-  0%, 12% { opacity: 0; transform: translate(30px, 30px); }
-  18%, 24% { opacity: 1; transform: none; }
-  26% { transform: scale(.85); }
-  28%, 100% { opacity: 1; transform: none; }
-}
-
-/* Scene 2: the quiz, and the right answer lights up */
-.hi-quiz { display: grid; gap: 6px; width: min(300px, 88%); padding: 12px; background: var(--white); border: 2px solid var(--ink); border-radius: 14px; box-shadow: var(--shadow-sm); }
-.hi-quiz p { margin: 0; font: 800 14px / 1.3 var(--font-body); color: var(--ink); max-width: none; }
-.hi-opt { padding: 6px 10px; font: 700 13px var(--font-body); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; }
-.hi-opt i { font-style: normal; opacity: 0; animation: hi-tick 9s 3s infinite; }
-.hi-opt--right { animation: hi-right 9s 3s infinite; }
-@keyframes hi-right {
-  0%, 13% { background: var(--white); }
-  16%, 100% { background: var(--mint); }
-}
-@keyframes hi-tick {
-  0%, 13% { opacity: 0; }
-  16%, 100% { opacity: 1; }
-}
-
-/* Scene 3: the certificate gets its stamp, coins pop out */
-.hi-cert {
-  position: relative; display: grid; justify-items: center; gap: 2px; width: 220px; padding: 14px 12px;
-  background: var(--yellow); border: 2px solid var(--ink); border-radius: 14px; box-shadow: var(--shadow-sm);
-}
-.hi-cert small { font: 800 11px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
-.hi-cert b { font: 700 20px var(--font-display); color: var(--ink); }
-.hi-score { font: 800 13px var(--font-body); padding: 1px 10px; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; }
-.hi-stamp {
-  position: absolute; right: -14px; top: -12px; padding: 4px 8px; font: 800 12px var(--font-body); color: var(--white);
-  background: var(--coral); border: 2px solid var(--ink); border-radius: 8px; transform: rotate(12deg);
-  animation: hi-stamp 9s 6s infinite;
-}
-@keyframes hi-stamp {
-  0%, 8% { opacity: 0; transform: rotate(12deg) scale(2.2); }
-  12%, 100% { opacity: 1; transform: rotate(12deg) scale(1); }
-}
-.hi-coin { position: absolute; z-index: 2; left: 50%; top: 55%; margin-left: -14px; font: 800 18px var(--font-body); color: var(--ink); animation: hi-coin 9s calc(6s + var(--d, 0s)) infinite; }
-@keyframes hi-coin {
-  0%, 12% { opacity: 0; transform: translate(var(--x), 10px); }
-  16% { opacity: 1; }
-  26% { opacity: 1; transform: translate(var(--x), -40px); }
-  30%, 100% { opacity: 0; transform: translate(var(--x), -50px); }
-}
-
-@media (max-width: 759px) {
-  .home-intro { gap: 10px; padding: 14px; }
-  .hi-copy { gap: 8px; }
-  .hi-title { font-size: 32px; }
-  .hi-line { font-size: 14px; }
-  .hi-steps { gap: 4px; }
-  .hi-steps li { padding: 3px 8px 3px 3px; font-size: 12px; gap: 4px; }
-  .hi-steps b { width: 18px; height: 18px; font-size: 11px; }
-  .hi-top .rank-badge--name { padding: 2px 10px; font-size: 13px; }
-  .hi-stage { height: 150px; }
-  .hi-card { width: 118px; }
-  .hi-card--0 { --to: translateX(-78px) translateY(12px) rotate(-10deg); }
-  .hi-card--2 { --to: translateX(78px) translateY(12px) rotate(10deg); }
-  .hi-quiz { padding: 10px; }
-  .hi-quiz p { font-size: 13px; }
-  .hi-words { display: grid; }
-  .hi-cta { display: none; }
-  .hi-stage { height: 135px; }
-  .hi-card { width: 112px; }
-}
-@media (min-width: 760px) {
-  .home-intro { grid-template-columns: minmax(0, 1fr) 380px; align-items: center; padding: 22px 24px; }
-  .hi-stage { height: 230px; }
-  .hi-card { width: 165px; }
-  .hi-card--0 { --to: translateX(-105px) translateY(18px) rotate(-10deg); }
-  .hi-card--2 { --to: translateX(105px) translateY(18px) rotate(10deg); }
-  .hi-line { font-size: 16px; }
-}
-
-/* Less motion: one still scene (the certificate), no rotating words. */
-@media (prefers-reduced-motion: reduce) {
-  .hi-words > span, .hi-steps li, .hi-scene, .hi-card, .hi-tap, .hi-opt i, .hi-opt--right, .hi-stamp, .hi-coin { animation: none; }
-  .hi-words > span { opacity: 0; }
-  .hi-words > span:first-child { opacity: 1; }
-  .hi-scene { opacity: 0; }
-  .hi-scene--cert { opacity: 1; }
-  .hi-stamp { opacity: 1; }
-  .hi-coin { display: none; }
-}
-.hi-coin--n { padding: 1px 8px; font-size: 14px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; }
-
 /* ---------- Tools page header: one compact row (js/tools-hub.js) ---------- */
 .hub-head { display: grid; gap: 10px; align-items: end; }
 .hub-head-main { display: grid; gap: 4px; min-width: 0; }
@@ -8388,14 +8232,6 @@ body[data-page="test-your-product"] #app { gap: 40px; }
   .btn--play { display: inline-flex; align-items: center; margin-left: auto; min-height: 42px; padding: 6px 14px; font-size: 15px; white-space: nowrap; }
   .topbar-inner > .btn--cta, .topbar-inner > .btn--call { display: none; }
 }
-@media (max-width: 759px) {
-  .hi-cta { display: inline-flex; justify-self: stretch; justify-content: center; min-height: 52px; font-size: 18px; }
-}
-/* The "New on web3.toys" note: one small line inside the hero. */
-.home-notice.hi-news { margin: 2px 0 0; padding: 0; gap: 6px; align-items: center; font-size: 14px; line-height: 1.35; background: none; border: 0; box-shadow: none; }
-.home-notice.hi-news > span:first-child { font-size: 15px; }
-.home-notice.hi-news > span:nth-child(2) { flex: 0 1 auto; }
-.home-notice.hi-news .home-notice-x { width: 22px; height: 22px; font-size: 13px; border-width: 1.5px; }
 /* Coming soon: one folded strip. */
 .soon-strip { padding: 0; }
 .soon-strip > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 14px 16px; list-style: none; cursor: pointer; font-size: 16px; background: var(--white); border: var(--line-thin); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
@@ -8450,4 +8286,35 @@ body[data-page="test-your-product"] #app { gap: 40px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .chapter .chapter-row { scroll-behavior: smooth; }
+}
+
+/* ---------- Home hero (js/home.js intro(), data/home.json "intro") ----------
+   A chip, one headline, one line, one button, and three real toy cards. */
+.home-top:has(.home-hero) { display: block; }
+.home-hero { display: grid; gap: 14px; padding: 20px 18px 0; overflow: hidden; background: linear-gradient(135deg, #fff3b8 0%, #fff 60%, #e6f4ff 100%); border: var(--line); border-radius: var(--radius-hero); box-shadow: var(--shadow); }
+.hh-copy { display: grid; gap: 12px; align-content: center; min-width: 0; }
+.hh-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.hh-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; font: 800 13px var(--font-body); color: var(--ink); text-decoration: none; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; }
+.hh-chip b { font-weight: 800; }
+.hh-chip:hover { background: var(--yellow); }
+.hh-title { margin: 0; font: 400 clamp(36px, 9.5vw, 60px) / 1 'Luckiest Guy', var(--font-display); letter-spacing: .5px; color: var(--ink); }
+.hh-line { margin: 0; font: 700 16px / 1.4 var(--font-body); color: var(--ink-soft); max-width: 34ch; }
+.hh-cta { display: inline-flex; justify-content: center; justify-self: stretch; min-height: 54px; padding: 0 28px; font-size: 18px; }
+.hh-fan { position: relative; height: 118px; margin: 0 -18px; }
+.hh-fan > a, .hh-fan > .hh-card { display: contents; }
+.hh-card { position: absolute; left: 50%; bottom: -26px; width: 168px; margin-left: -84px; border: 2px solid var(--ink); box-shadow: var(--shadow-sm); transition: transform .2s ease; }
+.hh-card--0 { transform: translateX(-112px) rotate(-9deg); }
+.hh-card--1 { z-index: 2; transform: translateY(-14px); }
+.hh-card--2 { transform: translateX(112px) rotate(9deg); }
+@media (min-width: 760px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; padding: 30px 32px; }
+  .hh-cta { justify-self: start; }
+  .hh-fan { height: 260px; margin: 0; }
+  .hh-card { top: 50%; bottom: auto; width: 230px; margin: -43px 0 0 -115px; }
+  .hh-card--0 { transform: translate(-70px, -78px) rotate(-7deg); }
+  .hh-card--1 { transform: translate(20px, 4px) rotate(3deg); }
+  .hh-card--2 { transform: translate(-40px, 88px) rotate(-3deg); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hh-fan a:hover .hh-card { transform: translateY(-6px) scale(1.03); z-index: 3; }
 }

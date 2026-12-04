@@ -17,7 +17,7 @@
   var fab, panel, playing = false, open = false, note = '';
   var app = document.getElementById('app');
   // Toy pages: anything that is not the home page or a hub page.
-  var isToy = !/^\/($|builder\/$|academy\/$|books\/|about\/|leaderboard\/|real-toys\/|work-with-us\/|book-a-call\/|soon\/|contact\/|privacy\/|terms\/|refunds\/|verify\/)/.test(path);
+  var isToy = !/^\/($|builder\/$|academy\/$|books\/|about\/|leaderboard\/|real-toys\/|work-with-us\/|book-a-call\/|soon\/|contact\/|privacy\/|terms\/|refunds\/|verify\/|pro\/|claim\/|pages\/|my-page\/|testers\/|advertise\/|test-your-product\/|launch-your-toy\/)/.test(path);
 
   function hiddenToday() {
     try { return Date.now() - Number(localStorage.getItem(HIDE_KEY) || 0) < 864e5; } catch (e) { return false; }
