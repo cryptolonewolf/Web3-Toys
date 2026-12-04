@@ -1,0 +1,78 @@
+# web3.toys design system
+
+The rules every page follows. Written from the live site (styles/toys.css,
+December 2026). Each rule is something you can check by looking at a
+rendered page. Phone first: judge at 390px wide, then at 1280px.
+
+## 1. Colour
+
+| Token | Value | Use |
+|---|---|---|
+| cream | #fff8e1 | Page background. Every page. |
+| ink | #1f1b2e | All text, all outlines, all hard shadows. |
+| ink-soft | #3d3750 | Body copy. |
+| ink-muted | #5a5470 | Labels, small print. |
+| yellow | #ffd93d | Main brand colour. Always with ink text on it, never white text. |
+| mint | #6bcb77 | Good news, "done", Learn chapter. |
+| coral | #ff6b6b | Warnings, risk, Stay safe chapter. |
+| blue | #4d9de0 | Info, Build chapter. |
+| violet | #a98bff | Pro and Project Quests. |
+| white | #ffffff | Cards, chips. |
+
+- Text is always ink (or ink-soft, ink-muted). The one exception: yellow text on an ink button.
+- Chapter panels use a soft tint of their colour (about 22% colour on cream), never the full colour.
+- A full-strength colour block is for one thing per screen: the hero, or the closing box, or a button.
+
+## 2. Type
+
+- **Page headline:** Luckiest Guy, uppercase look, 36px phone to 60px laptop, line height 1. One per page.
+- **Chapter titles:** Luckiest Guy, 32px phone to 46px laptop.
+- **Titles inside cards and forms:** Fredoka 700, 19 to 28px.
+- **Body:** Nunito 700, 15 to 16px. Small print: Nunito 700, 12 to 13px, ink-muted.
+- **Buttons:** Fredoka 700, 18 to 20px.
+- At most 6 font families on a page (a test enforces it). Drawn toy and tool banners carry their own fonts; nothing else does.
+- Lines stay short: about 45 characters on a phone. No paragraph over 3 lines above the first card.
+
+## 3. Shape
+
+- Outlines: 3px ink on heroes, cards and buttons; 2px ink on chips and small cards.
+- Corners: 16px buttons, 18px cards, 22 to 24px heroes and chapter panels, fully round chips.
+- Hard offset shadows only, never blurred: 2px (small), 4px (cards, buttons), 5 to 6px (hero, closing box).
+- Chapter panels have no outline and no shadow: tint only. That is what keeps them calm next to the loud cards.
+
+## 4. Components (use these, do not invent new ones)
+
+- **Main button (`btn btn--ink`):** ink fill, yellow text, yellow-and-ink shadow, at least 52px tall. One per screen. On phones in a hero it is full width.
+- **Second button (`btn`):** white fill, ink text. Never two ink buttons side by side.
+- **Text link:** ink, underlined, ends with " →".
+- **Chip (`chip`, `hh-chip`):** white, 2px ink outline, round. Facts and news only, never actions except the news chip.
+- **Hero (`home-hero`, `hh-*`):** optional chip, one headline, one line, one main button, art on the right (laptop) or peeking at the bottom (phone). Nothing else.
+- **Chapter (`chapter`, js/chapters.js):** icon in a white circle, title, one line, then one row of same-size cards that swipes on phones; arrows and "See all" on laptops, hidden when everything fits.
+- **Card caption (`tile-cap`):** one line under a card, Nunito 13px, ink-soft. Time and type ("5 min · Beginner") or a one-line description.
+- **Coming soon strip (`soon-strip`):** one folded line; locked cards inside.
+- **Closing box (`home-outro`):** yellow, ink outline, big shadow, Luckiest Guy title, one line, the main button.
+- **Sponsored label:** every sponsored item shows the word "Sponsored" on the item itself, readable without tapping. Our own explainers say "Not sponsored".
+
+## 5. Layout
+
+- Phone first. Side gutter 16 to 18px. No sideways page scroll (rows of cards scroll, the page does not).
+- Vertical gap between page sections: 24px.
+- Tap targets at least 44px, main buttons 52px.
+- Laptop: content column, hero in two columns (words left, art right).
+- One main action per page, worded the same at the top and the bottom.
+
+## 6. Motion and sound
+
+- Sound is off by default.
+- Anything that moves has a still version for people who ask for less motion.
+- Motion is small: a press drops a button onto its shadow; cards lift a little on hover.
+- No looping animation next to the headline.
+
+## 7. Content rules
+
+- Never invent figures, logos, quotes, testimonials or user counts. Real facts live in data JSON marked "review": true.
+- Coins are site points with no cash value. No token rewards.
+- Never explain how a scam or exploit works.
+- Never ask for, show or store a secret key, seed phrase or recovery phrase.
+- Educational, not financial advice: said once per page, in small print.
+- Plain words, short sentences.
