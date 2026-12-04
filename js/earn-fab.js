@@ -28,7 +28,9 @@
     var s = T.state();
     var left = T.left(quests, s);
     var worth = left.reduce(function (n, q) { return n + q.coins; }, 0);
-    var show = left.length && !hiddenToday() && !playing;
+    // Hub pages (home and the like): only once the player has played a toy.
+    var fresh = !isToy && window.Web3Progress && Web3Progress.count(Web3Progress.load(localStorage)) === 0;
+    var show = left.length && !hiddenToday() && !playing && !fresh;
     if (!fab) {
       fab = document.createElement('div');
       fab.className = 'earn-fab';

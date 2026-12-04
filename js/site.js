@@ -150,6 +150,7 @@
       '<nav class="topnav" id="topnav" aria-label="Main">' + menuLinks('topnav-link') + (biz ? projectsMenu() : '') +
       '<a class="topnav-link menu-coins" href="' + ROOT + 'progress/#coins" hidden>' + icon('coin') + '&nbsp;<span data-coin-count>0</span>&nbsp;coins</a></nav>' +
       '<a class="coin-count" href="' + ROOT + 'progress/#coins" hidden title="Your coins">' + icon('coin') + '<span data-coin-count>0</span><span class="sr-only"> coins</span></a>' +
+      '<a class="btn btn--ink btn--play" href="' + ROOT + '#shelf-beginners">Start playing</a>' +
       cta +
       '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="topnav"><span class="sr-only">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>' +
       '</div>';

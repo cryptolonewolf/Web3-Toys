@@ -8380,3 +8380,32 @@ body[data-page="test-your-product"] #app { gap: 40px; }
   .typ-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px; }
 }
 @media (max-width: 759px) { .typ-plan.is-pop { order: -1; } }
+
+/* ---------- Home: one action, calmer first screen (js/home.js, js/site.js) ---------- */
+/* Phones: the player button sits in the top bar; Launch Your Own Toy is in the menu. */
+.btn--play { display: none; }
+@media (max-width: 879px) {
+  .btn--play { display: inline-flex; align-items: center; margin-left: auto; min-height: 42px; padding: 6px 14px; font-size: 15px; white-space: nowrap; }
+  .topbar-inner > .btn--cta, .topbar-inner > .btn--call { display: none; }
+}
+@media (max-width: 759px) {
+  .hi-cta { display: inline-flex; justify-self: stretch; justify-content: center; min-height: 52px; font-size: 18px; }
+}
+/* The "New on web3.toys" note: one small line inside the hero. */
+.home-notice.hi-news { margin: 2px 0 0; padding: 0; gap: 6px; align-items: center; font-size: 14px; line-height: 1.35; background: none; border: 0; box-shadow: none; }
+.home-notice.hi-news > span:first-child { font-size: 15px; }
+.home-notice.hi-news > span:nth-child(2) { flex: 0 1 auto; }
+.home-notice.hi-news .home-notice-x { width: 22px; height: 22px; font-size: 13px; border-width: 1.5px; }
+/* Coming soon: one folded strip. */
+.soon-strip { padding: 0; }
+.soon-strip > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 14px 16px; list-style: none; cursor: pointer; font-size: 16px; background: var(--white); border: var(--line-thin); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
+.soon-strip > summary::-webkit-details-marker { display: none; }
+.soon-next { color: var(--ink-soft); font-size: 14px; }
+.soon-open { margin-left: auto; font-weight: 800; text-decoration: underline; }
+.soon-strip[open] .soon-open { visibility: hidden; }
+.soon-strip > .tile-grid { margin-top: 14px; }
+/* The closing box before the footer. */
+.home-outro { display: grid; justify-items: center; gap: 10px; margin-top: 8px; padding: 30px 18px; text-align: center; background: var(--yellow); border: var(--line-thin); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); }
+.home-outro-title { margin: 0; font: 400 clamp(28px, 6vw, 44px) / 1.05 'Luckiest Guy', var(--font-display); color: var(--ink); }
+.home-outro-line { margin: 0; font-weight: 700; }
+.home-outro .home-outro-cta { display: inline-flex; justify-self: center; min-height: 54px; padding: 0 28px; font-size: 18px; }

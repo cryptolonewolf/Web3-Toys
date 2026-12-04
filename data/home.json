@@ -103,5 +103,6 @@
     "cert": { "title": "Genesis Block", "score": "100%", "coins": "+50" },
     "cards": ["crypto-in-5", "scam", "dont-lose-money"]
   },
+  "outro": { "_help": "The closing box at the bottom of the home page. Its button uses intro.cta and intro.ctaHref.", "title": "Pick a toy. Five minutes.", "line": "Free, and no wallet needed." },
   "soonSection": {"id": "coming-soon", "title": "Coming soon", "icon": "⏳", "color": "blue", "blurb": "New toys on the way."}
 }

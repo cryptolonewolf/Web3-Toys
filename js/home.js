@@ -100,9 +100,9 @@
   // The animated intro at the top: what web3.toys is, in three little
   // scenes that loop (play a toy, pass the quiz, get a certificate). Words:
   // data/home.json "intro". Still for people who prefer less motion.
-  function intro(home, rank) {
+  function intro(home, rank, played, news) {
     var t = home.intro;
-    var rankChip = '<a class="rank-link" href="progress/" aria-label="Your rank: ' + esc(rank.name) + '. Open My Progress">' +
+    var rankChip = !played ? '' : '<a class="rank-link" href="progress/" aria-label="Your rank: ' + esc(rank.name) + '. Open My Progress">' +
       '<span class="rank-badge rank-badge--name">' + esc(rank.name) + '</span></a>';
     if (!t) return '<h1 class="tagline">' + esc(home.tagline) + '</h1>' + rankChip;
     var cards = (t.cards || []).map(function (id, i) {
@@ -120,6 +120,7 @@
       '<p class="hi-line">' + esc(t.line) + '</p>' +
       '<ol class="hi-steps">' + t.steps.map(function (st, i) { return '<li style="--i:' + i + '"><b>' + (i + 1) + '</b>' + esc(st) + '</li>'; }).join('') + '</ol>' +
       '<a class="btn btn--ink hi-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + ' →</a>' +
+      news +
       '</div>' +
       '<div class="hi-stage" aria-hidden="true">' +
       '<div class="hi-scene hi-scene--play" style="--i:0">' + cards + '<span class="hi-tap">👆</span></div>' +
@@ -136,14 +137,23 @@
     var rank = Web3Progress.rankFor(n, ranks);
 
     app.innerHTML =
-      '<div class="home-top">' + intro(home, rank) + '</div>' +
-      notice(home) +
-      sections(home);
+      '<div class="home-top">' + intro(home, rank, n > 0, notice(home)) + '</div>' +
+      sections(home) +
+      outro(home);
     var x = app.querySelector('[data-notice-x]');
     if (x) x.addEventListener('click', function () {
       try { localStorage.setItem(NOTICE_KEY, x.getAttribute('data-notice-x')); } catch (e) { /* private mode */ }
       x.parentNode.remove();
     });
+  }
+
+  // The last thing before the footer: the same one action as the top.
+  function outro(home) {
+    var o = home.outro;
+    if (!o || !home.intro) return '';
+    return '<section class="home-outro"><h2 class="home-outro-title">' + esc(o.title) + '</h2>' +
+      (o.line ? '<p class="home-outro-line">' + esc(o.line) + '</p>' : '') +
+      '<a class="btn btn--ink hi-cta home-outro-cta" href="' + esc(home.intro.ctaHref) + '">' + esc(home.intro.cta) + ' →</a></section>';
   }
 
   // "New on web3.toys": one line at the top about the newest toy or the
@@ -167,7 +177,7 @@
     else if (next && R.info(next.id).at.getTime() - now < 7 * 864e5) msg = { id: 'next:' + next.id, icon: '⏳', text: 'Next drop: ' + ((cards[next.id] || {}).title || next.id) + ', ' + R.dayLabel(R.info(next.id).at) + '.', href: 'soon/?toy=' + next.id + '#notify', cta: 'Notify me' };
     if (!msg) return '';
     try { if (localStorage.getItem(NOTICE_KEY) === msg.id) return ''; } catch (e) { /* private mode */ }
-    return '<p class="home-notice" role="status"><span aria-hidden="true">' + msg.icon + '</span><span>' + esc(msg.text) + ' <a href="' + esc(msg.href) + '">' + esc(msg.cta) + ' →</a></span>' +
+    return '<p class="home-notice hi-news" role="status"><span aria-hidden="true">' + msg.icon + '</span><span>' + esc(msg.text) + ' <a href="' + esc(msg.href) + '">' + esc(msg.cta) + ' →</a></span>' +
       '<button type="button" class="home-notice-x" aria-label="Hide this message" data-notice-x="' + esc(msg.id) + '">×</button></p>';
   }
 
@@ -201,8 +211,17 @@
     // Scheduled toys first, soonest first, then the rest.
     var when = function (c) { var i = rinfo(c); return i && i.at && i.at.getTime() > R.now().getTime() ? i.at.getTime() : Infinity; };
     soon.sort(function (a, b) { return when(a) - when(b); });
-    if (soon.length && home.soonSection) html += section(home.soonSection, soon, false, ' shelf--soon');
+    if (soon.length && home.soonSection) html += soonStrip(home.soonSection, soon);
     return html;
+  }
+
+  // Coming soon: one line that opens to the locked cards (Notify me is inside).
+  function soonStrip(shelf, cards) {
+    var first = cards[0], fi = rinfo(first);
+    var next = fi && fi.at && fi.at.getTime() > R.now().getTime() ? 'Next: ' + first.title + ', ' + R.dayLabel(fi.at) : '';
+    return '<details class="shelf soon-strip" id="shelf-' + esc(shelf.id) + '"><summary><span aria-hidden="true">' + esc(shelf.icon || '⏳') + '</span>' +
+      '<b>' + cards.length + ' more toys on the way</b><span class="soon-next">' + esc(next) + '</span><span class="soon-open">See them</span></summary>' +
+      '<ul class="tile-grid">' + cards.map(function (c) { return tile(c, false); }).join('') + '</ul></details>';
   }
 
   // A card can set its own status; otherwise its section's status counts.
