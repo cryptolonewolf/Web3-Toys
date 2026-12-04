@@ -53,7 +53,7 @@
     return 'images/covers/' + id.replace(/-/g, '_') + '.png';
   }
 
-  function tile(c, live) {
+  function tile(c, live, shelf) {
     var ri = rinfo(c);
     if (!live && ri) return locked(c, ri);
     var cert = live && progress.certificates[c.id];
@@ -64,9 +64,15 @@
       (live && ri && ri.isNew ? '<span class="tile-sticker tile-new" aria-hidden="true">New</span>' : '') +
       (live ? '' : '<span class="tile-sticker tile-soon" aria-hidden="true">Soon</span>');
     var cls = 'xcard xcard--' + esc(c.id);
+    var cap = [];
+    if (shelf) {
+      if (c.time && c.time !== shelf.tag) cap.push(esc(c.time));
+      if (shelf.tag) cap.push(esc(shelf.tag));
+    }
     return '<li>' + (live
       ? '<a class="' + cls + '" href="' + esc(c.path) + '" aria-label="' + esc(said) + '">' + inner + '</a>'
-      : '<div class="' + cls + ' is-soon" role="img" aria-label="' + esc(said) + '">' + inner + '</div>') + '</li>';
+      : '<div class="' + cls + ' is-soon" role="img" aria-label="' + esc(said) + '">' + inner + '</div>') +
+      (cap.length ? '<p class="tile-cap" aria-hidden="true">' + cap.join(' · ') + (cert ? '<b>✓ Done</b>' : '') + '</p>' : '') + '</li>';
   }
 
   // A scheduled toy that is not out yet: its cover with a lock, the day it
@@ -181,39 +187,81 @@
       '<button type="button" class="home-notice-x" aria-label="Hide this message" data-notice-x="' + esc(msg.id) + '">×</button></p>';
   }
 
-  // Live toys show in their own section. Every coming soon toy goes into one
-  // Coming soon section at the bottom, and moves up by itself once it is live.
-  // Sections marked "column" sit side by side on wider screens, one column
-  // each, with their cards stacked (up to 3 columns). Phones stack them.
+  // The page in three chapters (data/home.json "chapters"): Learn, Play and
+  // Build. Each shows the live cards of its shelves in one row that swipes
+  // on phones; on computers it has arrows and See all. A shelf that is in no
+  // chapter still shows as its own section after them. Every coming soon toy
+  // goes into the folded Coming soon strip, and moves up once it is live.
   function sections(home) {
     var soon = [];
+    var byId = {};
     var html = '';
-    var row = [];
-    var flush = function () {
-      if (row.length) html += '<div class="shelf-row" style="--cols:' + Math.min(row.length, 3) + '">' + row.join('') + '</div>';
-      row = [];
-    };
     home.shelves.forEach(function (shelf) {
-      var live = shelf.cards.filter(function (c) { return isLive(c, shelf); });
-      // A toy released in the last 7 days goes to the top of its section.
-      live = live.filter(function (c) { var i = rinfo(c); return i && i.isNew; })
-        .concat(live.filter(function (c) { var i = rinfo(c); return !(i && i.isNew); }));
+      byId[shelf.id] = shelf;
       shelf.cards.forEach(function (c) { if (!isLive(c, shelf)) soon.push(c); });
-      if (!live.length) return;
-      if (shelf.column) {
-        row.push(section(shelf, live, true, ''));
-        return;
-      }
-      flush();
-      html += section(shelf, live, true, '');
     });
-    flush();
+    var used = {};
+    var list = (home.chapters && home.chapters.list) || [];
+    list.forEach(function (ch) {
+      var items = [];
+      ch.shelves.forEach(function (id) {
+        var shelf = byId[id];
+        if (!shelf) return;
+        used[id] = true;
+        liveCards(shelf).forEach(function (c) { items.push({ c: c, shelf: shelf }); });
+      });
+      if (items.length) html += chapter(ch, items);
+    });
+    home.shelves.forEach(function (shelf) {
+      if (used[shelf.id]) return;
+      var live = liveCards(shelf);
+      if (live.length) html += section(shelf, live, true, '');
+    });
     // Scheduled toys first, soonest first, then the rest.
     var when = function (c) { var i = rinfo(c); return i && i.at && i.at.getTime() > R.now().getTime() ? i.at.getTime() : Infinity; };
     soon.sort(function (a, b) { return when(a) - when(b); });
     if (soon.length && home.soonSection) html += soonStrip(home.soonSection, soon);
     return html;
   }
+
+  // A shelf's live cards; a toy released in the last 7 days goes first.
+  function liveCards(shelf) {
+    var live = shelf.cards.filter(function (c) { return isLive(c, shelf); });
+    return live.filter(function (c) { var i = rinfo(c); return i && i.isNew; })
+      .concat(live.filter(function (c) { var i = rinfo(c); return !(i && i.isNew); }));
+  }
+
+  function chapter(ch, items) {
+    var id = ch.anchor || 'ch-' + ch.id;
+    var n = items.length;
+    return '<section class="chapter chapter--' + esc(ch.color || 'yellow') + '" aria-labelledby="' + esc(id) + '">' +
+      '<div class="chapter-head"><div class="chapter-words"><h2 class="chapter-title" id="' + esc(id) + '">' +
+      (ch.icon ? '<span class="chapter-icon" aria-hidden="true">' + esc(ch.icon) + '</span>' : '') + esc(ch.title) + '</h2>' +
+      (ch.line ? '<p class="chapter-line">' + esc(ch.line) + '</p>' : '') + '</div>' +
+      '<div class="chapter-nav"><button type="button" class="chapter-arrow" data-row-step="-1" aria-label="Back">←</button>' +
+      '<button type="button" class="chapter-arrow" data-row-step="1" aria-label="More">→</button>' +
+      '<button type="button" class="chapter-all" data-row-all aria-expanded="false">See all ' + n + '</button></div></div>' +
+      '<ul class="tile-grid chapter-row">' + items.map(function (x) { return tile(x.c, true, x.shelf); }).join('') + '</ul>' +
+      (ch.more ? '<a class="chapter-more" href="' + esc(ch.more.href) + '">' + esc(ch.more.label) + ' →</a>' : '') + '</section>';
+  }
+
+  // Arrows move a row by about one screen of cards; See all lays it out as
+  // a grid (and back).
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-row-step],[data-row-all]');
+    if (!b) return;
+    var sec = b.closest('.chapter');
+    var row = sec.querySelector('.chapter-row');
+    if (b.hasAttribute('data-row-all')) {
+      var open = sec.classList.toggle('is-all');
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Show less' : 'See all ' + row.children.length;
+      if (!open) row.scrollLeft = 0;
+      return;
+    }
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollBy({ left: Number(b.getAttribute('data-row-step')) * row.clientWidth * 0.9, behavior: calm ? 'auto' : 'smooth' });
+  });
 
   // Coming soon: one line that opens to the locked cards (Notify me is inside).
   function soonStrip(shelf, cards) {

@@ -8409,3 +8409,45 @@ body[data-page="test-your-product"] #app { gap: 40px; }
 .home-outro-title { margin: 0; font: 400 clamp(28px, 6vw, 44px) / 1.05 'Luckiest Guy', var(--font-display); color: var(--ink); }
 .home-outro-line { margin: 0; font-weight: 700; }
 .home-outro .home-outro-cta { display: inline-flex; justify-self: center; min-height: 54px; padding: 0 28px; font-size: 18px; }
+
+/* ---------- Home chapters: Learn, Play, Build (js/home.js) ----------
+   Calm frame, loud cards: a soft tinted panel, one heading font, and one
+   row of same-size cards that swipes on phones. */
+.chapter { --ch: var(--yellow); display: grid; gap: 12px; padding: 18px 0 18px 16px; background: color-mix(in srgb, var(--ch) 22%, var(--cream, #fff8e1)); border-radius: 24px; min-width: 0; }
+.soon-strip { border-top: 0; }
+.chapter--mint { --ch: var(--mint); }
+.chapter--yellow { --ch: var(--yellow); }
+.chapter--blue { --ch: var(--blue); }
+.chapter--coral { --ch: var(--coral); }
+.chapter--violet { --ch: var(--violet); }
+.chapter-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 14px; padding-right: 16px; }
+.chapter-words { display: grid; gap: 2px; min-width: 0; }
+.chapter-title { display: flex; align-items: center; gap: 10px; margin: 0; font: 400 clamp(32px, 7vw, 46px) / 1 'Luckiest Guy', var(--font-display); letter-spacing: .5px; color: var(--ink); }
+.chapter-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; font-size: 21px; background: var(--white); border: var(--line-thin); border-radius: 50%; }
+.chapter-line { margin: 0; font-weight: 700; font-size: 15px; color: var(--ink-soft); }
+.chapter-nav { display: none; align-items: center; gap: 8px; flex: none; }
+.chapter-arrow, .chapter-all { min-height: 40px; font: 800 15px var(--font-body); color: var(--ink); background: var(--white); border: var(--line-thin); border-radius: 999px; cursor: pointer; }
+.chapter-arrow { width: 40px; padding: 0; }
+.chapter-all { padding: 0 16px; }
+.chapter-arrow:hover, .chapter-all:hover { background: var(--ch); }
+/* The row: one line of cards that swipes, the next card peeking in. */
+.chapter .chapter-row { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none; gap: 14px; padding: 4px 16px 10px 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.chapter .chapter-row::-webkit-scrollbar { display: none; }
+.chapter .chapter-row > li { scroll-snap-align: start; min-width: 0; }
+.chapter.is-all .chapter-row { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); overflow: visible; }
+.chapter.is-all .chapter-arrow { visibility: hidden; }
+.tile-cap { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 7px 2px 0; font: 700 13px/1.3 var(--font-body); color: var(--ink-soft); }
+.tile-cap b { color: #1f8a55; }
+.chapter-more { justify-self: start; font-weight: 800; color: var(--ink); }
+@media (min-width: 700px) {
+  .chapter { gap: 14px; padding: 24px 0 22px 24px; }
+  .chapter-head { padding-right: 24px; }
+  .chapter-nav { display: flex; }
+  .chapter .chapter-row { grid-auto-columns: calc((100% - 18px) / 2.15); gap: 18px; padding-right: 24px; }
+}
+@media (min-width: 1100px) {
+  .chapter .chapter-row { grid-auto-columns: calc((100% - 40px) / 3.2); gap: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapter .chapter-row { scroll-behavior: smooth; }
+}

@@ -2,7 +2,7 @@
   "_help": "Home page sections (shelves) and cards. The tools shelf lists the builder tools that are live (see data/tools/tools.json). Each section has a title, column (true puts it side by side with the other column sections on computers), an icon (an emoji), a color (yellow, mint, coral or violet) and a short blurb. Each card shows only its cover and name. Cover: put a picture in images/covers/ named after the card id with underscores, like crypto_in_5.png; until then a drawn placeholder shows, using color (yellow, blue, coral, mint, violet, orange, pink or teal), pattern (dots, stripes, grid, zigzag, waves, checks, plus, rings or triangles; give every card a different colour and pattern pair), edge (tape, notch, corner, stamp, pin or round: a small detail that makes each card feel different) and object (cube, key, skull, coins, magnifier, lock, briefcase, badge, trophy, moneybag, pie, moon, button, pizza, rod or rocket). blurb is read out to screen reader users. Toy pages also use topic, font (luckiest, bungee, bangers or chewy) and accent. If you rename a toy, also change its name in its own index.html and in quizzes/index.json. status: live or soon, set on each card. Live cards show in their own section; soon cards all show together in the Coming soon section at the bottom (soonSection), and move up into their section by themselves once set to live. A section with no live cards is hidden. Each live card's id must match its toy file in data/toys/ and its quiz in quizzes/, except cards with kind game, like Spot the Scam, which are stand-alone games without a certificate.",
   "shelves": [
     {
-      "id": "beginners",
+      "id": "beginners", "tag": "Beginner",
       "column": true,
       "title": "For Beginners",
       "icon": "🌱",
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "id": "careers",
+      "id": "careers", "tag": "Careers",
       "column": true,
       "title": "Careers",
       "icon": "💼",
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "id": "pros",
+      "id": "pros", "tag": "Pro",
       "column": true,
       "title": "For Pros",
       "icon": "🚀",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "games",
+      "id": "games", "tag": "Game",
       "column": true,
       "title": "Games",
       "icon": "🎮",
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "id": "tools",
+      "id": "tools", "tag": "Tool",
       "title": "Tools",
       "icon": "🛠",
       "color": "blue",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "id": "academy",
+      "id": "academy", "tag": "Sponsored",
       "title": "Project Quests",
       "icon": "🎓",
       "color": "violet",
@@ -102,6 +102,14 @@
     "quiz": { "q": "Someone asks for your seed phrase. What do you do?", "wrong": "Send it to them", "right": "Never share it" },
     "cert": { "title": "Genesis Block", "score": "100%", "coins": "+50" },
     "cards": ["crypto-in-5", "scam", "dont-lose-money"]
+  },
+  "chapters": {
+    "_help": "The home page in three chapters. Each chapter shows the live cards of its shelves (by shelf id, in this order) in one row you swipe on phones, with arrows and See all on computers. anchor: the id the Start playing buttons jump to. more: an optional link under the row. Each card's small caption is its time plus its shelf's tag.",
+    "list": [
+      { "id": "learn", "anchor": "shelf-beginners", "icon": "🌱", "color": "mint", "title": "Learn", "line": "New to crypto? Start here. Five minutes each.", "shelves": ["beginners", "careers", "pros"] },
+      { "id": "play", "icon": "🎮", "color": "yellow", "title": "Play", "line": "Play first, learn by accident.", "shelves": ["games"] },
+      { "id": "build", "icon": "🛠️", "color": "blue", "title": "Build", "line": "Free, private tools and short courses for builders.", "shelves": ["tools", "academy"], "more": { "label": "All tools", "href": "builder/" } }
+    ]
   },
   "outro": { "_help": "The closing box at the bottom of the home page. Its button uses intro.cta and intro.ctaHref.", "title": "Pick a toy. Five minutes.", "line": "Free, and no wallet needed." },
   "soonSection": {"id": "coming-soon", "title": "Coming soon", "icon": "⏳", "color": "blue", "blurb": "New toys on the way."}
