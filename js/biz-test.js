@@ -57,8 +57,8 @@
       K.banner(T.foundingOffer) +
       // Hero: what it is, one big action, and the sample report beside it.
       '<section class="card typ-hero"><div class="typ-hero-copy"><p class="label">' + esc(P.label) + '</p>' +
-      '<h1 class="biz-title typ-title">' + esc(P.title) + '</h1><p class="typ-lead"><b>' + esc(P.subtitle) + '</b> ' + esc(P.intro) + '</p>' +
-      '<div class="typ-actions"><a class="btn btn--ink typ-cta" href="#request">' + esc(P.ctaPrimary) + ' →</a><a class="typ-link" href="#pricing">See prices</a></div>' +
+      '<h1 class="biz-title typ-title">' + esc(P.title) + '</h1><p class="typ-lead">' + esc(P.intro) + '</p>' +
+      '<div class="typ-actions"><a class="btn btn--ink typ-cta" href="#request">' + esc(P.ctaPrimary) + '</a><a class="typ-link" href="#pricing">See prices</a></div>' +
       '<ul class="typ-chips">' + P.rules.concat([P.confidential[0]]).map(function (x) { return '<li>✓ ' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="typ-hero-side"><p class="typ-side-label">' + esc(P.previewTitle) + '</p>' + report() +
       '<button type="button" class="text-button" data-full-sample>' + esc(P.sampleLink) + ' →</button></div></section>' +

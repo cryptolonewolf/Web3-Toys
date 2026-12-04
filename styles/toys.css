@@ -8695,3 +8695,9 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
 .cm-hero-art .pg-head { position: relative; z-index: 1; margin-top: -26px; }
 .cm-hero-art .pg-names { padding-top: 30px; }
 .cm-hero-art .cm-play { width: auto; margin-right: 16px; }
+
+/* ---------- One page hero everywhere (batch 2) ---------- */
+.biz-hero, .adv-hero { padding: 20px 18px 22px; background: var(--white); border: var(--line); border-radius: var(--radius-hero); box-shadow: var(--shadow); }
+@media (min-width: 760px) { .biz-hero, .adv-hero { padding: 30px 32px; } }
+.typ-title, .adv-title, .biz-hero .biz-title, .card--hero .title-xl, .card--hero .title-lg, .page-hero .title-xl { font: 400 clamp(36px, 8.5vw, 54px) / 1 'Luckiest Guy', var(--font-display); letter-spacing: .5px; color: var(--ink); }
+.adv-kicker, .biz-hero > .label, .typ-hero .label { padding: 0; font: 800 14px / 1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-muted); background: none; border: 0; }
