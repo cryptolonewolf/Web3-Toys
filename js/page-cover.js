@@ -15,7 +15,9 @@
   var busy = false;
   function place() {
     if (busy || app.querySelector('.page-cover')) return;
-    var first = app.querySelector('.bk-hero') || app.firstElementChild;
+    // data-cover-host: a CSS selector for the block the banner goes in.
+    var host = body.getAttribute('data-cover-host');
+    var first = (host && app.querySelector(host)) || app.querySelector('.bk-hero') || app.firstElementChild;
     if (!first || first.tagName === 'NOSCRIPT' || first.classList.contains('page-loader')) return;
     busy = true;
     var html = window.Web3Cards.cover(id, title, esc);

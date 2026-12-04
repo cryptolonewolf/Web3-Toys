@@ -610,6 +610,98 @@
         );
       },
     },
+    // Banners for the site's own pages (Pro, Verify, Books, Leaderboard,
+    // Redeem a code, the Tools page).
+    'pro': {
+      font: 'Luckiest Guy',
+      title: function () { return 'Go<br>Pro'; },
+      art: function () {
+        var coin = function (x, y, r) { return '<g transform="translate(' + x + ' ' + y + ')" stroke="' + INK + '" stroke-width="2.5"><circle r="' + r + '" fill="#FFD93D"/><circle r="' + (r - 4) + '" fill="none" stroke="#E0A800" stroke-width="2"/></g>'; };
+        return svg(
+          '<rect width="270" height="100" fill="#7B5CFF"/>' +
+          range(14, function (i) { return star((i * 41) % 270, 8 + (i * 29) % 84, i % 3 ? 2 : 3.5, '#B9A6FF'); }) +
+          '<g class="pr-star"><path d="M206 10 l12 24 l27 4 l-19 19 l4 27 l-24 -13 l-24 13 l4 -27 l-19 -19 l27 -4z" fill="#FFD93D" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+          '<text x="206" y="56" text-anchor="middle" font-size="13" font-family="Arial" font-weight="900" fill="' + INK + '">PRO</text></g>' +
+          coin(170, 76, 10) + coin(250, 80, 8) + coin(158, 54, 6)
+        );
+      },
+    },
+    'verify': {
+      font: 'Playfair Display',
+      weight: 900,
+      title: function () { return 'Check a<br>Certificate'; },
+      art: function () {
+        return svg(
+          '<rect width="270" height="100" fill="#E8FFF1"/>' +
+          range(6, function (i) { return '<path d="M0 ' + (i * 18 + 4) + ' H270" stroke="#CFF3DC" stroke-width="2"/>'; }) +
+          '<g stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"><rect x="160" y="16" width="84" height="64" rx="6" fill="#FFFFFF"/><rect x="166" y="22" width="72" height="52" rx="3" fill="none" stroke="#FFD93D" stroke-width="2.5"/>' +
+          '<rect x="178" y="32" width="48" height="5" rx="2.5" fill="' + INK + '" stroke="none"/><rect x="184" y="43" width="36" height="4" rx="2" fill="#A9B4C8" stroke="none"/><rect x="184" y="51" width="28" height="4" rx="2" fill="#A9B4C8" stroke="none"/>' +
+          '<circle cx="182" cy="66" r="8" fill="#FF6B6B" stroke-width="2"/></g>' +
+          '<g class="vf-glass" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"><circle cx="232" cy="58" r="16" fill="rgba(255,255,255,.75)"/><path d="M244 70 l14 14" stroke-width="7"/>' +
+          '<path d="M224 58 l6 6 l11 -12" fill="none" stroke="#2E9E4F" stroke-width="4" stroke-linejoin="round"/></g>'
+        );
+      },
+    },
+    'books': {
+      font: 'Fraunces',
+      weight: 900,
+      title: function () { return 'Books<br>by Aki'; },
+      art: function () {
+        var book = function (x, y, w, h, c, r) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')" stroke="' + INK + '" stroke-width="2.5"><rect width="' + w + '" height="' + h + '" rx="3" fill="' + c + '"/><path d="M5 0 v' + h + '" stroke-width="2"/><rect x="10" y="' + (h / 2 - 3) + '" width="' + (w - 18) + '" height="6" rx="2" fill="#FFF8E1" stroke-width="1.5"/></g>'; };
+        return svg(
+          '<rect width="270" height="100" fill="#FF9F45"/>' +
+          range(9, function (i) { return '<circle cx="' + (20 + (i * 61) % 250) + '" cy="' + (10 + (i * 37) % 80) + '" r="2" fill="#FFD0A0"/>'; }) +
+          '<g class="bk-pile">' + book(164, 72, 86, 16, '#4D9DE0', 0) + book(170, 55, 76, 16, '#6BCB77', -3) + book(160, 38, 80, 16, '#FF6B6B', 2) + book(176, 21, 66, 16, '#FFD93D', -4) + '</g>' +
+          '<g transform="translate(244 14)">' + star(0, 0, 9, '#FFF8E1') + '</g>'
+        );
+      },
+    },
+    'leaderboard': {
+      font: 'Bungee',
+      title: function () { return 'Top<br>Players'; },
+      art: function () {
+        var step = function (x, y, h, c, n) { return '<g stroke="' + INK + '" stroke-width="3"><rect x="' + x + '" y="' + y + '" width="30" height="' + h + '" fill="' + c + '"/><text x="' + (x + 15) + '" y="' + (y + 18) + '" text-anchor="middle" font-size="14" font-family="Arial" font-weight="900" fill="' + INK + '" stroke="none">' + n + '</text></g>'; };
+        return svg(
+          '<rect width="270" height="100" fill="#4D9DE0"/>' +
+          range(5, function (i) { return '<path d="M' + (150 + i * 26) + ' 0 L' + (138 + i * 30) + ' 100" stroke="#6FB3EA" stroke-width="8"/>'; }) +
+          step(166, 58, 42, '#C0C7D6', '2') + step(196, 40, 60, '#FFD93D', '1') + step(226, 66, 34, '#E59A5B', '3') +
+          '<g class="lb-crown" transform="translate(211 18)" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"><path d="M-14 12 l-2 -16 l9 8 l7 -12 l7 12 l9 -8 l-2 16z" fill="#FFD93D"/><circle cx="0" cy="-8" r="2.5" fill="#FF6B6B" stroke-width="1.5"/></g>'
+        );
+      },
+    },
+    'claim': {
+      font: 'Rubik Mono One',
+      title: function () { return 'Redeem<br>a Code'; },
+      art: function () {
+        return svg(
+          '<rect width="270" height="100" fill="#FFE9F2"/>' +
+          range(8, function (i) { return '<circle cx="' + ((i * 67) % 270) + '" cy="' + (8 + (i * 41) % 84) + '" r="3" fill="#FFC4DA"/>'; }) +
+          '<g class="cl-ticket" transform="rotate(-8 208 50)" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round">' +
+          '<path d="M162 24 h92 v16 a10 10 0 0 0 0 20 v16 h-92 v-16 a10 10 0 0 0 0 -20z" fill="#7B5CFF"/>' +
+          '<path d="M222 26 v48" stroke="#FFF8E1" stroke-width="2" stroke-dasharray="4 4"/>' +
+          '<text x="192" y="56" text-anchor="middle" font-size="15" font-family="Arial" font-weight="900" fill="#FFD93D" stroke="none">PRO</text>' +
+          '<g transform="translate(238 50)">' + star(0, 0, 8, '#FFD93D') + '</g></g>'
+        );
+      },
+    },
+    'tools': {
+      font: 'Space Grotesk',
+      weight: 700,
+      title: function () { return 'Builder<br>Tools'; },
+      art: function () {
+        return svg(
+          '<rect width="270" height="100" fill="#FFF3C4"/>' +
+          range(14, function (i) { return '<path d="M' + (i * 20) + ' 0 V100" stroke="#F2E2A0" stroke-width="1"/>'; }) +
+          range(6, function (i) { return '<path d="M0 ' + (i * 20) + ' H270" stroke="#F2E2A0" stroke-width="1"/>'; }) +
+          '<g stroke="' + INK + '" stroke-width="3" stroke-linejoin="round">' +
+          '<rect x="164" y="20" width="46" height="62" rx="6" fill="#4D9DE0"/><rect x="170" y="26" width="34" height="14" rx="2" fill="#E8FFF1" stroke-width="2"/>' +
+          range(6, function (i) { return '<rect x="' + (171 + (i % 3) * 11) + '" y="' + (46 + Math.floor(i / 3) * 12) + '" width="8" height="8" rx="2" fill="' + (i === 5 ? '#FF6B6B' : '#FFF8E1') + '" stroke-width="1.5"/>'; }) +
+          '<g class="tl-wrench" transform="rotate(35 238 50)"><path d="M232 30 a10 10 0 1 1 12 0 v40 a6 6 0 0 1 -12 0z" fill="#C0C7D6"/><path d="M236 18 v10 h4 v-10" fill="#FFF3C4" stroke-width="2"/></g>' +
+          '</g>' +
+          '<g stroke="' + INK + '" stroke-width="2.5"><rect x="150" y="84" width="110" height="10" rx="2" fill="#FFD93D"/>' + range(10, function (i) { return '<path d="M' + (156 + i * 10) + ' 84 v' + (i % 2 ? 4 : 6) + '" stroke-width="1.5"/>'; }) + '</g>'
+        );
+      },
+    },
   };
 
   // Loads one Google Font with only the letters it needs.

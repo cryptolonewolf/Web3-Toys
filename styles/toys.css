@@ -8130,10 +8130,7 @@ body[data-tool-page] .tool-head .tool-privacy { margin-top: 6px; }
 .pro-hero > * { margin-block: 0; }
 .pro-hero [data-pro-msg]:empty { display: none; }
 .pro-top { display: grid; gap: 12px; }
-@media (min-width: 900px) {
-  .pro-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: stretch; }
-  .pro-top .pro-hero { align-content: center; }
-}
+
 /* Verify a certificate: one compact header row. */
 .vf-head { display: flex; gap: 12px; align-items: center; }
 .vf-head .mascot { width: 56px; height: 56px; flex: none; }
@@ -8148,3 +8145,33 @@ body[data-tool-page] .tool-head .tool-privacy { margin-top: 6px; }
   body[data-tool-page] .tool-head.has-cover > .page-cover { grid-column: 2; grid-row: 1 / span var(--cover-rows, 1); }
 }
 body[data-tool-page] .tool-head.has-cover > .page-cover { margin-bottom: 8px; }
+/* ---------- Banners for the site's own pages ---------- */
+.xcard--pro { background: #7b5cff; box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px #ffd93d; }
+.xcard--pro .xtitle { font-size: 15cqi; line-height: .95; color: #ffd93d; text-shadow: 3px 3px 0 var(--ink); }
+.xcard--pro:hover .pr-star { animation: nudge .5s ease; }
+.xcard--verify { background: #e8fff1; box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px #6bcb77; }
+.xcard--verify .xtitle { font-size: 9.5cqi; line-height: 1.05; color: var(--ink); }
+.xcard--verify:hover .vf-glass { animation: nudge .5s ease; }
+.xcard--books { background: #ff9f45; box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px var(--ink); }
+.xcard--books .xtitle { font-size: 12cqi; line-height: 1; color: #fff8e1; text-shadow: 2px 2px 0 var(--ink); }
+.xcard--books:hover .bk-pile { animation: nudge .5s ease; }
+.xcard--leaderboard { background: #4d9de0; box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px #ffd93d; }
+.xcard--leaderboard .xtitle { font-size: 11cqi; line-height: 1.05; color: #fff8e1; text-shadow: 3px 3px 0 var(--ink); }
+.xcard--leaderboard:hover .lb-crown { animation: nudge .5s ease; }
+.xcard--claim { background: #ffe9f2; box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px #7b5cff; }
+.xcard--claim .xtitle { font-size: 8.5cqi; line-height: 1.25; color: var(--ink); }
+.xcard--claim:hover .cl-ticket { animation: nudge .5s ease; }
+.xcard--tools { background: #fff3c4; box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px #4d9de0; }
+.xcard--tools .xtitle { font-size: 12cqi; line-height: 1; color: var(--ink); letter-spacing: -.02em; }
+.xcard--tools:hover .tl-wrench { animation: nudge .5s ease; }
+/* The page's own mascot steps aside when the banner is there. */
+.has-cover > .mascot, .has-cover > img.mascot, .has-cover > .page-hero-mascot { display: none; }
+/* Verify: banner, then the title and one line. */
+.vf-head.has-cover { display: grid; gap: 10px; }
+.vf-head.has-cover > div { align-self: center; }
+/* Tools and Project Quests pages: banner beside the heading. */
+@media (min-width: 860px) {
+  .hub-head.has-cover, .tool-head.has-cover { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); column-gap: 28px; align-items: center; }
+  .hub-head.has-cover > * { grid-column: 1; }
+  .hub-head.has-cover > .page-cover { grid-column: 2; grid-row: 1 / span var(--cover-rows, 1); }
+}
