@@ -40,8 +40,8 @@
     }
     if (!(site.businessOn && site.businessOn())) return '';
     return '<a class="sponsor-card sponsor-card--house" data-sponsor-slot="' + slot + '" href="' + (site.root || '/') + 'advertise/?toy=' + encodeURIComponent(toy) + '">' +
-      '<span class="sponsor-label">Sponsor slot</span><span class="sponsor-logo sponsor-logo--house" aria-hidden="true">📣</span>' +
-      '<span class="sponsor-text"><b>Your project here</b><span>Reach players learning web3' + (price ? ', from $' + price + ' a month' : '') + '.</span></span><span class="sponsor-go" aria-hidden="true">→</span></a>';
+      '<span class="sponsor-label">Sponsor slot · open</span><span class="sponsor-logo sponsor-logo--house" aria-hidden="true">✦</span>' +
+      '<span class="sponsor-text"><b>Sponsor this toy</b><span>Show your project to players learning web3' + (price ? ', from $' + price + ' a month' : '') + '.</span></span><span class="sponsor-go" aria-hidden="true">→</span></a>';
   }
 
   function track(el) {

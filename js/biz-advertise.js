@@ -72,35 +72,94 @@
     render();
   }).catch(function (err) { app.innerHTML = C.loadError(err); });
 
+  // The first month from now that this slot is free (null when all are taken).
+  function firstFree(kind, toy) {
+    for (var i = 0; i < months.length; i++) if (!taken[key(kind, kind === 'toy' ? toy : null, months[i])]) return months[i];
+    return null;
+  }
+
+  function pickAttrs(kind, toy, month) {
+    return ' data-pick-kind="' + kind + '" data-pick-toy="' + esc(toy || '') + '" data-pick-month="' + month + '"';
+  }
+
+  // A mock toy result screen with a sponsor card on it: what players see.
+  function heroVisual() {
+    return '<figure class="adv-mock" aria-label="Where your card shows: under a toy\'s result">' +
+      '<div class="adv-mock-screen"><span class="adv-mock-kicker">Quiz passed</span><b class="adv-mock-score">100%</b>' +
+      '<span class="adv-mock-bar" aria-hidden="true"><i></i></span><span class="adv-mock-cert">🏅 Certificate earned</span></div>' +
+      '<div class="sponsor-card adv-mock-card"><span class="sponsor-label">Sponsored</span><span class="sponsor-logo adv-mock-logo" aria-hidden="true">✦</span>' +
+      '<span class="sponsor-text"><b>' + esc(P.previewName) + '</b><span>' + esc(P.previewLine) + '</span></span><span class="sponsor-go" aria-hidden="true">→</span></div>' +
+      '<figcaption class="small-print">' + esc(P.previewNote) + '</figcaption></figure>';
+  }
+
   function render() {
     var K = window.Web3BizKit;
     var prices = Object.keys(ADS.toyMonth).map(function (k) { return ADS.toyMonth[k]; });
+    var off = ADS.sale && Number(ADS.sale.off);
     // While a sale runs (ad_slots.json sale), the old price is shown crossed out.
-    var was = function (p) { var off = ADS.sale && Number(ADS.sale.off); return off > 0 && off < 1 ? '<s class="bk-was">' + money(Math.round(p / (1 - off))) + '</s> ' : ''; };
-    var aud = P.audience.filter(function (a) { return a.big && a.big !== 'TBD'; }).map(function (a) { return [a.icon, a.big + ' ' + a.label]; });
-    var lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
-    var slotPrice = { toy: was(lo) + money(lo), round: '+' + money(ADS.sponsoredRound), site: was(ADS.siteWide) + money(ADS.siteWide), newsletter: was(ADS.newsletter) + money(ADS.newsletter) };
-    app.innerHTML =
-      // Who you reach gets its own card once it has 3 or more real lines
-      // (lines still marked TBD are hidden); until then it goes inside the intro.
-      (aud.length >= 3 ? K.hero(P, '<a class="btn" href="#calendar">See free slots</a>') + K.list(P.audienceTitle, aud)
-        : K.hero(P, '<a class="btn" href="#calendar">See free slots</a>').replace('<div class="btn-row">', '<ul class="bk-list bk-aud">' + aud.map(function (x) { return '<li><span aria-hidden="true">' + x[0] + '</span><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul><div class="btn-row">')) +
-      K.tabs([
-        { id: 'prices', label: 'Prices', html: K.section(esc(P.slotsTitle) + (ADS.sale ? ' <span class="bk-tag bk-off">' + esc(ADS.sale.line) + '</span>' : ''), '<ul class="bk-slots">' + P.slots.map(function (x) {
-          return '<li><span class="bk-slot-icon" aria-hidden="true">' + x.icon + '</span><div><b>' + esc(x.name) + '</b><span class="biz-price ad-price">' + slotPrice[x.id] + '</span><span class="small-print">' + esc(x.priceNote) + '</span></div></li>';
-        }).join('') + '</ul>' +
-          '<details class="ad-prices"><summary class="small-print"><b>Price for each toy</b></summary><ul>' + toys.map(function (t) { return '<li><span>' + esc(t.title) + '</span><b>' + was(ADS.toyMonth[t.id]) + money(ADS.toyMonth[t.id]) + '</b></li>'; }).join('') + '</ul></details>' +
-          '<p class="bk-guarantee">✅ ' + esc(P.guarantee) + '</p>', 'bk-pricing', 'pricing') },
-        { id: 'how', label: 'How it works', html: K.pair(K.steps(P.howTitle, P.how), K.list(P.rulesTitle, ADS.rules.map(function (r) { return ['📌', r]; }).concat([['🏷️', P.categoriesLine + ' ' + ADS.allowedCategories.join(', ') + '.']]))) },
-        { id: 'about', label: 'Who we are', html: K.pair(K.video(P.video), K.who(P.who)) + K.cases(P.caseTitle, P.caseStudies) },
-        { id: 'book', label: 'Book a slot', html: K.section(esc(P.calendarTitle), '<p class="small-print">' + esc(P.calendarLine) + '</p>' + calendar(), '', 'calendar') +
-          K.pair(K.section(esc(P.formTitle), form() + '<div class="bk-submit"><p class="small-print">' + esc(P.reply) + '</p><a class="text-button" href="' + esc(K.calUrl()) + '" target="_blank" rel="noopener">' + esc(P.callLink) + ' →</a></div><div data-mine></div>', 'bk-request', 'request'), K.faq(P.faqTitle, P.faq)) },
-      ]) +
+    var was = function (p) { return off > 0 && off < 1 ? '<s class="bk-was">' + money(Math.round(p / (1 - off))) + '</s> ' : ''; };
+    var lo = Math.min.apply(null, prices);
+    var slotPrice = { toy: lo, site: ADS.siteWide, newsletter: ADS.newsletter };
+    var byId = {};
+    P.slots.forEach(function (x) { byId[x.id] = x; });
+    // The toy plan books the cheapest toy (the "from" price); any toy can be picked below.
+    var cheap = toys.slice().sort(function (a, b) { return ADS.toyMonth[a.id] - ADS.toyMonth[b.id]; })[0].id;
+
+    // 1. Headline, the main action, and a picture of the real card.
+    var hero = '<section class="adv-hero"><div class="adv-hero-copy"><p class="adv-kicker">' + esc(P.label) + '</p>' +
+      '<h1 class="adv-title">' + esc(P.title) + '</h1><p class="adv-sub">' + esc(P.intro) + '</p>' +
+      '<div class="adv-actions"><a class="btn btn--ink" href="#request">' + esc(P.ctaPrimary) + '</a><a class="adv-link" href="#plans">' + esc(P.seePrices) + ' →</a></div>' +
+      '<p class="adv-trust">✓ ' + esc(P.guarantee) + '</p></div>' + heroVisual() + '</section>';
+
+    // 2. Why it works: three short points.
+    var aud = P.audience.filter(function (a) { return a.big && a.big !== 'TBD'; });
+    var benefits = '<section class="adv-sec" aria-labelledby="adv-why"><h2 class="adv-h" id="adv-why">' + esc(P.audienceTitle) + '</h2><ul class="adv-benefits">' +
+      aud.map(function (a) { return '<li><span class="adv-icon" aria-hidden="true">' + a.icon + '</span><b>' + esc(a.big) + '</b><span>' + esc(a.label) + '</span></li>'; }).join('') + '</ul></section>';
+
+    // 3. Packages: three cards, one recommended; the sponsored round is an add-on.
+    var plans = '<section class="adv-sec" id="plans" aria-labelledby="adv-plans"><div class="adv-h-row"><h2 class="adv-h" id="adv-plans">' + esc(P.slotsTitle) + '</h2>' +
+      (ADS.sale ? '<span class="adv-sale">' + esc(ADS.sale.line) + '</span>' : '') + '</div><ul class="adv-plans">' +
+      ['toy', 'site', 'newsletter'].map(function (id) {
+        var x = byId[id], rec = id === P.recommended;
+        var month = firstFree(id, id === 'toy' ? cheap : null);
+        return '<li class="adv-plan' + (rec ? ' is-rec' : '') + '">' + (rec ? '<span class="adv-rec">' + esc(P.recommendedLabel) + '</span>' : '') +
+          '<span class="adv-icon" aria-hidden="true">' + x.icon + '</span><h3 class="adv-plan-name">' + esc(x.name) + '</h3>' +
+          '<p class="adv-price">' + (id === 'toy' ? '<span class="adv-from">from</span> ' : '') + was(slotPrice[id]) + '<b>' + money(slotPrice[id]) + '</b><span class="adv-per">' + esc(x.per) + '</span></p>' +
+          '<p class="adv-plan-text">' + esc(x.text) + '</p>' +
+          (month ? '<button type="button" class="btn btn--block' + (rec ? ' btn--ink' : '') + '"' + pickAttrs(id, id === 'toy' ? cheap : null, month) + '>' + esc(P.choose) + '</button>'
+            : '<p class="small-print">' + esc(P.allTaken) + '</p>') + '</li>';
+      }).join('') + '</ul>' +
+      '<p class="adv-addon"><span aria-hidden="true">' + byId.round.icon + '</span><span><b>' + esc(byId.round.name) + ' +' + money(ADS.sponsoredRound) + '</b> ' + esc(byId.round.priceNote) + '. ' + esc(byId.round.text) + '</span></p></section>';
+
+    // 4. Open slots: each toy as a real card with its own art and next free month.
+    var open = toys.slice().sort(function (a, b) { return ADS.toyMonth[b.id] - ADS.toyMonth[a.id]; }).map(function (t) {
+      var m = firstFree('toy', t.id);
+      var art = window.Web3Cards && window.Web3Cards.card(t.id, t.title, esc);
+      return '<li class="adv-slot">' + (art ? '<div class="xcard xcard--' + esc(t.id) + ' adv-slot-art" aria-hidden="true">' + art + '</div>' : '') +
+        '<div class="adv-slot-body"><b>' + esc(t.title) + '</b><span class="adv-slot-price">' + was(ADS.toyMonth[t.id]) + money(ADS.toyMonth[t.id]) + ' <span>a month</span></span>' +
+        (m ? '<span class="adv-open"><i aria-hidden="true"></i>' + esc(P.openFrom) + ' ' + esc(monthLabel(m)) + '</span>' : '<span class="adv-open is-full">' + esc(P.allTaken) + '</span>') + '</div>' +
+        (m ? '<button type="button" class="btn btn--small"' + pickAttrs('toy', t.id, m) + '>' + esc(P.book) + '</button>' : '') + '</li>';
+    });
+    var slots = '<section class="adv-sec" id="calendar" aria-labelledby="adv-open"><div class="adv-h-row"><h2 class="adv-h" id="adv-open">' + esc(P.calendarTitle) + '</h2>' +
+      '<p class="adv-h-note">' + esc(P.calendarLine) + '</p></div><ul class="adv-slots">' + open.slice(0, 6).join('') + '</ul>' +
+      (open.length > 6 ? '<details class="adv-more"><summary>' + esc(P.moreToys.replace('{n}', open.length - 6)) + '</summary><ul class="adv-slots">' + open.slice(6).join('') + '</ul></details>' : '') +
+      '<details class="adv-more"><summary>' + esc(P.fullCalendar) + '</summary>' + calendar() + '</details></section>';
+
+    // 5. How it works, then the rules in one quiet line each.
+    var how = '<section class="adv-sec" aria-labelledby="adv-how"><h2 class="adv-h" id="adv-how">' + esc(P.howTitle) + '</h2><ol class="adv-steps">' +
+      P.how.map(function (x, i) { return '<li><span class="adv-step-n">' + (i + 1) + '</span><b>' + esc(x.title) + '</b><span>' + esc(x.text) + '</span></li>'; }).join('') + '</ol>' +
+      '<details class="adv-more adv-rules"><summary>' + esc(P.rulesTitle) + '</summary><ul>' + ADS.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') +
+      '<li>' + esc(P.categoriesLine + ' ' + ADS.allowedCategories.join(', ') + '.') + '</li></ul></details></section>';
+
+    // 6. Booking, then who runs it and questions.
+    var book = '<section class="card adv-book" id="request" aria-labelledby="adv-book"><div class="adv-book-head"><h2 class="adv-h" id="adv-book">' + esc(P.formTitle) + '</h2>' +
+      '<p class="small-print">' + esc(P.reply) + ' <a href="' + esc(K.calUrl()) + '" target="_blank" rel="noopener">' + esc(P.callLink) + ' →</a></p></div>' +
+      form() + '<div data-mine></div></section>';
+
+    app.innerHTML = hero + benefits + plans + slots + how + book + K.pair(K.who(P.who), K.faq(P.faqTitle, P.faq)) +
       '<p class="tool-disclaimer">Every sponsored item is labelled "Sponsored". web3.toys does not endorse sponsors or any token.</p>';
     bind();
     mine();
-    K.sticky(app, P.stickyCta);
-    K.bindTabs(app);
   }
 
   // Funnel counts without names (biz_tier, biz_start, biz_submit) and the
@@ -163,7 +222,7 @@
   function preview() {
     var src = logoFile ? URL.createObjectURL(logoFile) : '';
     return '<p class="small-print">Preview</p><div class="sponsor-card"><span class="sponsor-label">Sponsored</span>' +
-      (src ? '<img class="sponsor-logo" src="' + src + '" alt="" />' : '<span class="sponsor-logo sponsor-logo--house" aria-hidden="true">🖼️</span>') +
+      (src ? '<img class="sponsor-logo" src="' + src + '" alt="" />' : '<span class="sponsor-logo adv-mock-logo" aria-hidden="true">✦</span>') +
       '<span class="sponsor-text"><b>' + esc(state.sponsor || 'Your project') + '</b><span>' + esc(state.line || 'Your line, up to 80 characters') + '</span></span><span class="sponsor-go" aria-hidden="true">→</span></div>';
   }
 
