@@ -7,9 +7,9 @@
   var params = new URLSearchParams(location.search);
 
   app.innerHTML =
-    '<div class="title-row"><h1 class="title-lg">Verify a certificate</h1>' +
-    '<img class="mascot" src="' + window.WEB3TOYS.mascotSrc('thinking') + '" alt="" width="84" height="84" /></div>' +
-    '<p class="text">Enter the code and the name exactly as they appear on the certificate.</p>' +
+    '<header class="vf-head"><img class="mascot" src="' + window.WEB3TOYS.mascotSrc('thinking') + '" alt="" width="56" height="56" />' +
+    '<div><h1 class="title-lg">Verify a certificate</h1>' +
+    '<p class="text">Enter the code and the name exactly as they appear on the certificate.</p></div></header>' +
     '<form class="card stack stack--tight" data-form>' +
     '<label class="label" for="code">Certificate code</label>' +
     '<input id="code" class="field" name="code" placeholder="W3T-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required />' +

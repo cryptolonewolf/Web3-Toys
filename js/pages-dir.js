@@ -21,8 +21,8 @@
   function shell() {
     app.innerHTML = '<section class="biz-hero stack stack--tight"><p class="label">Directory</p><h1 class="biz-title">Web3 pages</h1>' +
       '<p class="text text--ink">Projects, creators and web3 personalities on web3.toys: their toys, their courses, their links. Every project is vetted.</p></section>' +
-      '<div class="dir-tools"><div class="btn-row dir-filters" role="group" aria-label="Show">' + [['', 'All']].concat(Object.keys(P.types).map(function (k) { return [k, P.types[k].icon + ' ' + (P.types[k].plural || P.types[k].label)]; })).map(function (f) {
-        return '<button type="button" class="btn btn--small' + (f[0] === state.type ? ' btn--ink' : '') + '" data-type="' + f[0] + '" aria-pressed="' + (f[0] === state.type) + '">' + esc(f[1]) + '</button>';
+      '<div class="dir-tools"><div class="dir-filters" role="group" aria-label="Show">' + [['', 'All']].concat(Object.keys(P.types).map(function (k) { return [k, P.types[k].icon + ' ' + (P.types[k].plural || P.types[k].label)]; })).map(function (f) {
+        return '<button type="button" class="chip-btn' + (f[0] === state.type ? ' is-on' : '') + '" data-type="' + f[0] + '" aria-pressed="' + (f[0] === state.type) + '">' + esc(f[1]) + '</button>';
       }).join('') + '</div>' +
       '<input class="field" type="search" placeholder="Search by name or @handle" aria-label="Search pages" data-q value="' + esc(state.q) + '" />' +
       '<label class="mk-check"><input type="checkbox" data-verified' + (state.verified ? ' checked' : '') + ' /> <span>✓ Verified only</span></label></div>' +

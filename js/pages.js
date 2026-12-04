@@ -194,13 +194,18 @@
 
   function about(data) {
     var links = data.links.filter(function (l) { return l.url; });
+    // Lines still starting with TODO are not shown; a box with nothing left
+    // is left out (fill them in data/about.json and they appear).
+    var real = function (t) { return !/^TODO/.test(String(t)); };
+    var paras = data.paragraphs.filter(real);
+    var facts = data.facts.filter(real);
     app.innerHTML =
       '<section class="card card--hero stack">' +
       '<p class="label">' + esc(data.label) + '</p><h1 class="title-xl">' + esc(data.title) + '</h1>' +
       site.mascotImg('signed', 'about-photo', 320, 'Drawing of Aki in amber sunglasses, signed Build with Aki') + '</section>' +
-      '<section class="card stack stack--tight">' + data.paragraphs.map(function (p) { return '<p class="text text--ink">' + words(p) + '</p>'; }).join('') + '</section>' +
-      '<section class="card stack stack--tight"><h2 class="title-md">' + esc(data.factsTitle) + '</h2>' +
-      '<ul class="lesson-points">' + data.facts.map(function (f) { return '<li>' + words(f) + '</li>'; }).join('') + '</ul></section>' +
+      (paras.length ? '<section class="card stack stack--tight">' + paras.map(function (p) { return '<p class="text text--ink">' + words(p) + '</p>'; }).join('') + '</section>' : '') +
+      (facts.length ? '<section class="card stack stack--tight"><h2 class="title-md">' + esc(data.factsTitle) + '</h2>' +
+      '<ul class="lesson-points">' + facts.map(function (f) { return '<li>' + words(f) + '</li>'; }).join('') + '</ul></section>' : '') +
       (links.length ? '<div class="btn-row">' + links.map(function (l) {
         return '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
       }).join('') + '</div>' : '') +

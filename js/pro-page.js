@@ -62,12 +62,11 @@
   function draw() {
     var d = data;
     app.innerHTML =
-      '<section class="card pro-hero stack stack--tight">' +
-      '<p><span class="pro-badge pro-badge--big">PRO</span></p>' +
-      '<h1 class="title-xl">' + esc(d.title) + '</h1>' +
+      '<div class="pro-top"><section class="card pro-hero stack stack--tight">' +
+      '<h1 class="title-xl"><span class="pro-badge pro-badge--big">PRO</span> ' + esc(d.title) + '</h1>' +
       '<p class="text text--ink">' + esc(d.intro) + '</p>' + status() +
       '<p class="small-print" data-pro-msg aria-live="polite">' + esc(msg) + '</p></section>' +
-      '<div class="pro-plans">' + plan('monthly', d.monthly) + plan('yearly', d.yearly) + '</div>' +
+      '<div class="pro-plans">' + plan('monthly', d.monthly) + plan('yearly', d.yearly) + '</div></div>' +
       '<p class="small-print">Cards in US dollars through Razorpay (international cards work). Renews until you cancel; cancel any time and keep Pro until the paid period ends. By paying you agree to the <a href="../terms/#pro">Terms</a> and <a href="../refunds/#pro">Refunds</a> rules. Have a code? <a href="../claim/">Redeem it here</a>.</p>' +
       '<section class="stack stack--tight"><h2 class="title-lg">What you get</h2><ul class="pro-perks">' +
       d.perks.map(function (p) { return '<li><span aria-hidden="true">' + esc(p.icon) + '</span><b>' + esc(p.title) + '</b><p>' + esc(p.line) + '</p></li>'; }).join('') +
