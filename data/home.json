@@ -90,5 +90,18 @@
     }
   ],
   "tagline": "Little web3 toys that teach you something. Free, five minutes each.",
+  "intro": {
+    "_help": "The animated box at the top of the home page that says what web3.toys is. words: the last word of the title rotates through these. steps: the three steps the animation shows. cards: three toy ids shown in the first scene.",
+    "kicker": "What is web3.toys?",
+    "title": "Learn web3 by",
+    "words": ["playing.", "swiping.", "guessing.", "building."],
+    "line": "Little games that each teach one web3 idea in about five minutes. Free, and no wallet needed.",
+    "steps": ["Play a toy", "Pass the quiz", "Get a certificate"],
+    "cta": "Start playing",
+    "ctaHref": "#shelf-beginners",
+    "quiz": { "q": "Someone asks for your seed phrase. What do you do?", "wrong": "Send it to them", "right": "Never share it" },
+    "cert": { "title": "Genesis Block", "score": "100%", "coins": "+50" },
+    "cards": ["crypto-in-5", "scam", "dont-lose-money"]
+  },
   "soonSection": {"id": "coming-soon", "title": "Coming soon", "icon": "⏳", "color": "blue", "blurb": "New toys on the way."}
 }

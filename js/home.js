@@ -97,15 +97,46 @@
     return '<li><a class="xcard xcard--' + esc(c.id) + '" href="' + esc(c.path) + '" data-pro-early aria-label="' + esc(said) + '">' + inner + '</a></li>';
   }
 
+  // The animated intro at the top: what web3.toys is, in three little
+  // scenes that loop (play a toy, pass the quiz, get a certificate). Words:
+  // data/home.json "intro". Still for people who prefer less motion.
+  function intro(home, rank) {
+    var t = home.intro;
+    var rankChip = '<a class="rank-link" href="progress/" aria-label="Your rank: ' + esc(rank.name) + '. Open My Progress">' +
+      '<span class="rank-badge rank-badge--name">' + esc(rank.name) + '</span></a>';
+    if (!t) return '<h1 class="tagline">' + esc(home.tagline) + '</h1>' + rankChip;
+    var cards = (t.cards || []).map(function (id, i) {
+      var c = null;
+      home.shelves.forEach(function (sh) { sh.cards.forEach(function (x) { if (x.id === id) c = x; }); });
+      var art = c && window.Web3Cards ? Web3Cards.card(id, c.title, esc) : null;
+      return '<span class="hi-card hi-card--' + i + ' xcard xcard--' + esc(id) + '">' + (art || '<span class="xtitle">' + esc(c ? c.title : id) + '</span>') + '</span>';
+    }).join('');
+    return '<section class="home-intro" aria-labelledby="hi-title">' +
+      '<div class="hi-copy">' +
+      '<div class="hi-top"><p class="hi-kicker">' + esc(t.kicker) + '</p>' + rankChip + '</div>' +
+      '<h1 class="hi-title" id="hi-title">' + esc(t.title) + ' <span class="hi-words" aria-hidden="true">' +
+      t.words.map(function (w, i) { return '<span style="--i:' + i + '">' + esc(w) + '</span>'; }).join('') + '</span>' +
+      '<span class="sr-only">' + esc(t.words[0]) + '</span></h1>' +
+      '<p class="hi-line">' + esc(t.line) + '</p>' +
+      '<ol class="hi-steps">' + t.steps.map(function (st, i) { return '<li style="--i:' + i + '"><b>' + (i + 1) + '</b>' + esc(st) + '</li>'; }).join('') + '</ol>' +
+      '<a class="btn btn--ink hi-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + ' →</a>' +
+      '</div>' +
+      '<div class="hi-stage" aria-hidden="true">' +
+      '<div class="hi-scene hi-scene--play" style="--i:0">' + cards + '<span class="hi-tap">👆</span></div>' +
+      '<div class="hi-scene hi-scene--quiz" style="--i:1"><div class="hi-quiz"><p>' + esc(t.quiz.q) + '</p>' +
+      '<span class="hi-opt">' + esc(t.quiz.wrong) + '</span><span class="hi-opt hi-opt--right">' + esc(t.quiz.right) + ' <i>✓</i></span></div></div>' +
+      '<div class="hi-scene hi-scene--cert" style="--i:2"><div class="hi-cert"><small>Certificate</small><b>' + esc(t.cert.title) + '</b>' +
+      '<span class="hi-score">' + esc(t.cert.score) + '</span><span class="hi-stamp">PASSED</span></div>' +
+      '<span class="hi-coin hi-coin--n" style="--x:-140px">' + esc(t.cert.coins) + '</span><span class="hi-coin" style="--x:128px;--d:.25s">🪙</span><span class="hi-coin" style="--x:150px;--d:.5s">🪙</span></div>' +
+      '</div></section>';
+  }
+
   function render(home, ranks) {
     var n = Web3Progress.count(progress);
     var rank = Web3Progress.rankFor(n, ranks);
 
     app.innerHTML =
-      '<div class="home-top"><h1 class="tagline">' + esc(home.tagline) + '</h1>' +
-      '<a class="rank-link" href="progress/" aria-label="Your rank: ' + esc(rank.name) + '. Open My Progress">' +
-      '<span class="rank-badge rank-badge--name">' + esc(rank.name) + '</span></a>' +
-      '</div>' +
+      '<div class="home-top">' + intro(home, rank) + '</div>' +
       notice(home) +
       sections(home);
     var x = app.querySelector('[data-notice-x]');
