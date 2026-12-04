@@ -43,6 +43,47 @@
     return '<img class="acct-avatar' + frame + (cls ? ' ' + cls : '') + '" src="' + window.Web3Avatar.dataUri(seed) + '" alt="" width="' + size + '" height="' + size + '" />';
   }
 
+  // ---------- The account menu under the avatar ----------
+
+  function proState() {
+    var P = window.Web3Pro;
+    return P && P.isPro() ? P.state() : null;
+  }
+
+  function menuHtml(box) {
+    var name = (profile && profile.display_name) || 'My account';
+    var pro = proState();
+    var until = pro && pro.until ? new Date(pro.until).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }) : '';
+    var wasOpen = box.classList.contains('is-open');
+    box.innerHTML =
+      '<button type="button" class="acct-chip" aria-haspopup="true" aria-expanded="' + wasOpen + '" title="My account">' + avatarHtml(32) +
+      '<span class="sr-only">My account</span></button>' +
+      '<div class="acct-drop" role="menu">' +
+      '<div class="acct-drop-head">' + avatarHtml(40) + '<span><b>' + esc(name) + '</b><small>' +
+      (pro ? '<span class="pro-badge">PRO</span> until ' + esc(until) : 'Free player') + '</small></span></div>' +
+      '<a role="menuitem" href="' + ROOT + 'progress/">🏆 My Progress</a>' +
+      '<a role="menuitem" href="' + ROOT + 'progress/#purchases">🧾 Purchases</a>' +
+      '<a role="menuitem" href="' + ROOT + 'progress/#settings">⚙️ Settings</a>' +
+      (pro ? '<a role="menuitem" href="' + ROOT + 'progress/#pro">★ My Pro</a>' : '<a role="menuitem" class="acct-drop-pro" href="' + ROOT + 'pro/">★ Go Pro</a>') +
+      '<button type="button" role="menuitem" data-acct-out>↩ Log out</button></div>';
+    var btn = box.querySelector('.acct-chip');
+    function set(open) {
+      box.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!box.classList.contains('is-open')); });
+    box.querySelector('[data-acct-out]').addEventListener('click', function () {
+      set(false);
+      signOut();
+    });
+    box.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    if (!box.hasAttribute('data-wired')) {
+      box.setAttribute('data-wired', '');
+      document.addEventListener('click', function (e) { if (!box.contains(e.target)) { box.classList.remove('is-open'); var b = box.querySelector('.acct-chip'); if (b) b.setAttribute('aria-expanded', 'false'); } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-open')) { box.classList.remove('is-open'); var b = box.querySelector('.acct-chip'); if (b) { b.setAttribute('aria-expanded', 'false'); b.focus(); } } });
+    }
+  }
+
   function paintHeader() {
     var bar = document.querySelector('#topbar .topbar-inner');
     if (!bar) return;
@@ -56,17 +97,16 @@
     }
     var chip = bar.querySelector('[data-acct-chip]');
     if (current) {
-      // Logged in: the avatar opens the account, and My Progress is in the menu.
+      // Logged in: the avatar opens a small account menu (hover on a
+      // computer, tap on a phone) with My Progress, Settings and Log out.
       if (link) link.hidden = true;
       if (!chip) {
-        chip = document.createElement('a');
-        chip.className = 'acct-chip';
+        chip = document.createElement('div');
+        chip.className = 'acct-menu';
         chip.setAttribute('data-acct-chip', '');
         bar.insertBefore(chip, bar.querySelector('.menu-btn'));
       }
-      chip.href = ROOT + 'progress/';
-      chip.title = 'My account';
-      chip.innerHTML = avatarHtml(32) + '<span class="sr-only">My account</span>';
+      menuHtml(chip);
     } else {
       if (chip) chip.remove();
       if (link) {
@@ -227,6 +267,7 @@
   }
 
   document.addEventListener('web3toys:synced', paintHeader);
+  document.addEventListener('web3toys:pro', paintHeader);
 
   window.Web3Auth = {
     shuffle: shuffle,
