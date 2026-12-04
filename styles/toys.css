@@ -8080,3 +8080,18 @@ body[data-doc] .page, body[data-page="claim"] .page { max-width: 760px; }
   .hi-coin { display: none; }
 }
 .hi-coin--n { padding: 1px 8px; font-size: 14px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; }
+
+/* ---------- Wide screens ----------
+   Reading pages stay narrow (lines stay short), but pages that are mostly
+   cards (home, Tools, Project Quests) use more of a big screen: up to
+   1360px, with four cards a row on Tools. The header lines up with the page. */
+.topbar-inner { max-width: 1080px; }
+@media (min-width: 1280px) {
+  body.home .page, body.home .topbar-inner,
+  body:has(.tile-grid) .page, body:has(.tile-grid) .topbar-inner,
+  body:has(.ac-grid) .page, body:has(.ac-grid) .topbar-inner { max-width: 1360px; }
+  body:has(.tile-grid) .toy-layout, body:has(.ac-grid) .toy-layout { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (min-width: 1400px) {
+  body:not(.home) .tile-grid, body:not(.home) .shelf--soon .tile-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+}
