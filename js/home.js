@@ -133,7 +133,7 @@
       return c.path ? '<a href="' + esc(c.path) + '" tabindex="-1">' + inner + '</a>' : inner;
     }).join('');
     return '<section class="home-hero" aria-labelledby="hh-title"><div class="hh-copy">' +
-      ((news || rankChip) ? '<div class="hh-top">' + news + rankChip + '</div>' : '') +
+
       '<h1 class="hh-title" id="hh-title">' + colourful(t.title) + '</h1>' +
       '<p class="hh-line">' + esc(t.line) + '</p>' +
       '<a class="btn btn--ink hh-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + '</a></div>' +
