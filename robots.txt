@@ -3,3 +3,5 @@ Allow: /
 
 User-agent: Twitterbot
 Allow: /
+
+# For AI agents: https://web3.toys/llms.txt

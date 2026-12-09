@@ -1,0 +1,60 @@
+# web3.toys
+
+> Little web3 toys that teach you something. Free, five minutes each. web3.toys is a playful site where beginners learn crypto and web3 through short games, quizzes and simulators, and where web3 projects can launch their own toy, list a Quest, get their product tested, or sponsor a toy.
+
+Key facts for agents:
+
+- Learning on web3.toys is free. Players earn coins and certificates. Coins are site points with no cash value; there are no token rewards.
+- Nothing on the site is financial advice.
+- Every project that works with us is vetted. Sponsored items are always labelled "Sponsored".
+- Certificates can be checked by anyone at https://web3.toys/verify/
+- Prices are in US dollars and may change; the linked page always has the current price.
+- Contact: hi@web3.toys · X: https://x.com/web3toys · Telegram: https://t.me/playweb3toys
+
+## For learners: free toys
+
+- [Genesis Block](https://web3.toys/crypto-in-5/): crypto explained in five minutes, from zero.
+- [Not Your Keys](https://web3.toys/getting-started/): wallets, keys and seed phrases for first-timers.
+- [Don't Get Rekt](https://web3.toys/dont-lose-money/): the common ways beginners lose money, and how to avoid them.
+- [Famous Web3 Hacks](https://web3.toys/web3-hacks/): what happened in well-known hacks and the lesson from each.
+- [Stack Sats](https://web3.toys/earn-small/): small, honest ways to start in crypto.
+- [Web3 Hall of Famers](https://web3.toys/hall-of-fame/): the people who shaped web3.
+
+## Games and simulators
+
+- [Spot the Scam](https://web3.toys/scam/): tell real messages from scams.
+- [Fish the Dead Projects](https://web3.toys/dead-projects/): learn the signs of a dead project.
+- [What If You Invested $100](https://web3.toys/invest-100/): see what $100 in a coin would have become.
+- [Launch a Token Simulator](https://web3.toys/simulator/): launch a pretend token and see what happens.
+- [Read the Token Split](https://web3.toys/token-split/): learn to read who holds a token's supply.
+- [Leaderboard](https://web3.toys/leaderboard/): top players by rank and coins.
+
+## Pro
+
+- [Pro](https://web3.toys/pro/): play every new toy first, plus extra perks. $4.99 a month or $39 a year.
+
+## For web3 projects and founders
+
+- [Launch Your Own Toy](https://web3.toys/launch-your-toy/): we build a toy or game about your project. Mini Toy $599 (about 1 week), Full Game $1,499 (about 2 weeks), Launch Tournament $2,999 (about 3 weeks). Two rounds of changes included; full deposit refund if we decline your project.
+- [Project Quests](https://web3.toys/academy/): a short course and quiz about your project; players who pass wear your badge. Starter $119 (4 lessons), Standard $209 (6 lessons), Featured $299 (8 lessons). Live Quests include Pump.fun, Zora, Clanker, Four.meme and Raydium LaunchLab.
+- [Test Your Product](https://web3.toys/test-your-product/): real people test your web3 product before launch. Quick Test $299 (5 days), Standard $899 (about 1 week), Launch Ready $1,799 (about 2 weeks).
+- [Advertise / Sponsor a Toy](https://web3.toys/advertise/): put your project on a toy that fits it, from $120 a month for one toy up to $900 for site-wide. Always labelled "Sponsored".
+- [Book a Call](https://web3.toys/book-a-call/): a 30-minute call with Aki, $49.
+- [Work with us](https://web3.toys/work-with-us/): ask for a custom toy or Quest.
+- [Builder tools](https://web3.toys/builder/): free tools for founders: tokenomics planner, market cap vs FDV, launch budget, pitch deck, cap table, agreements, meme kit, KOL scorecard, airdrop planner, links checker, gas converter and launch checklist.
+
+## For creators
+
+- [Claim My Page](https://web3.toys/my-page/): a free page at web3.toys/@yourhandle with your links and what you make. Verified with X.
+- [Become a Tester](https://web3.toys/testers/): test new web3 products on testnets before they launch and get paid in stablecoins for approved work.
+
+## About
+
+- [About](https://web3.toys/about/): who runs web3.toys.
+- [Books by Aki](https://web3.toys/books/): short, plain books about crypto and web3.
+- [Contact](https://web3.toys/contact/)
+
+## Optional
+
+- [Real Toys](https://web3.toys/real-toys/): web3 toys you can hold. Tell us which ones you want.
+- [Terms](https://web3.toys/terms/) · [Privacy](https://web3.toys/privacy/) · [Refunds](https://web3.toys/refunds/)
