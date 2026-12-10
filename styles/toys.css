@@ -8754,3 +8754,26 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
   .hh-bit, .hh-bit i { animation: none; }
   .hh-bit { transform: translateY(var(--y)); }
 }
+
+/* The mascots on the right of the home hero. They lean toward the mouse
+   (--mx/--my, -1..1, set by follow() in js/home.js) at two depths, and
+   bob gently on their own. */
+.hh-pals { position: relative; z-index: 1; display: block; pointer-events: none; perspective: 700px; }
+.hh-pals-in { --mx: 0; --my: 0; position: relative; display: block; width: 100%; aspect-ratio: 867 / 876;
+  transform: rotateY(calc(var(--mx) * 10deg)) rotateX(calc(var(--my) * -8deg)); transform-style: preserve-3d; }
+.hh-pal { position: absolute; display: block; height: auto; filter: drop-shadow(3px 4px 0 rgba(31, 27, 46, .18)); will-change: transform; }
+.hh-pal--bull { left: 0; top: 0; width: 48.4%;
+  translate: calc(var(--mx) * 14px) calc(var(--my) * 10px); animation: hh-bob 3.2s ease-in-out infinite alternate; }
+.hh-pal--bear { left: 48.4%; top: 19.3%; width: 51.6%;
+  translate: calc(var(--mx) * 6px) calc(var(--my) * 4px); animation: hh-bob 3.8s ease-in-out -1.6s infinite alternate; }
+@keyframes hh-bob { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-6px) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .hh-pal { animation: none; } }
+.home .home-hero:has(.hh-paths) { grid-template-columns: minmax(0, 1fr) 104px; }
+.home .home-hero:has(.hh-paths) .hh-copy { grid-column: 1; grid-row: 1; }
+.home .home-hero:has(.hh-paths) .hh-paths { grid-column: 1 / -1; grid-row: 2; }
+.home .home-hero:has(.hh-paths) .hh-pals { grid-column: 2; grid-row: 1; align-self: center; margin: -6px -6px -4px 0; }
+@media (min-width: 760px) {
+  .home .home-hero:has(.hh-paths) { grid-template-columns: minmax(0, 1fr) 190px; column-gap: 18px; }
+  .home .home-hero:has(.hh-paths) .hh-paths { grid-column: 1; }
+  .home .home-hero:has(.hh-paths) .hh-pals { grid-row: 1 / span 2; align-self: end; margin: -6px 0 -18px; }
+}
