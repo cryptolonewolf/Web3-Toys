@@ -1,0 +1,51 @@
+@import '@fontsource/fredoka/400.css';
+@import '@fontsource/fredoka/500.css';
+@import '@fontsource/fredoka/600.css';
+@import '@fontsource/fredoka/700.css';
+@import '@fontsource/luckiest-guy/400.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-cream text-ink font-body antialiased; }
+  :focus-visible { outline: 3px solid #1f1b2e; outline-offset: 3px; border-radius: 10px; }
+}
+
+@layer components {
+  .toy-box { @apply bg-paper border-3 border-ink rounded-toy shadow-toy; }
+  .btn { @apply inline-flex items-center justify-center gap-2 font-semibold border-3 border-ink rounded-chip shadow-toy px-4 py-2 transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-small whitespace-nowrap; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-coral { @apply btn bg-coral text-ink; }
+  .btn-yellow { @apply btn bg-yellow; }
+  .btn-white { @apply btn bg-paper; }
+  .chip { @apply inline-flex items-center gap-1 rounded-chip border-2 border-ink bg-paper px-2 py-0.5 text-[11px] font-semibold leading-tight whitespace-nowrap; }
+  .panel { @apply bg-paper border-3 border-ink rounded-panel shadow-toy p-3; }
+  .panel-title { @apply font-display text-[17px] tracking-wide leading-none; }
+  .h-section { @apply font-display text-2xl sm:text-3xl tracking-wide leading-none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .dots { background-image: radial-gradient(rgba(31,27,46,.14) 1.2px, transparent 1.3px); background-size: 14px 14px; }
+}
+
+/* Hover lift and wiggle on toy tiles, never for people who prefer less motion. */
+.toy-tile { transition: transform .15s ease, box-shadow .15s ease; }
+.toy-tile:hover, .toy-tile:focus-visible { box-shadow: 6px 8px 0 #1f1b2e; }
+@media (prefers-reduced-motion: no-preference) {
+  .toy-tile:hover .toy-art, .toy-tile:focus-visible .toy-art { animation: wiggle .5s ease-in-out infinite; }
+  .toy-tile:hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* The toy board shelves: a wooden plank under every row of toys. */
+.shelf-grid {
+  --row: 116px;
+  row-gap: 18px;
+  grid-auto-rows: var(--row);
+  background-origin: content-box;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--row) + 4px), #c8894a calc(var(--row) + 4px) calc(var(--row) + 13px), #9c6430 calc(var(--row) + 13px) calc(var(--row) + 15px), transparent calc(var(--row) + 15px) calc(var(--row) + 18px));
+}
+@media (min-width: 640px) { .shelf-grid { --row: 150px; } }
