@@ -137,7 +137,7 @@
       '<h1 class="hh-title" id="hh-title">' + colourful(t.title) + '</h1>' +
       '<p class="hh-line">' + esc(t.line) + '</p>' +
       '<a class="btn btn--ink hh-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + '</a></div>' +
-      (t.paths ? '<nav class="hh-paths" aria-label="Ways in">' + fan + '</nav>' + DECO + PALS : '<div class="hh-fan" aria-hidden="true">' + fan + '</div>') + '</section>';
+      (t.paths ? '<nav class="hh-paths" aria-label="Ways in">' + fan + '</nav>' + DECO + (window.Web3Pals ? Web3Pals.html('pair') : '') : '<div class="hh-fan" aria-hidden="true">' + fan + '</div>') + '</section>';
   }
 
   // The headline, one brand colour per word, outlined in ink.
@@ -173,35 +173,6 @@
     '<svg class="hh-d hh-d--spark" viewBox="0 0 40 40"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#ffd93d" stroke="#1f1b2e" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
     '<svg class="hh-d hh-d--spark2" viewBox="0 0 40 40"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#ff6b6b" stroke="#1f1b2e" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
     '</span>';
-
-  // The two mascots on the right of the home hero: the bull holding up the
-  // web3 block and the bear with a toy robot. Two layers, so they follow
-  // the mouse at different depths (see follow()).
-  var PALS = '<span class="hh-pals" aria-hidden="true"><span class="hh-pals-in">' +
-    '<img class="hh-pal hh-pal--bull" src="images/home/hero-bull.webp" width="211" height="440" alt="" decoding="async">' +
-    '<img class="hh-pal hh-pal--bear" src="images/home/hero-bear.webp" width="225" height="356" alt="" decoding="async">' +
-    '</span></span>';
-
-  // Makes the mascots lean toward the mouse, eased so they glide. Off on
-  // touch screens and when motion is reduced (they only bob there).
-  function follow() {
-    var box = app.querySelector('.hh-pals-in');
-    if (!box || follow.on) return;
-    if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    follow.on = true;
-    var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    function tick() {
-      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-      box.style.setProperty('--mx', x.toFixed(3));
-      box.style.setProperty('--my', y.toFixed(3));
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(tick) : 0;
-    }
-    function aim(nx, ny) { tx = nx; ty = ny; if (!raf) raf = requestAnimationFrame(tick); }
-    window.addEventListener('pointermove', function (e) {
-      aim(Math.max(-1, Math.min(1, e.clientX / innerWidth * 2 - 1)), Math.max(-1, Math.min(1, e.clientY / innerHeight * 2 - 1)));
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', function () { aim(0, 0); });
-  }
 
   // The home hero's moving background: game and web3 pieces (blocks,
   // coins, dice, tetrominoes, sparkles) drifting down slowly over a faint
@@ -255,7 +226,7 @@
       outro(home);
     Web3Chapters.fit(app);
     if (home.intro && home.intro.paths && !document.querySelector('.hh-bg')) document.body.insertAdjacentHTML('afterbegin', DRIFT);
-    follow();
+    if (window.Web3Pals) Web3Pals.follow();
   }
 
   // The last thing before the footer: the same one action as the top.

@@ -8777,3 +8777,25 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
   .home .home-hero:has(.hh-paths) .hh-paths { grid-column: 1; }
   .home .home-hero:has(.hh-paths) .hh-pals { grid-row: 1 / span 2; align-self: end; margin: -6px 0 -18px; }
 }
+
+/* Mascots on their own (js/pals.js): one character instead of the pair. */
+.hh-pals--bull .hh-pals-in { aspect-ratio: 211 / 440; }
+.hh-pals--bear .hh-pals-in { aspect-ratio: 225 / 356; }
+.hh-pals--bull .hh-pal--bull, .hh-pals--bear .hh-pal--bear { left: 0; top: 0; width: 100%; }
+
+/* Launch Your Own Toy: the pair in place of the drawn banner. */
+.page-cover--pals { width: min(100%, 190px); justify-self: center; margin: 0 auto 4px; border-radius: 0; }
+@media (min-width: 760px) { .has-cover > .page-cover--pals { width: min(100%, 300px); justify-self: center; } }
+
+/* Contact, Privacy, Terms and Refunds: one mascot in the card's corner. */
+.legal:has(> .legal-pal) { position: relative; }
+.legal > .legal-pal { position: absolute; top: 12px; right: 14px; margin: 0; }
+.legal > .hh-pals--bull { width: 48px; }
+.legal > .hh-pals--bear { width: 64px; }
+.legal:has(> .legal-pal) > h1, .legal:has(> .legal-pal) > h1 + .small-print, .legal:has(> .legal-pal) > h1 ~ .text:first-of-type { padding-right: 76px; }
+@media (min-width: 760px) {
+  .legal > .legal-pal { top: 18px; right: 22px; }
+  .legal > .hh-pals--bull { width: 70px; }
+  .legal > .hh-pals--bear { width: 92px; }
+  .legal:has(> .legal-pal) > h1, .legal:has(> .legal-pal) > h1 + .small-print, .legal:has(> .legal-pal) > h1 ~ .text:first-of-type { padding-right: 120px; }
+}

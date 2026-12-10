@@ -11,7 +11,10 @@
 
   C.loadJson('../data/legal/' + doc + '.json').then(function (d) {
     var line = function (t) { return /^TODO/.test(t) ? '<span class="todo">' + esc(t) + '</span>' : esc(t); };
-    app.innerHTML = '<article class="card legal stack stack--tight">' +
+    // One mascot in the corner (js/pals.js): the bear on contact and
+    // privacy, the bull on terms and refunds.
+    var pal = window.Web3Pals ? Web3Pals.html(doc === 'contact' || doc === 'privacy' ? 'bear' : 'bull', 'legal-pal') : '';
+    app.innerHTML = '<article class="card legal stack stack--tight">' + pal +
       '<h1 class="title-xl">' + esc(d.title) + '</h1>' +
       (d.updated ? '<p class="small-print">Last updated: ' + esc(d.updated) + '</p>' : '') +
       '<p class="text text--ink">' + esc(d.intro) + '</p>' +
@@ -22,6 +25,7 @@
       '<p class="small-print legal-links"><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../refunds/">Refunds and delivery</a> · <a href="../contact/">Contact</a></p>' +
       '</article>';
     if (doc === 'contact') bindForm();
+    if (pal) Web3Pals.follow();
   }).catch(function (err) { app.innerHTML = C.loadError(err); });
 
   // The contact form: saved for the team (send_contact, supabase/017_ops.sql).

@@ -20,7 +20,10 @@
     var first = (host && app.querySelector(host)) || app.querySelector('.bk-hero') || app.firstElementChild;
     if (!first || first.tagName === 'NOSCRIPT' || first.classList.contains('page-loader')) return;
     busy = true;
-    var html = window.Web3Cards.cover(id, title, esc);
+    // data-cover-pals="pair|bull|bear": the mascots (js/pals.js) instead
+    // of the drawn banner.
+    var pals = body.getAttribute('data-cover-pals');
+    var html = pals && window.Web3Pals ? window.Web3Pals.html(pals, 'page-cover page-cover--pals') : window.Web3Cards.cover(id, title, esc);
     // Inside the page's first block: beside the title on wide screens,
     // above it on phones.
     first.insertAdjacentHTML('afterbegin', html);
@@ -28,6 +31,7 @@
     // Beside exactly as many rows as the text uses (no gap at the bottom).
     first.style.setProperty('--cover-rows', String(Math.max(1, first.children.length - 1)));
     busy = false;
+    if (pals && window.Web3Pals) window.Web3Pals.follow();
   }
   new MutationObserver(place).observe(app, { childList: true });
   place();
