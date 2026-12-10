@@ -1,3 +1,4 @@
+import { asset } from '../asset.js';
 // PLACEHOLDER numbers (ratings, plays). Toy names and categories follow the live web3.toys home page.
 // chapter: learn, play or build. shelf: the smaller group inside it (see chapters below).
 // art: which picture to draw (src/components/ToyArt.jsx). flags: new, hot, sponsored, soon.
@@ -49,4 +50,4 @@ export const fmtPlays = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0
 
 // Cover pictures from the live site (public/covers/<slug>.webp). Toys not listed show their drawn icon.
 const withCover = ['genesis-block', 'not-your-keys', 'dont-get-rekt', 'web3-hacks', 'stack-sats', 'web3-roles', 'hall-of-fame', 'spot-the-scam', 'dead-projects', 'invest-100', 'simulator', 'token-split', 'project-quests', 'tokenomics', 'mcap-fdv', 'launch-budget', 'pitch-deck', 'cap-table', 'agreements', 'meme-kit', 'kol-scorecard', 'airdrop-planner', 'links-checker', 'gas-converter', 'launch-checklist'];
-toys.forEach((x) => { if (withCover.includes(x.slug)) x.cover = `/covers/${x.slug}.webp`; });
+toys.forEach((x) => { if (withCover.includes(x.slug)) x.cover = asset(`covers/${x.slug}.webp`); });

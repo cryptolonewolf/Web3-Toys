@@ -1,3 +1,4 @@
+import { asset } from '../asset.js';
 import { useState } from 'react';
 // Simple cartoon pictures for toys, drawn in code so they stay sharp at any size.
 // To add one: add a key below and use that key as "art" in src/data/toys.js.
@@ -200,7 +201,7 @@ const pictures = ['block', 'top', 'piggy', 'treasure', 'shield', 'rocket', 'car'
 export default function ToyArt({ name, className = '' }) {
   const [failed, setFailed] = useState(false);
   if (pictures.includes(name) && !failed) {
-    return <img src={`/toys/${name}.png`} alt="" aria-hidden="true" onError={() => setFailed(true)} className={`object-contain mix-blend-multiply ${className}`} draggable="false" />;
+    return <img src={asset(`toys/${name}.png`)} alt="" aria-hidden="true" onError={() => setFailed(true)} className={`object-contain mix-blend-multiply ${className}`} draggable="false" />;
   }
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">

@@ -1,3 +1,4 @@
+import { asset } from '../asset.js';
 import { useState } from 'react';
 
 // Shows a mascot from public/mascots. If the file is missing, a friendly
@@ -15,5 +16,5 @@ export default function Mascot({ name, alt, className = '', color = '#ffd93d' })
       </div>
     );
   }
-  return <img src={`/mascots/${name}.png`} alt={alt} onError={() => setMissing(true)} className={`object-contain ${className}`} draggable="false" />;
+  return <img src={asset(`mascots/${name}.png`)} alt={alt} onError={() => setMissing(true)} className={`object-contain ${className}`} draggable="false" />;
 }

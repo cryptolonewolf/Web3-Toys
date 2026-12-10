@@ -1,3 +1,4 @@
+import { asset } from '../asset.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BadgeCheck, ChevronDown, Megaphone, FlaskConical, Crown, Award } from 'lucide-react';
@@ -87,8 +88,8 @@ export function PathsRow() {
 
 export function JoinTiles() {
   const tiles = [
-    ['/sponsor', 'Sponsor a toy', 'Put your project next to a toy that fits it. Always labelled Sponsored.', Megaphone, 'bg-paper', 'bear_megaphone', '/covers/sponsor.webp'],
-    ['/testers', 'Become a tester', 'Try new toys and products before launch and tell us what broke.', FlaskConical, 'bg-paper', 'bear_toy', '/covers/testers.webp'],
+    ['/sponsor', 'Sponsor a toy', 'Put your project next to a toy that fits it. Always labelled Sponsored.', Megaphone, 'bg-paper', 'bear_megaphone', asset('covers/sponsor.webp')],
+    ['/testers', 'Become a tester', 'Try new toys and products before launch and tell us what broke.', FlaskConical, 'bg-paper', 'bear_toy', asset('covers/testers.webp')],
     ['/ambassadors', 'Founding Ambassador', 'Help us grow the shop. 37 of 100 spots left.', Crown, 'bg-paper', 'bull_trophy'],
   ];
   return (
@@ -149,7 +150,7 @@ export function Footer() {
     <footer className="mt-10 border-t-3 border-ink bg-ink text-cream">
       <div className="mx-auto grid max-w-page gap-6 px-4 py-8 sm:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
-          <div className="flex items-center gap-2"><img src="/logo.png" alt="" className="h-9 w-9" /><span className="font-display text-xl tracking-wide">web3<span className="text-coral">.</span>toys</span></div>
+          <div className="flex items-center gap-2"><img src={asset('logo.png')} alt="" className="h-9 w-9" /><span className="font-display text-xl tracking-wide">web3<span className="text-coral">.</span>toys</span></div>
           <p className="mt-2 max-w-xs text-sm text-cream/80">A toy shop and arcade for learning web3. Nothing here is financial advice. Coins and XP have no cash value.</p>
         </div>
         {cols.map(([t, links]) => (

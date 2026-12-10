@@ -1,3 +1,4 @@
+import { asset } from '../asset.js';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Flame, Menu, Rocket, Store } from 'lucide-react';
@@ -42,7 +43,7 @@ export default function TopBar() {
     <header className="sticky top-0 z-40 border-b-3 border-ink bg-paper">
       <div className="mx-auto flex h-14 max-w-page items-center gap-2 px-4 sm:gap-3">
         <Link to="/" className="flex shrink-0 items-center gap-1.5" aria-label="web3.toys home">
-          <img src="/logo.png" alt="" className="h-9 w-9" />
+          <img src={asset('logo.png')} alt="" className="h-9 w-9" />
           <span className="font-display text-xl tracking-wide max-[360px]:hidden">web3<span className="text-coral">.</span>toys</span>
         </Link>
         <form onSubmit={go} className="relative ml-1 hidden flex-1 md:block lg:max-w-md" role="search">
