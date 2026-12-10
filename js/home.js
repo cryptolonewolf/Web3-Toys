@@ -137,7 +137,7 @@
       '<h1 class="hh-title" id="hh-title">' + colourful(t.title) + '</h1>' +
       '<p class="hh-line">' + esc(t.line) + '</p>' +
       '<a class="btn btn--ink hh-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + '</a></div>' +
-      (t.paths ? '<nav class="hh-paths" aria-label="Ways in">' + fan + '</nav>' + DECO : '<div class="hh-fan" aria-hidden="true">' + fan + '</div>') + '</section>';
+      (t.paths ? '<nav class="hh-paths" aria-label="Ways in">' + fan + '</nav>' + DECO + DRIFT : '<div class="hh-fan" aria-hidden="true">' + fan + '</div>') + '</section>';
   }
 
   // The headline, one brand colour per word, outlined in ink.
@@ -173,6 +173,28 @@
     '<svg class="hh-d hh-d--spark" viewBox="0 0 40 40"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#ffd93d" stroke="#1f1b2e" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
     '<svg class="hh-d hh-d--spark2" viewBox="0 0 40 40"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#ff6b6b" stroke="#1f1b2e" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
     '</span>';
+
+  // The home hero's moving background: game and web3 pieces (blocks,
+  // coins, dice, tetrominoes, sparkles) drifting down slowly over a faint
+  // grid, like falling petals. Drawing only; still when motion is reduced.
+  var PIECE = {
+    cube: function (c) { return '<svg viewBox="0 0 40 44"><path d="M20 2l18 10v20L20 42 2 32V12z" fill="' + c + '" ' + S + '/><path d="M2 12l18 10 18-10M20 22v20" ' + S + '/></svg>'; },
+    coin: function () { return '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#ffd93d" ' + S + '/><text x="20" y="27" text-anchor="middle" font-family="Luckiest Guy, sans-serif" font-size="18" fill="#1f1b2e">3</text></svg>'; },
+    dice: function (c) { return '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="8" fill="' + c + '" ' + S + '/><circle cx="13" cy="13" r="3" fill="#1f1b2e"/><circle cx="20" cy="20" r="3" fill="#1f1b2e"/><circle cx="27" cy="27" r="3" fill="#1f1b2e"/></svg>'; },
+    tee: function (c) { return '<svg viewBox="0 0 48 34"><path d="M2 2h44v15H31v15H17V17H2z" fill="' + c + '" ' + S + '/></svg>'; },
+    plus: function (c) { return '<svg viewBox="0 0 40 40"><path d="M14 2h12v12h12v12H26v12H14V26H2V14h12z" fill="' + c + '" ' + S + '/></svg>'; },
+    spark: function (c) { return '<svg viewBox="0 0 40 40"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="' + c + '" stroke="#1f1b2e" stroke-width="2.5" stroke-linejoin="round"/></svg>'; }
+  };
+  // [shape, colour, left %, size px, seconds to fall, delay s]
+  var DRIFT = '<span class="hh-bg" aria-hidden="true">' + [
+    ['cube', '#ffd93d', 4, 22, 17, -3], ['coin', '', 13, 20, 21, -12], ['tee', '#a98bff', 22, 24, 19, -7],
+    ['spark', '#ff6b6b', 31, 14, 15, -1], ['dice', '#fff', 40, 20, 23, -15], ['plus', '#6bcb77', 49, 18, 18, -9],
+    ['cube', '#4d9de0', 57, 24, 20, -5], ['coin', '', 65, 22, 16, -11], ['spark', '#ffd93d', 72, 16, 14, -6],
+    ['tee', '#ff6b6b', 79, 22, 22, -2], ['cube', '#6bcb77', 86, 20, 18, -13], ['plus', '#4d9de0', 93, 18, 21, -8],
+    ['dice', '#ffd93d', 97, 18, 24, -18], ['spark', '#a98bff', 8, 14, 16, -10]
+  ].map(function (p, i) {
+    return '<span class="hh-bit" style="--x:' + p[2] + '%;--s:' + p[3] + 'px;--t:' + p[4] + 's;--d:' + p[5] + 's;--y:' + ((i * 37) % 90) + '%"><i>' + PIECE[p[0]](p[1]) + '</i></span>';
+  }).join('') + '</span>';
 
   // One real moment from inside a toy, drawn as a small card for the hero
   // fan: a quiz question, a token split to judge, or a message to judge.

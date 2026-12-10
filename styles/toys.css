@@ -8736,3 +8736,19 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
   .home .hh-path-text small { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .home .hh-path .ac-go { display: grid; right: 8px; margin-top: 0; translate: 0 -50%; scale: .8; }
 }
+
+/* Home hero's moving background: a faint grid and game/web3 pieces
+   drifting down like petals, behind the words and tiles. */
+.hh-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background-image: linear-gradient(rgba(31, 27, 46, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 27, 46, .05) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: -1px -1px; }
+.hh-bit { position: absolute; top: 0; left: var(--x); width: var(--s); height: 100%; opacity: .42; animation: hh-fall var(--t) linear var(--d) infinite; }
+.hh-bit i { display: block; width: var(--s); animation: hh-sway calc(var(--t) / 3) ease-in-out var(--d) infinite alternate; }
+.hh-bit svg { display: block; width: 100%; height: auto; }
+@keyframes hh-fall { from { transform: translateY(calc(-1 * var(--s) - 10px)); } to { transform: translateY(calc(100% + 10px)); } }
+@keyframes hh-sway { from { transform: translateX(-14px) rotate(-25deg); } to { transform: translateX(14px) rotate(25deg); } }
+.home .home-hero:has(.hh-paths) .hh-copy, .home .home-hero:has(.hh-paths) .hh-paths { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hh-bit, .hh-bit i { animation: none; }
+  .hh-bit { transform: translateY(var(--y)); }
+}
