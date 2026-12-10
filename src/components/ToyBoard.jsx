@@ -21,13 +21,17 @@ function ToyTile({ toy, onOpen }) {
   return (
     <button onClick={() => onOpen(toy)} className={`toy-tile toy-box relative flex h-full flex-col text-left ${soon ? 'opacity-70' : ''}`} aria-label={`${toy.name}${soon ? ', coming soon' : `, ${toy.minutes} minutes`}. Open`}>
       <CornerStickers flags={toy.flags} />
-      <div className="relative flex flex-1 items-center justify-center rounded-t-[15px] border-b-3 border-ink bg-cream">
-        <ToyArt name={toy.art} className={`toy-art h-[48px] w-[48px] sm:h-[60px] sm:w-[60px] ${soon ? 'grayscale' : ''}`} />
-        {!soon && <span className="absolute bottom-1.5 right-1.5"><PlayBall /></span>}
+      <div className="relative flex aspect-[27/10] items-center justify-center overflow-hidden rounded-t-[15px] border-b-3 border-ink bg-cream">
+        {toy.cover
+          ? <img src={toy.cover} alt="" loading="lazy" className={`toy-art h-full w-full object-cover ${soon ? 'grayscale' : ''}`} />
+          : <ToyArt name={toy.art} className={`toy-art h-[70%] w-[70%] ${soon ? 'grayscale' : ''}`} />}
       </div>
-      <div className="px-2 pb-1.5 pt-1 sm:pb-2 sm:pt-1.5">
-        <p className="truncate text-[13px] font-semibold leading-tight sm:text-[14px]">{toy.name}</p>
-        <p className="mt-0.5 truncate text-[11px] font-medium text-ink/60">{soon ? 'Coming soon' : `${toy.minutes} min · ${shelfTitle[toy.shelf]}`}</p>
+      <div className="flex items-center gap-1.5 px-2 pb-1.5 pt-1 sm:pb-2 sm:pt-1.5">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[13px] font-semibold leading-tight sm:text-[14px]">{toy.name}</p>
+          <p className="mt-0.5 truncate text-[11px] font-medium text-ink/60">{soon ? 'Coming soon' : `${toy.minutes} min · ${shelfTitle[toy.shelf]}`}</p>
+        </div>
+        {!soon && <PlayBall />}
       </div>
     </button>
   );
@@ -35,7 +39,7 @@ function ToyTile({ toy, onOpen }) {
 
 function LaunchTile() {
   return (
-    <Link to="/launch" className="toy-tile flex h-full flex-col items-center justify-center gap-1 rounded-toy border-3 border-dashed border-ink/60 p-2 text-center">
+    <Link to="/launch" className="toy-tile flex min-h-[110px] flex-col items-center justify-center gap-1 rounded-toy border-3 border-dashed border-ink/60 p-2 text-center">
       <span className="grid h-10 w-10 place-items-center rounded-full border-3 border-ink bg-paper"><Plus size={20} strokeWidth={3} /></span>
       <span className="text-[14px] font-semibold leading-tight">Launch your toy</span>
       <span className="text-[11px] text-ink/60">Your idea, on this shelf</span>
@@ -50,8 +54,8 @@ export function ToyDrawer({ toy, onClose }) {
     <Modal open={!!toy} onClose={onClose} title={toy?.name || 'Toy'} side="right">
       {toy && (
         <div>
-          <div className="relative flex h-52 items-center justify-center border-b-3 border-ink bg-paper">
-            <ToyArt name={toy.art} className="h-36 w-36" />
+          <div className="relative flex aspect-[27/10] items-center justify-center overflow-hidden border-b-3 border-ink bg-paper">
+            {toy.cover ? <img src={toy.cover} alt="" className="h-full w-full object-cover" /> : <ToyArt name={toy.art} className="h-[70%] w-[70%]" />}
             <span className="chip absolute bottom-3 left-4 text-xs">{shelfTitle[toy.shelf]}</span>
           </div>
           <div className="p-5">
@@ -109,7 +113,7 @@ function Chapter({ ch, onOpen }) {
           </div>
         )}
       </div>
-      <div className="grid auto-rows-[112px] grid-cols-2 gap-2 sm:auto-rows-[140px] sm:grid-cols-3 sm:gap-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
         {list.map((t) => <ToyTile key={t.slug} toy={t} onOpen={onOpen} />)}
         {ch.id === 'build' && !shelf && <LaunchTile />}
       </div>

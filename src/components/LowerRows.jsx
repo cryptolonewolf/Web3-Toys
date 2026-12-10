@@ -87,19 +87,22 @@ export function PathsRow() {
 
 export function JoinTiles() {
   const tiles = [
-    ['/sponsor', 'Sponsor a toy', 'Put your project next to a toy that fits it. Always labelled Sponsored.', Megaphone, 'bg-paper', 'bear_megaphone'],
-    ['/testers', 'Become a tester', 'Try new toys and products before launch and tell us what broke.', FlaskConical, 'bg-paper', 'bear_toy'],
+    ['/sponsor', 'Sponsor a toy', 'Put your project next to a toy that fits it. Always labelled Sponsored.', Megaphone, 'bg-paper', 'bear_megaphone', '/covers/sponsor.webp'],
+    ['/testers', 'Become a tester', 'Try new toys and products before launch and tell us what broke.', FlaskConical, 'bg-paper', 'bear_toy', '/covers/testers.webp'],
     ['/ambassadors', 'Founding Ambassador', 'Help us grow the shop. 37 of 100 spots left.', Crown, 'bg-paper', 'bull_trophy'],
   ];
   return (
     <Row title="Join the shop">
       <div className="grid gap-3 sm:grid-cols-3">
-        {tiles.map(([to, t, d, Ic, c, m]) => (
-          <Link key={to} to={to} className={`toy-tile toy-box relative min-h-[118px] overflow-hidden p-3 pr-24 ${c}`}>
+        {tiles.map(([to, t, d, Ic, c, m, cover]) => (
+          <Link key={to} to={to} className={`toy-tile toy-box relative min-h-[118px] overflow-hidden ${c}`}>
+            {cover && <img src={cover} alt="" loading="lazy" className="aspect-[27/10] w-full border-b-3 border-ink object-cover" />}
+            <div className={cover ? 'p-3' : 'p-3 pr-24'}>
             <span className="grid h-9 w-9 place-items-center rounded-full border-3 border-ink bg-paper"><Ic size={18} strokeWidth={2.5} /></span>
             <p className="mt-1.5 font-display text-xl leading-none tracking-wide">{t}</p>
             <p className="mt-1 text-sm font-medium">{d}</p>
-            <Mascot name={m} alt="" className="absolute -bottom-2 -right-1 h-[100px] w-[86px]" />
+            </div>
+            {!cover && <Mascot name={m} alt="" className="absolute -bottom-2 -right-1 h-[100px] w-[86px]" />}
           </Link>
         ))}
       </div>

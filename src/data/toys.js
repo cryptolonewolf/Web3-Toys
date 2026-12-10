@@ -46,3 +46,7 @@ export const toys = [
 ];
 
 export const fmtPlays = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K` : `${n}`);
+
+// Cover pictures from the live site (public/covers/<slug>.webp). Toys not listed show their drawn icon.
+const withCover = ['genesis-block', 'not-your-keys', 'dont-get-rekt', 'web3-hacks', 'stack-sats', 'web3-roles', 'hall-of-fame', 'spot-the-scam', 'dead-projects', 'invest-100', 'simulator', 'token-split', 'project-quests', 'tokenomics', 'mcap-fdv', 'launch-budget', 'pitch-deck', 'cap-table', 'agreements', 'meme-kit', 'kol-scorecard', 'airdrop-planner', 'links-checker', 'gas-converter', 'launch-checklist'];
+toys.forEach((x) => { if (withCover.includes(x.slug)) x.cover = `/covers/${x.slug}.webp`; });
