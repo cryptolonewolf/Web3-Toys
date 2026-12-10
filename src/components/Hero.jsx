@@ -8,10 +8,10 @@ import ToyArt from './ToyArt.jsx';
 // Slim hero: the title, the mascots and the daily quest, side by side on desktop.
 export function Hero() {
   return (
-    <section className="toy-box dots relative flex min-h-[66px] items-center overflow-hidden bg-sky/90 px-3 py-2 sm:px-4 sm:min-h-[132px] sm:px-6">
+    <section className="toy-box relative flex min-h-[66px] items-center overflow-hidden bg-paper px-3 py-2 sm:px-4 sm:min-h-[132px] sm:px-6">
       <div className="relative z-10 max-w-[64%] sm:max-w-[58%]">
         <h1 className="font-display text-[25px] leading-[0.95] whitespace-nowrap tracking-wide sm:text-5xl">
-          Pick a toy. <span className="text-yellow [-webkit-text-stroke:2px_#1f1b2e] [paint-order:stroke_fill] sm:[-webkit-text-stroke:3px_#1f1b2e]">Play!</span>
+          Pick a toy. <span className="text-coral">Play!</span>
         </h1>
         <p className="mt-1 text-[12px] font-medium leading-tight sm:text-base"><span className="sm:hidden">5 minute toys. Quiz, certificate, no wallet.</span><span className="hidden sm:inline">Five minute web3 toys. A quiz, a certificate, and no wallet needed.</span></p>
       </div>

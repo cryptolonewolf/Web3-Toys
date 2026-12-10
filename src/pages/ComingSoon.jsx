@@ -6,7 +6,7 @@ export default function ComingSoon({ title }) {
   const { pathname } = useLocation();
   return (
     <main className="mx-auto max-w-page px-4 py-10">
-      <div className="toy-box dots mx-auto flex max-w-2xl flex-col items-center gap-3 bg-yellow p-6 text-center sm:flex-row sm:text-left">
+      <div className="toy-box mx-auto flex max-w-2xl flex-col items-center gap-3 p-6 text-center sm:flex-row sm:text-left">
         <Mascot name="duo_sleep" alt="Bully and Barry taking a nap" color="#b9a2ff" className="h-36 w-36 shrink-0" />
         <div>
           <p className="chip">{pathname}</p>

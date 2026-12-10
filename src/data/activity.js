@@ -6,7 +6,7 @@ export const activity = [
   { who: 'Ada', what: 'scored 10 out of 10 on', toy: 'Genesis Block', icon: 'star', ago: '4 min' },
   { who: 'Kofi', what: 'finished the path', toy: 'Stay Safe Online', icon: 'badge', ago: '6 min' },
   { who: 'Lena', what: 'claimed the page', toy: 'web3.toys/lena', icon: 'shop', ago: '8 min' },
-  { who: 'Barry', what: 'safety-checked', toy: 'Cap Table Blocks', icon: 'shield', ago: '11 min' },
+  { who: 'Barry', what: 'safety-checked', toy: 'Cap Table and Dilution', icon: 'shield', ago: '11 min' },
   { who: 'Ravi', what: 'opened the daily treasure chest', icon: 'chest', ago: '12 min' },
 ];
 

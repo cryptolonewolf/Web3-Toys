@@ -11,7 +11,8 @@ export const PlaysChip = ({ n }) => <span className="chip"><Play size={10} strok
 
 const corner = {
   new: ['New', 'bg-coral -rotate-6'],
-  hot: ['Hot', 'bg-orange rotate-6'],
+  hot: ['Hot', 'bg-yellow rotate-6'],
+  soon: ['Soon', 'bg-paper rotate-3'],
   sponsored: ['Sponsored', 'bg-paper -rotate-3'],
 };
 export function CornerStickers({ flags }) {

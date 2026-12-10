@@ -1,46 +1,48 @@
-// PLACEHOLDER toys. Every number here is made up for the design.
-// art: which cartoon picture to draw (see src/components/ToyArt.jsx).
-// flags: new, hot, sponsored. creator: a creator id from creators.js.
+// PLACEHOLDER numbers (ratings, plays). Toy names and categories follow the live web3.toys home page.
+// chapter: learn, play or build. shelf: the smaller group inside it (see chapters below).
+// art: which picture to draw (src/components/ToyArt.jsx). flags: new, hot, sponsored, soon.
+export const chapters = [
+  { id: 'learn', title: 'Learn', line: 'New to crypto? Start here. Five minutes each.', color: 'mint', icon: 'block',
+    shelves: [{ id: 'beginners', title: 'For Beginners' }, { id: 'careers', title: 'Careers' }, { id: 'pros', title: 'For Pros' }] },
+  { id: 'play', title: 'Play', line: 'Play first, learn by accident.', color: 'yellow', icon: 'gift',
+    shelves: [{ id: 'games', title: 'Games' }] },
+  { id: 'build', title: 'Build', line: 'Free, private tools and short courses for builders.', color: 'sky', icon: 'robot',
+    shelves: [{ id: 'tools', title: 'Tools' }, { id: 'academy', title: 'Project Quests' }] },
+];
+
+const t = (slug, name, chapter, shelf, minutes, art, blurb, extra = {}) =>
+  ({ slug, name, chapter, shelf, minutes, art, blurb, rating: 4.6, plays: 5000, creator: 'buildwithaki', flags: [], ...extra });
+
 export const toys = [
-  { slug: 'genesis-block', name: 'Genesis Block', topic: 'basics', minutes: 5, rating: 4.9, plays: 18400, creator: 'buildwithaki', art: 'block', flags: ['hot'], blurb: 'Stack your very first block and watch a chain come to life.' },
-  { slug: 'not-your-keys', name: 'Not Your Keys', topic: 'safety', minutes: 4, rating: 4.8, plays: 15100, creator: 'buildwithaki', art: 'key', flags: [], blurb: 'Guard a toy vault and learn why the key matters more than the box.' },
-  { slug: 'spot-the-scam', name: 'Spot the Scam', topic: 'safety', minutes: 3, rating: 4.9, plays: 22800, creator: 'safetysquad', art: 'mask', flags: ['hot'], blurb: 'Ten messages, some sneaky. Tap the fakes before they tap you.' },
-  { slug: 'mcap-fdv', name: 'Market Cap & FDV', topic: 'tokenomics', minutes: 5, rating: 4.8, plays: 15200, creator: 'buildwithaki', art: 'balloon', flags: [], blurb: 'Blow up two balloons and see why two numbers tell very different stories.' },
-  { slug: 'token-cake', name: 'Slice the Token Cake', topic: 'tokenomics', minutes: 4, rating: 4.7, plays: 9300, creator: 'hexhouse', art: 'top', flags: ['new'], blurb: 'Cut the supply cake between team, players and the treasury.' },
-  { slug: 'meme-kit', name: 'Meme Coin Launch Kit', topic: 'marketing', minutes: 5, rating: 4.5, plays: 21000, creator: 'pixelpals', art: 'megaphone', flags: ['new'], blurb: 'Name it, mascot it, and learn what makes a meme stick.' },
-  { slug: 'launch-pad', name: 'Launch Pad Countdown', topic: 'launch', minutes: 5, rating: 4.6, plays: 11700, creator: 'moonmakers', art: 'rocket', flags: [], blurb: 'Tick every box on the pad before you press the big red button.' },
-  { slug: 'links-checker', name: 'Official Links Checker', topic: 'safety', minutes: 3, rating: 4.9, plays: 12800, creator: 'safetysquad', art: 'chain', flags: [], blurb: 'Spot the fake from the real in a lineup of very convincing links.' },
-  { slug: 'gas-station', name: 'Gas Station Race', topic: 'tools', minutes: 3, rating: 4.4, plays: 7600, creator: 'toolshed', art: 'car', flags: [], blurb: 'Race the car and see what each lap costs in gas.' },
-  { slug: 'dead-fish', name: 'Fish the Dead Projects', topic: 'basics', minutes: 4, rating: 4.7, plays: 13900, creator: 'pixelpals', art: 'fish', flags: [], blurb: 'Cast your line and learn the signs of a project gone quiet.' },
-  { slug: 'piggy-hundred', name: 'What If $100?', topic: 'basics', minutes: 3, rating: 4.6, plays: 16500, creator: 'minimarket', art: 'piggy', flags: [], blurb: 'Drop $100 in the piggy bank and travel back in time.' },
-  { slug: 'airdrop-drop', name: 'Airdrop Catcher', topic: 'marketing', minutes: 4, rating: 4.3, plays: 6200, creator: 'questforge', art: 'parachute', flags: ['sponsored'], blurb: 'Catch the fair drops, dodge the farm bots.' },
-  { slug: 'cap-table-blocks', name: 'Cap Table Blocks', topic: 'launch', minutes: 5, rating: 4.5, plays: 5400, creator: 'moonmakers', art: 'blocks', flags: ['new'], blurb: 'Stack who owns what, round after round.' },
-  { slug: 'pitch-deck-dice', name: 'Pitch Deck Surprise', topic: 'launch', minutes: 4, rating: 4.4, plays: 4900, creator: 'hexhouse', art: 'gift', flags: [], blurb: 'Pop open a slide, nail the slide. Ten slides, one story.' },
-  { slug: 'kol-robot', name: 'KOL Scorecard Bot', topic: 'marketing', minutes: 3, rating: 4.2, plays: 3800, creator: 'toolshed', art: 'robot', flags: [], blurb: 'Feed the robot a profile and see if the reach is real.' },
-  { slug: 'hall-of-fame', name: 'Hall of Famers', topic: 'basics', minutes: 5, rating: 4.8, plays: 10100, creator: 'buildwithaki', art: 'trophy', flags: [], blurb: 'Meet the people who shaped web3, one trophy at a time.' },
-  { slug: 'seed-safe', name: 'Seed Phrase Safe', topic: 'safety', minutes: 3, rating: 4.9, plays: 8800, creator: 'safetysquad', art: 'shield', flags: ['sponsored'], blurb: 'Where do twelve words live? Never in a chat box.' },
-  { slug: 'budget-jar', name: 'Launch Budget Treasure', topic: 'tools', minutes: 5, rating: 4.3, plays: 4100, creator: 'toolshed', art: 'treasure', flags: [], blurb: 'Open the chest and see where launch money really goes.' },
+  t('genesis-block', 'Genesis Block', 'learn', 'beginners', 5, 'block', "Crypto's whole story in five minutes.", { rating: 4.9, plays: 18400, flags: ['hot'] }),
+  t('not-your-keys', 'Not Your Keys', 'learn', 'beginners', 6, 'key', 'Wallets, tokens and swaps, made simple.', { rating: 4.8, plays: 15100 }),
+  t('dont-get-rekt', "Don't Get Rekt", 'learn', 'beginners', 5, 'shield', 'Simple habits that keep your money safe.', { rating: 4.8, plays: 14300 }),
+  t('web3-hacks', 'Famous Web3 Hacks', 'learn', 'beginners', 5, 'treasure', 'What went wrong in big hacks, and the lesson from each.', { rating: 4.7, plays: 9900 }),
+  t('stack-sats', 'Stack Sats', 'learn', 'careers', 5, 'piggy', 'Small, honest ways to start in crypto.', { rating: 4.6, plays: 8700 }),
+  t('first-job', 'Land Your First Web3 Job', 'learn', 'careers', 5, 'rocket', 'Find, apply and stand out.', { flags: ['soon'] }),
+  t('web3-roles', 'Roles in Web3, Explained', 'learn', 'careers', 5, 'robot', 'Every role in a web3 team.', { flags: ['soon'] }),
+  t('hall-of-fame', 'Web3 Hall of Famers', 'learn', 'careers', 5, 'trophy', 'Meet the people who shaped web3.', { rating: 4.8, plays: 10100 }),
+  t('raise-round', 'Raise Your First Round', 'learn', 'pros', 5, 'piggy', 'How a first raise really works.', { flags: ['soon'] }),
+  t('tokenomics-basics', 'Tokenomics Basics', 'learn', 'pros', 5, 'top', 'Supply, unlocks and who holds what.', { flags: ['soon'] }),
+  t('ways-to-moon', 'Ways to the Moon', 'learn', 'pros', 5, 'rocket', 'The paths projects take to launch.', { flags: ['soon'] }),
+  t('spot-the-scam', 'Spot the Scam', 'play', 'games', 3, 'mask', 'Ten messages, some sneaky. Tap the fakes.', { rating: 4.9, plays: 22800, creator: 'safetysquad', flags: ['hot'] }),
+  t('dead-projects', 'Fish the Dead Projects', 'play', 'games', 4, 'fish', 'Learn the signs of a project gone quiet.', { rating: 4.7, plays: 13900, creator: 'pixelpals' }),
+  t('invest-100', 'What If You Invested $100', 'play', 'games', 3, 'piggy', 'Drop $100 in and travel back in time.', { rating: 4.6, plays: 16500 }),
+  t('simulator', 'Launch a Token Simulator', 'play', 'games', 5, 'rocket', 'Launch a pretend token and see what happens.', { rating: 4.6, plays: 11700, flags: ['new'] }),
+  t('token-split', 'Read the Token Split', 'play', 'games', 4, 'top', 'Spin the top and see who holds the supply.', { rating: 4.7, plays: 9300 }),
+  t('tokenomics', 'Tokenomics Generator', 'build', 'tools', 5, 'top', 'Plan a token split you can explain.', { creator: 'toolshed' }),
+  t('mcap-fdv', 'Market Cap and FDV', 'build', 'tools', 3, 'balloon', 'Why two numbers tell different stories.', { rating: 4.8, plays: 15200 }),
+  t('launch-budget', 'Launch Budget Planner', 'build', 'tools', 5, 'treasure', 'See where launch money really goes.', { creator: 'toolshed' }),
+  t('pitch-deck', 'Pitch Deck Builder', 'build', 'tools', 5, 'gift', 'Ten slides, one clear story.', { creator: 'hexhouse' }),
+  t('cap-table', 'Cap Table and Dilution', 'build', 'tools', 5, 'blocks', 'Who owns what, round after round.', { creator: 'moonmakers' }),
+  t('agreements', 'SAFT and Agreement Templates', 'build', 'tools', 5, 'key', 'Plain templates to start from.'),
+  t('meme-kit', 'Meme Coin Launch Kit', 'build', 'tools', 5, 'megaphone', 'Name it, mascot it, make it stick.', { rating: 4.5, plays: 21000, creator: 'pixelpals', flags: ['new'] }),
+  t('kol-scorecard', 'KOL Vetting Scorecard', 'build', 'tools', 3, 'robot', 'Check if the reach is real.', { creator: 'toolshed' }),
+  t('airdrop-planner', 'Airdrop Campaign Planner', 'build', 'tools', 5, 'parachute', 'Plan a fair drop, dodge the bots.', { creator: 'questforge' }),
+  t('links-checker', 'Official Links Checker', 'build', 'tools', 3, 'chain', 'Spot the fake link in a lineup.', { rating: 4.9, plays: 12800, creator: 'safetysquad' }),
+  t('gas-converter', 'Gas and Unit Converter', 'build', 'tools', 3, 'car', 'Turn gwei into real-world money.', { creator: 'toolshed' }),
+  t('launch-checklist', 'Launch Readiness Checklist', 'build', 'tools', 5, 'shield', 'Tick every box before launch day.', { creator: 'moonmakers' }),
+  t('project-quests', 'Project Quests', 'build', 'academy', 10, 'trophy', 'Short sponsored courses about web3 projects.', { creator: 'questforge', flags: ['sponsored'] }),
 ];
-
-export const toyOfTheDay = 'spot-the-scam';
-
-export const tabs = [
-  { id: 'trending', label: 'Trending' },
-  { id: 'new', label: 'New' },
-  { id: 'played', label: 'Most played' },
-  { id: 'rated', label: 'Top rated' },
-  { id: 'quick', label: 'Quick 3 minute' },
-  { id: 'sponsored', label: 'Sponsored' },
-];
-
-export function sortToys(list, tab) {
-  const l = [...list];
-  if (tab === 'new') return l.filter((t) => t.flags.includes('new'));
-  if (tab === 'played') return l.sort((a, b) => b.plays - a.plays);
-  if (tab === 'rated') return l.sort((a, b) => b.rating - a.rating);
-  if (tab === 'quick') return l.filter((t) => t.minutes <= 3);
-  if (tab === 'sponsored') return l.filter((t) => t.flags.includes('sponsored'));
-  return l.sort((a, b) => b.plays * b.rating - a.plays * a.rating);
-}
 
 export const fmtPlays = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K` : `${n}`);

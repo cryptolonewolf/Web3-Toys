@@ -7,7 +7,6 @@ import { toys, fmtPlays } from '../data/toys.js';
 import { faqs } from '../data/activity.js';
 import Mascot from './Mascot.jsx';
 import ToyArt from './ToyArt.jsx';
-import { bg } from './Stickers.jsx';
 
 const Row = ({ title, to, link, children, id }) => (
   <section className="mt-8" id={id}>
@@ -21,9 +20,9 @@ const Row = ({ title, to, link, children, id }) => (
 
 export function HowItWorks() {
   const steps = [
-    ['1', 'Pick a toy', 'Five minutes, no wallet, no sign-up to start.', 'bull_wave', 'bg-yellow'],
-    ['2', 'Play and quiz', 'Push the buttons, then answer a few quick questions.', 'bear_megaphone', 'bg-sky'],
-    ['3', 'Get your certificate', 'Share it, collect them, climb the leaderboard.', 'bull_trophy', 'bg-mint'],
+    ['1', 'Pick a toy', 'Five minutes, no wallet, no sign-up to start.', 'bull_wave', 'bg-paper'],
+    ['2', 'Play and quiz', 'Push the buttons, then answer a few quick questions.', 'bear_megaphone', 'bg-paper'],
+    ['3', 'Get your certificate', 'Share it, collect them, climb the leaderboard.', 'bull_trophy', 'bg-paper'],
   ];
   return (
     <Row title="How it works">
@@ -46,10 +45,10 @@ export function ShopFronts() {
       <div className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 pt-1">
         {creators.map((c) => (
           <Link key={c.id} to={`/creators/${c.id}`} className="toy-tile toy-box w-[168px] shrink-0 snap-start overflow-hidden">
-            <div className="h-5 border-b-3 border-ink" style={{ backgroundImage: 'repeating-linear-gradient(90deg,#ff6b6b 0 14px,#fffdf5 14px 28px)' }} />
-            <div className={`flex items-center gap-2 border-b-3 border-ink px-2 py-2 ${bg(c.color)}`}>
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border-3 border-ink bg-paper font-display text-sm">{c.sign}</span>
-              <span className="min-w-0 text-[13px] font-semibold leading-tight">{c.name}{c.verified && <BadgeCheck size={13} strokeWidth={2.5} className="ml-0.5 inline fill-sky align-[-2px]" />}</span>
+            <div className="h-5 border-b-3 border-ink" style={{ backgroundImage: 'repeating-linear-gradient(90deg,#1f1b2e 0 2px,#fff8e1 2px 14px)' }} />
+            <div className="flex items-center gap-2 border-b-3 border-ink px-2 py-2">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border-3 border-ink bg-cream font-display text-sm">{c.sign}</span>
+              <span className="min-w-0 text-[13px] font-semibold leading-tight">{c.name}{c.verified && <BadgeCheck size={13} strokeWidth={2.5} className="ml-0.5 inline align-[-2px]" />}</span>
             </div>
             <div className="px-2 py-1.5">
               <p className="truncate text-xs">{c.tagline}</p>
@@ -68,13 +67,13 @@ export function PathsRow() {
     <Row title="Learning paths" to="/paths" link="All paths">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {paths.map((p) => (
-          <Link key={p.id} to={`/paths/${p.id}`} className={`toy-tile toy-box p-3 ${bg(p.color)}`}>
+          <Link key={p.id} to={`/paths/${p.id}`} className="toy-tile toy-box p-3">
             <p className="font-display text-lg leading-none tracking-wide">{p.name}</p>
             <div className="mt-2 flex items-center">
               {p.toys.map((s, i) => (
                 <span key={s} className="flex items-center">
                   {i > 0 && <span className="h-[3px] w-2 bg-ink" />}
-                  <span className="grid h-10 w-10 place-items-center rounded-lg border-3 border-ink bg-paper"><ToyArt name={bySlug[s].art} className="h-7 w-7" /></span>
+                  <span className="grid h-10 w-10 place-items-center rounded-lg border-3 border-ink bg-cream"><ToyArt name={bySlug[s].art} className="h-7 w-7" /></span>
                 </span>
               ))}
             </div>
@@ -88,9 +87,9 @@ export function PathsRow() {
 
 export function JoinTiles() {
   const tiles = [
-    ['/sponsor', 'Sponsor a toy', 'Put your project next to a toy that fits it. Always labelled Sponsored.', Megaphone, 'bg-orange', 'bear_megaphone'],
-    ['/testers', 'Become a tester', 'Try new toys and products before launch and tell us what broke.', FlaskConical, 'bg-lilac', 'bear_toy'],
-    ['/ambassadors', 'Founding Ambassador', 'Help us grow the shop. 37 of 100 spots left.', Crown, 'bg-yellow', 'bull_trophy'],
+    ['/sponsor', 'Sponsor a toy', 'Put your project next to a toy that fits it. Always labelled Sponsored.', Megaphone, 'bg-paper', 'bear_megaphone'],
+    ['/testers', 'Become a tester', 'Try new toys and products before launch and tell us what broke.', FlaskConical, 'bg-paper', 'bear_toy'],
+    ['/ambassadors', 'Founding Ambassador', 'Help us grow the shop. 37 of 100 spots left.', Crown, 'bg-paper', 'bull_trophy'],
   ];
   return (
     <Row title="Join the shop">
@@ -110,7 +109,7 @@ export function JoinTiles() {
 
 export function ProStrip() {
   return (
-    <section className="toy-box dots mt-8 flex flex-col items-start gap-3 bg-lilac px-4 py-3 sm:flex-row sm:items-center">
+    <section className="toy-box mt-8 flex flex-col items-start gap-3 px-4 py-3 sm:flex-row sm:items-center">
       <span className="rounded-md border-2 border-ink bg-yellow px-2 py-0.5 font-display text-sm tracking-wide shadow-small">PRO</span>
       <p className="flex-1 font-semibold">Play every new toy first, keep unlimited certificates, and get a gold shelf. <span className="font-normal">$4.99 a month.</span></p>
       <Link to="/pricing" className="btn-yellow">See Pro</Link>
