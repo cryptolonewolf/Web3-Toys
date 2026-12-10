@@ -137,7 +137,7 @@
       '<h1 class="hh-title" id="hh-title">' + colourful(t.title) + '</h1>' +
       '<p class="hh-line">' + esc(t.line) + '</p>' +
       '<a class="btn btn--ink hh-cta" href="' + esc(t.ctaHref) + '">' + esc(t.cta) + '</a></div>' +
-      (t.paths ? '<nav class="hh-paths" aria-label="Ways in">' + fan + '</nav>' + DECO + DRIFT : '<div class="hh-fan" aria-hidden="true">' + fan + '</div>') + '</section>';
+      (t.paths ? '<nav class="hh-paths" aria-label="Ways in">' + fan + '</nav>' + DECO : '<div class="hh-fan" aria-hidden="true">' + fan + '</div>') + '</section>';
   }
 
   // The headline, one brand colour per word, outlined in ink.
@@ -176,7 +176,7 @@
 
   // The home hero's moving background: game and web3 pieces (blocks,
   // coins, dice, tetrominoes, sparkles) drifting down slowly over a faint
-  // grid, like falling petals. Drawing only; still when motion is reduced.
+  // grid, like falling petals, behind the whole home page. Drawing only; still when motion is reduced.
   var PIECE = {
     cube: function (c) { return '<svg viewBox="0 0 40 44"><path d="M20 2l18 10v20L20 42 2 32V12z" fill="' + c + '" ' + S + '/><path d="M2 12l18 10 18-10M20 22v20" ' + S + '/></svg>'; },
     coin: function () { return '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#ffd93d" ' + S + '/><text x="20" y="27" text-anchor="middle" font-family="Luckiest Guy, sans-serif" font-size="18" fill="#1f1b2e">3</text></svg>'; },
@@ -191,7 +191,8 @@
     ['spark', '#ff6b6b', 31, 14, 15, -1], ['dice', '#fff', 40, 20, 23, -15], ['plus', '#6bcb77', 49, 18, 18, -9],
     ['cube', '#4d9de0', 57, 24, 20, -5], ['coin', '', 65, 22, 16, -11], ['spark', '#ffd93d', 72, 16, 14, -6],
     ['tee', '#ff6b6b', 79, 22, 22, -2], ['cube', '#6bcb77', 86, 20, 18, -13], ['plus', '#4d9de0', 93, 18, 21, -8],
-    ['dice', '#ffd93d', 97, 18, 24, -18], ['spark', '#a98bff', 8, 14, 16, -10]
+    ['dice', '#ffd93d', 97, 18, 24, -18], ['spark', '#a98bff', 8, 14, 16, -10],
+    ['coin', '', 36, 18, 26, -20], ['cube', '#ff6b6b', 69, 20, 25, -16], ['tee', '#4d9de0', 45, 20, 27, -22], ['spark', '#6bcb77', 83, 14, 19, -4], ['plus', '#ffd93d', 18, 16, 24, -14], ['coin', '', 91, 18, 22, -19]
   ].map(function (p, i) {
     return '<span class="hh-bit" style="--x:' + p[2] + '%;--s:' + p[3] + 'px;--t:' + p[4] + 's;--d:' + p[5] + 's;--y:' + ((i * 37) % 90) + '%"><i>' + PIECE[p[0]](p[1]) + '</i></span>';
   }).join('') + '</span>';
@@ -224,6 +225,7 @@
       sections(home) +
       outro(home);
     Web3Chapters.fit(app);
+    if (home.intro && home.intro.paths && !document.querySelector('.hh-bg')) document.body.insertAdjacentHTML('afterbegin', DRIFT);
   }
 
   // The last thing before the footer: the same one action as the top.

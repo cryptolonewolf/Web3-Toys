@@ -8737,9 +8737,11 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
   .home .hh-path .ac-go { display: grid; right: 8px; margin-top: 0; translate: 0 -50%; scale: .8; }
 }
 
-/* Home hero's moving background: a faint grid and game/web3 pieces
-   drifting down like petals, behind the words and tiles. */
-.hh-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+/* Home page's moving background: a faint grid and game/web3 pieces
+   drifting down like petals, fixed behind the whole page. The hero is
+   see-through enough to let them show. */
+.home .home-hero:has(.hh-paths) { background: rgba(255, 255, 255, .72); }
+.hh-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
   background-image: linear-gradient(rgba(31, 27, 46, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 27, 46, .05) 1px, transparent 1px);
   background-size: 48px 48px; background-position: -1px -1px; }
 .hh-bit { position: absolute; top: 0; left: var(--x); width: var(--s); height: 100%; opacity: .42; animation: hh-fall var(--t) linear var(--d) infinite; }
