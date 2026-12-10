@@ -8706,3 +8706,33 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
 .cm-hero--slim .hh-title { font-size: clamp(32px, 7vw, 44px); }
 .cm-hero--slim .hh-line { max-width: none; }
 @media (min-width: 760px) { .cm-hero--slim { grid-template-columns: minmax(0, 1fr); padding: 22px 28px; } }
+
+/* Home hero, compact: about half the height so the Learn shelf shows
+   higher up. Headline and button on one row, the three ways in as a
+   row of small tiles under it. Home page only (body.home). */
+.home .home-hero:has(.hh-paths) { gap: 12px; padding: 16px 16px 16px; }
+.home .home-hero:has(.hh-paths) .hh-copy { gap: 6px; padding-top: 0; }
+.home .home-hero:has(.hh-paths) .hh-title { font-size: clamp(30px, 8.4vw, 40px); }
+.home .home-hero:has(.hh-paths) .hh-line { font-size: 15px; max-width: none; }
+.home .home-hero:has(.hh-paths) .hh-cta { display: none; }
+.home .home-hero:has(.hh-paths) .hh-deco { display: none; }
+.home .hh-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; }
+.home .hh-path { grid-template-columns: 1fr; justify-items: center; gap: 6px; padding: 8px 6px; text-align: center; rotate: none; margin: 0; box-shadow: var(--shadow-sm); }
+.home .hh-path-pic { width: 40px; height: 40px; border-radius: 10px; }
+.home .hh-path-pic svg { width: 30px; height: 30px; }
+.home .hh-path-text b { font-size: 14px; }
+.home .hh-path-text small, .home .hh-path .ac-go { display: none; }
+@media (min-width: 760px) {
+  .home .home-hero:has(.hh-paths) { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 24px 16px; }
+  .home .home-hero:has(.hh-paths) .hh-copy { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 4px; align-items: center; }
+  .home .home-hero:has(.hh-paths) .hh-title { grid-column: 1; font-size: clamp(30px, 3.2vw, 38px); }
+  .home .home-hero:has(.hh-paths) .hh-line { grid-column: 1; font-size: 16px; }
+  .home .home-hero:has(.hh-paths) .hh-cta { display: inline-flex; grid-column: 2; grid-row: 1 / span 2; min-height: 50px; }
+  .home .hh-paths { gap: 14px; }
+  .home .hh-path { grid-template-columns: 44px minmax(0, 1fr); justify-items: start; gap: 12px; padding: 6px 46px 6px 6px; text-align: left; }
+  .home .hh-path:nth-child(n) { rotate: none; margin: 0; }
+  .home .hh-path-pic { width: 42px; height: 42px; }
+  .home .hh-path-text b { font-size: 17px; }
+  .home .hh-path-text small { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .home .hh-path .ac-go { display: grid; right: 8px; margin-top: 0; translate: 0 -50%; scale: .8; }
+}
