@@ -133,9 +133,24 @@
       "year": 2025,
       "date": "2025-02-21",
       "amountUsd": 1500000000,
-      "what": "Attackers tampered with the wallet screen the exchange's signers used, so a transfer that looked routine actually handed over the wallet. It is the biggest crypto theft so far.",
+      "what": "Attackers tampered with the wallet screen the exchange's signers used, so a transfer that looked routine actually handed over the wallet.",
       "lesson": "Check what you are really signing, not just what the screen shows. Hardware wallets help.",
       "sources": [{ "label": "FBI alert", "url": "https://www.ic3.gov/PSA/2025/PSA250226" }],
+      "review": true
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "year": 2026,
+      "date": "2026-10-29",
+      "amountUsd": 6300000000,
+      "what": "Fake recruiters got an engineer to run a coding test that hid malware, then worked their way to the system that moves the exchange's money. It is the biggest crypto theft so far, and most of it left in about 20 minutes.",
+      "lesson": "Never run files from a surprise job offer, least of all on a work computer.",
+      "returned": "About $3 billion was frozen, and Binance says it covered its customers.",
+      "sources": [
+        { "label": "PBS: what to know about the Binance hack", "url": "https://www.pbs.org/newshour/world/what-to-know-about-the-6-3b-hack-on-binance-likely-the-biggest-ever-crypto-theft" },
+        { "label": "Al Jazeera: what we know", "url": "https://www.aljazeera.com/news/2026/10/30/binance-says-6-3bn-stolen-in-biggest-crypto-heist-in-history-what-we-know" }
+      ],
       "review": true
     }
   ]

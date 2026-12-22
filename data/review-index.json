@@ -860,7 +860,14 @@
    "item": "bybit",
    "label": "Bybit",
    "note": "",
-   "hash": "e8376d0f0ff2"
+   "hash": "317171423bd2"
+  },
+  {
+   "file": "data/hacks.json",
+   "item": "binance",
+   "label": "Binance",
+   "note": "",
+   "hash": "7b3c1ba54368"
   },
   {
    "file": "data/hall-of-fame-people.json",

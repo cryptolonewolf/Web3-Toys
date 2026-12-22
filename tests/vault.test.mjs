@@ -24,9 +24,9 @@ describe('Vault Dive scoring', () => {
     assert.equal(V.points(200e6, 100e6, 1.1, 4), V.points(50e6, 100e6, 1.1, 4));
   });
 
-  it('the slider covers $1 million to $3 billion and can land near every hack', () => {
+  it('the slider covers $1 million to $10 billion and can land near every hack', () => {
     assert.equal(V.sliderToAmount(0), 1e6);
-    assert.equal(V.sliderToAmount(V.STEPS), 3e9);
+    assert.equal(V.sliderToAmount(V.STEPS), 1e10);
     for (const h of json('data/hacks.json').hacks) {
       const near = V.sliderToAmount(V.amountToSlider(h.amountUsd));
       assert.equal(V.points(near, h.amountUsd, T.closeRatio, T.farRatio), 100, h.id);
@@ -47,7 +47,7 @@ describe('Vault Dive scoring', () => {
 describe('Vault Dive data', () => {
   const data = json('data/hacks.json');
 
-  it('has about 12 hacks, smallest first, each with a source and marked for review', () => {
+  it('has 10 to 14 hacks, smallest first, each with a source and marked for review', () => {
     assert.ok(data.hacks.length >= 10 && data.hacks.length <= 14);
     data.hacks.forEach((h, i) => {
       assert.ok(h.name && h.year && h.what && h.lesson, h.id);

@@ -5,10 +5,10 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.VaultEngine = factory();
 })(this, function () {
-  // The slider runs 0 to 1000 on a log scale from $1 million to $3 billion,
+  // The slider runs 0 to 1000 on a log scale from $1 million to $10 billion,
   // so small and huge amounts are both easy to pick.
   var MIN = 1e6;
-  var MAX = 3e9;
+  var MAX = 1e10;
   var STEPS = 1000;
 
   function sliderToAmount(pos) {
