@@ -29,6 +29,7 @@
   "/dont-lose-money/",
   "/earn-small/",
   "/getting-started/",
+  "/giveaway-rules/",
   "/hall-of-fame/",
   "/hall-of-fame/adam-back/",
   "/hall-of-fame/anatoly-yakovenko/",
@@ -484,6 +485,10 @@
    "/data/business/pages.json"
   ],
   [
+   "https://www.aljazeera.com/news/2026/10/30/binance-says-6-3bn-stolen-in-biggest-crypto-heist-in-history-what-we-know",
+   "/data/hacks.json"
+  ],
+  [
    "https://www.clanker.world",
    "/data/academy/clanker.json"
   ],
@@ -498,6 +503,10 @@
   [
    "https://www.justice.gov/usao-sdny/pr/two-defendants-charged-non-fungible-token-nft-fraud-and-money-laundering-scheme-0",
    "/data/dead_projects.json"
+  ],
+  [
+   "https://www.pbs.org/newshour/world/what-to-know-about-the-6-3b-hack-on-binance-likely-the-biggest-ever-crypto-theft",
+   "/data/hacks.json"
   ],
   [
    "https://www.sec.gov/news/press-release/2017-219",

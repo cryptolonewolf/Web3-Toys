@@ -1,4 +1,4 @@
-// The Privacy, Terms, Refunds and Contact pages. Each page sets data-doc on
+// The Privacy, Terms, Refunds, Giveaway rules and Contact pages. Each page sets data-doc on
 // <body>; its words come from data/legal/<doc>.json. The Contact page adds
 // the details from config.js (contact).
 
@@ -22,7 +22,7 @@
       d.sections.map(function (s) {
         return '<h2 class="title-md"' + (s.id ? ' id="' + esc(s.id) + '"' : '') + '>' + esc(s.title) + '</h2><ul>' + s.list.map(function (l) { return '<li>' + line(l) + '</li>'; }).join('') + '</ul>';
       }).join('') +
-      '<p class="small-print legal-links"><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../refunds/">Refunds and delivery</a> · <a href="../contact/">Contact</a></p>' +
+      '<p class="small-print legal-links"><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../refunds/">Refunds and delivery</a> · <a href="../giveaway-rules/">Giveaway rules</a> · <a href="../contact/">Contact</a></p>' +
       '</article>';
     if (doc === 'contact') bindForm();
     if (pal) Web3Pals.follow();

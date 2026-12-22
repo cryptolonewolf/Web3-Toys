@@ -6022,6 +6022,11 @@ a.ac-card:hover {
   color: var(--ink);
 }
 
+/* Long web addresses wrap instead of pushing the page wider than a phone. */
+.legal li {
+  overflow-wrap: anywhere;
+}
+
 .legal li + li {
   margin-top: 6px;
 }
@@ -8792,10 +8797,10 @@ a.ac-tile:hover .ac-go { background: var(--yellow); }
 .legal > .legal-pal { position: absolute; top: 12px; right: 14px; margin: 0; }
 .legal > .hh-pals--bull { width: 48px; }
 .legal > .hh-pals--bear { width: 64px; }
-.legal:has(> .legal-pal) > h1, .legal:has(> .legal-pal) > h1 + .small-print, .legal:has(> .legal-pal) > h1 ~ .text:first-of-type { padding-right: 76px; }
+.legal:has(> .legal-pal) > h1, .legal:has(> .legal-pal) > h1 + .small-print, .legal:has(> .legal-pal) > h1 ~ .text { padding-right: 76px; }
 @media (min-width: 760px) {
   .legal > .legal-pal { top: 18px; right: 22px; }
   .legal > .hh-pals--bull { width: 70px; }
   .legal > .hh-pals--bear { width: 92px; }
-  .legal:has(> .legal-pal) > h1, .legal:has(> .legal-pal) > h1 + .small-print, .legal:has(> .legal-pal) > h1 ~ .text:first-of-type { padding-right: 120px; }
+  .legal:has(> .legal-pal) > h1, .legal:has(> .legal-pal) > h1 + .small-print, .legal:has(> .legal-pal) > h1 ~ .text { padding-right: 120px; }
 }

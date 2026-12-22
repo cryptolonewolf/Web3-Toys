@@ -27,6 +27,16 @@ describe('Pro membership', () => {
     }
   });
 
+  it('has the creator code, matching the giveaway rules: 30 days, 100 claims, 30 December to 31 January', () => {
+    const code = read('supabase/028_creator_code.sql');
+    assert.match(code, /\('REPLACE_ME', 30, 100, '2026-12-30 00:00:00\+05:30', '2027-01-31 23:59:59\+05:30'/);
+    const rules = json('data/legal/giveaway-rules.json').sections;
+    const creators = rules.find((s) => s.id === 'creators').list.join(' ');
+    assert.ok(creators.includes('30 days') && creators.includes('100 people') && creators.includes('30 December 2026 to 31 January 2027'));
+    assert.ok(!/[A-Z]{3,}[0-9][A-Z0-9]*/.test(creators), 'the code is sent by email, never shown on the page');
+    assert.ok(rules.find((s) => s.id === 'apps').list[0].includes('not sponsored, endorsed'));
+  });
+
   it('checks Pro on the server and never trusts the browser', () => {
     assert.match(sql, /expires_at > now\(\)/);
     assert.match(sql, /create policy "own memberships read" on public\.memberships for select/);

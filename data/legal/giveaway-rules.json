@@ -1,0 +1,74 @@
+{
+  "_help": "The Giveaway rules page, linked from giveaway posts on Instagram, YouTube and X. Plain-English draft: have a lawyer check it. Change the dates and numbers here before a giveaway opens, never while it is running. The creator code is in supabase/028_creator_code.sql: keep its dates and claim limit the same as here.",
+  "review": true,
+  "title": "Giveaway rules",
+  "updated": "22 December 2026",
+  "intro": "These are the official rules for our giveaways: a free toy for 3 projects, and a free month of Pro for 100 creators. Entering is free. You never have to buy, follow, like, share or tag anyone. By entering you agree to these rules.",
+  "sections": [
+    {
+      "id": "who",
+      "title": "Who runs this and who can enter",
+      "list": [
+        "Build With Aki, Dehradun, Uttarakhand, India, runs these giveaways. Questions: hi@web3.toys.",
+        "You must be 18 or over, and allowed to take part where you live. The giveaways are not open where the law forbids them.",
+        "One entry per person and per project. Entries from extra or fake accounts, bots or bought engagement do not count.",
+        "People who work for Build With Aki, and their close family, cannot enter."
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Free toy for 3 projects",
+      "list": [
+        "What you get: one Mini Toy about your product, live on web3.toys. We pick 3 projects. The listed price of a Mini Toy is $599.",
+        "How to enter: send us a message on the Contact page, choose My project, and tell us your project's name and website, what it does, and the one thing users find hardest to understand.",
+        "Dates: open from 4 January 2027 to 20 January 2027, 11:59 pm India time. We pick the first project by 12 January and the others by 25 January.",
+        "How we pick: this is not a draw and not first come, first served. We choose by hand, by how clear the product is, how well it would work as a five minute lesson, and how useful that lesson is to players.",
+        "Every project must pass the same vetting checklist as paying projects. If none or fewer than 3 pass, we give fewer toys.",
+        "A free toy is a lesson, not an endorsement. It is labelled as made with the project, and it never tells anyone to buy a token."
+      ]
+    },
+    {
+      "id": "creators",
+      "title": "Free month of Pro for 100 creators",
+      "list": [
+        "What you get: a code for 30 days of web3.toys Pro. The listed price is $4.99 a month.",
+        "Who it is for: anyone who makes things online, any size, any topic. No follower count needed.",
+        "How to enter: send us a message on the Contact page that says what you make, with a link to it. We check it is real and email you the code.",
+        "Dates: from 30 December 2026 to 31 January 2027, 11:59 pm India time, or until 100 people have used the code. The first 100 to redeem it get it, so having the code does not hold a place.",
+        "The code needs a login with X. Each X account can use one promo code, ever, so an account that already used another code cannot use this one.",
+        "It ends by itself after 30 days. We do not ask for a card and nothing is charged. Please do not post or sell the code."
+      ]
+    },
+    {
+      "id": "general",
+      "title": "Rules for every giveaway",
+      "list": [
+        "We reply by email to the address you gave us. If we hear nothing back from a chosen project for 5 days, we may pick another.",
+        "Prizes cannot be swapped for cash, crypto or tokens, and cannot be passed on. Any tax on a prize is yours to pay.",
+        "What you send us stays yours. We only use it to choose. We ask before we show your name, logo or work.",
+        "Entries that break these rules, the law, or the rules of the app you came from, including the YouTube Community Guidelines (youtube.com/howyoutubeworks/policies/community-guidelines), are disqualified.",
+        "We may stop or change a giveaway if something outside our control makes it unfair or impossible to run. We will say so on this page, and anyone already chosen keeps what they were given.",
+        "We will never ask for a recovery phrase, a private key, a payment or a wallet connection. Anyone who does is not us.",
+        "Indian law applies. Rights that the law where you live gives you stay in place."
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Instagram, YouTube and X",
+      "list": [
+        "These giveaways are not sponsored, endorsed, run by or connected with Instagram, YouTube or X.",
+        "By entering you release Instagram, YouTube and X from any responsibility for them.",
+        "Likes, follows, comments, views and shares never count as an entry and never improve your chances."
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your details",
+      "list": [
+        "We collect the name, email and message you send, and for the creator code the X login you redeem it with. We use them only to run the giveaway, reply to you and prevent double entries.",
+        "We do not sell them or add you to a mailing list. Messages from people who were not chosen are deleted within 90 days after the giveaway ends, or sooner if you ask.",
+        "The Privacy page says who helps us store data and how to have yours deleted."
+      ]
+    }
+  ]
+}

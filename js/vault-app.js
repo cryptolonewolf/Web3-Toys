@@ -121,7 +121,7 @@
       '<label class="title-sm" for="guess-' + k + '">' + esc(T.guessQuestion) + '</label>' +
       '<p class="vguess-amount" data-amount aria-hidden="true">' + V.money(V.sliderToAmount(mid)) + '</p>' +
       '<input id="guess-' + k + '" class="ride-slider" type="range" min="0" max="' + V.STEPS + '" step="1" value="' + mid + '" />' +
-      '<div class="vscale small-print" aria-hidden="true"><span>$1M</span><span>$3B</span></div>' +
+      '<div class="vscale small-print" aria-hidden="true"><span>$1M</span><span>$10B</span></div>' +
       '<button type="button" class="btn btn--ink btn--block" data-lock>' + esc(T.lockButton) + '</button></div>';
     app.querySelector('[data-floors]').appendChild(wrap);
     var slider = wrap.querySelector('input');
