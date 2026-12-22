@@ -16,6 +16,11 @@
   var data, timer;
   Promise.all([C.loadJson('../data/tools/tools.json'), rel]).then(function (r) {
     data = r[0]; R = r[1];
+    // /builder (no final slash) opens this page too; without the folder name
+    // the tool links would point at the site root and 404.
+    if (!/\/(index\.html)?$/.test(location.pathname)) {
+      data.tools.forEach(function (t) { if (t.path) t.path = 'builder/' + t.path; });
+    }
     render();
     if (R && !timer) {
       timer = setInterval(function () {
