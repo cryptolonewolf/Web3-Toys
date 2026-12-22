@@ -32,7 +32,7 @@ describe('Accounts setup', () => {
   });
 
   it('has the legal pages, and they say what Razorpay and users need', () => {
-    ['privacy', 'terms', 'refunds', 'contact'].forEach((d) => {
+    ['privacy', 'terms', 'refunds', 'giveaway-rules', 'contact'].forEach((d) => {
       assert.ok(existsSync(new URL(`../${d}/index.html`, import.meta.url)), d);
       assert.ok(read(`${d}/index.html`).includes(`data-doc="${d}"`));
       json(`data/legal/${d}.json`);

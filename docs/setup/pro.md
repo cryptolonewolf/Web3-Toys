@@ -14,6 +14,11 @@ This creates the Pro tables and the two codes ZEALY30 and TASKON30 (30 days,
 up to 1,000 claims each, open from 3 December 2026 00:00 to 14 December 2026
 23:59 India time).
 
+The creator giveaway code (30 days, 100 claims, 30 December 2026 to
+31 January 2027) is separate, in `supabase/028_creator_code.sql`. This
+repository is public, so put the real code in only when you run it, and only
+once the giveaway is approved. Its rules are at `/giveaway-rules/`.
+
 ## Part 2: the two Razorpay plans (5 minutes)
 
 Razorpay charges Pro as a subscription, so it needs a "plan" for each price.

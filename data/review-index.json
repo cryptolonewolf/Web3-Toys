@@ -76,7 +76,7 @@
    "item": "(whole file)",
    "label": "data/business/pages.json",
    "note": "Profile pages at web3.toys/@handle (js/page-view.js, js/page-edit.js, supabase/019_pages.sql). Edit the wording freely. reserved: handles nobody can use (every folder of the site is added automaticall",
-   "hash": "8bb0a88884cd"
+   "hash": "79ad3d24ca15"
   },
   {
    "file": "data/business/sponsored_rounds.json",
@@ -868,6 +868,13 @@
    "label": "data/hall-of-fame-people.json",
    "note": "Web3 Hall of Famers: the 50 people, from web3_people_game_list.xlsx. Facts are public information as of 5 Nov 2026 and need checking before launch (entries with check say what to look at). level: easy",
    "hash": "b36229a4894c"
+  },
+  {
+   "file": "data/legal/giveaway-rules.json",
+   "item": "(whole file)",
+   "label": "Giveaway rules",
+   "note": "The Giveaway rules page, linked from giveaway posts on Instagram, YouTube and X. Plain-English draft: have a lawyer check it. Change the dates and numbers here before a giveaway opens, never while it ",
+   "hash": "2abc92e15492"
   },
   {
    "file": "data/legal/privacy.json",

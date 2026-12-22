@@ -51,7 +51,7 @@ create or replace function public.page_reserved(p_handle text) returns boolean l
   select lower(p_handle) = any (array[
     'admin', 'api', 'p', 'pages', 'my-page', 'web3toys', 'web3_toys', 'toys', 'support', 'help', 'team', 'official', 'settings', 'login', 'logout', 'signup',
     'about', 'academy', 'advertise', 'assets', 'book-a-call', 'books', 'builder', 'contact', 'crypto-in-5', 'data', 'dead-projects', 'docs', 'dont-lose-money',
-    'earn-small', 'getting-started', 'hall-of-fame', 'images', 'invest-100', 'js', 'launch-your-toy', 'leaderboard', 'marketing', 'privacy', 'progress',
+    'earn-small', 'getting-started', 'giveaway-rules', 'hall-of-fame', 'images', 'invest-100', 'js', 'launch-your-toy', 'leaderboard', 'marketing', 'privacy', 'progress',
     'quizzes', 'real-toys', 'refunds', 'scam', 'simulator', 'soon', 'styles', 'supabase', 'terms', 'test-your-product', 'testers', 'tests', 'token-split',
     'tools', 'verify', 'web3-hacks', 'web3-roles', 'work-with-us', 'buildwithaki', 'claim', 'pro'])
 $$;

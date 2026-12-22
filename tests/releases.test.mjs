@@ -46,7 +46,7 @@ describe('Release schedule', () => {
   });
 
   it('never locks the For Projects, Quests, account and info pages or the home page', () => {
-    const never = ['launch-your-toy', 'test-your-product', 'advertise', 'academy', 'academy/list-your-project', 'book-a-call', 'leaderboard', 'progress', 'verify', 'books', 'about', 'real-toys', 'privacy', 'terms', 'refunds', 'contact', 'builder', 'soon', 'admin'];
+    const never = ['launch-your-toy', 'test-your-product', 'advertise', 'academy', 'academy/list-your-project', 'book-a-call', 'leaderboard', 'progress', 'verify', 'books', 'about', 'real-toys', 'privacy', 'terms', 'refunds', 'giveaway-rules', 'contact', 'builder', 'soon', 'admin'];
     const hit = (p) => mw.config.matcher.some((m) => ('/' + p + '/').startsWith(m.replace(':path*', '')) || m === '/' || m.startsWith('/:'));
     never.forEach((p) => assert.ok(!hit(p), p + ' must never be locked'));
     assert.ok(!mw.config.matcher.some((m) => m === '/' || m === '/:path*'), 'the home page is never locked');
