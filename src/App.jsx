@@ -4,6 +4,8 @@ import TopBar from './components/TopBar.jsx';
 import { Footer } from './components/LowerRows.jsx';
 import Home from './pages/Home.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
+import Launch from './pages/Launch.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import { routes } from './routes.js';
 
 function ScrollTop() {
@@ -19,6 +21,8 @@ export default function App() {
       <TopBar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/launch" element={<Launch />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         {routes.map(([p, t]) => <Route key={p} path={p} element={<ComingSoon title={t} />} />)}
         <Route path="*" element={<ComingSoon title="Oops, this shelf is empty" />} />
       </Routes>
