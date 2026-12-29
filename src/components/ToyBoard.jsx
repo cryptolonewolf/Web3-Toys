@@ -16,7 +16,7 @@ const PlayBall = () => (
   </span>
 );
 
-function ToyTile({ toy, onOpen }) {
+export function ToyTile({ toy, onOpen }) {
   const soon = toy.flags.includes('soon');
   return (
     <button onClick={() => onOpen(toy)} className={`toy-tile toy-box relative flex h-full flex-col text-left ${soon ? 'opacity-70' : ''}`} aria-label={`${toy.name}${soon ? ', coming soon' : `, ${toy.minutes} minutes`}. Open`}>
@@ -37,7 +37,7 @@ function ToyTile({ toy, onOpen }) {
   );
 }
 
-function LaunchTile() {
+export function LaunchTile() {
   return (
     <Link to="/launch" className="toy-tile flex min-h-[110px] flex-col items-center justify-center gap-1 rounded-toy border-3 border-dashed border-ink/60 p-2 text-center">
       <span className="grid h-10 w-10 place-items-center rounded-full border-3 border-ink bg-paper"><Plus size={20} strokeWidth={3} /></span>

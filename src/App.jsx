@@ -4,6 +4,7 @@ import TopBar from './components/TopBar.jsx';
 import { Footer } from './components/LowerRows.jsx';
 import Home from './pages/Home.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
+import Shelf from './pages/Shelf.jsx';
 import Launch from './pages/Launch.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import { routes } from './routes.js';
@@ -21,6 +22,7 @@ export default function App() {
       <TopBar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/shelf" element={<Shelf />} />
         <Route path="/launch" element={<Launch />} />
         <Route path="/dashboard" element={<Dashboard />} />
         {routes.map(([p, t]) => <Route key={p} path={p} element={<ComingSoon title={t} />} />)}
