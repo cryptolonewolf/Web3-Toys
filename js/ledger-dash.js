@@ -932,7 +932,7 @@
     // The issuer badge on the hook.
     art.push(this.add.circle(x, top - 4, 6, fake ? C.coral : C.mint).setStrokeStyle(1.5, C.ink));
     art.push(this.label(x, top + 1, fake ? '?' : '✓', '#1f1b2e').setFontSize(8));
-    art.push(this.label(x, top - 11, fake ? 'USD.Bank\nissuer ???' : 'USD.Bank\nissuer checked', '#1f1b2e', '#fffdf5').setFontSize(6));
+    art.push(this.label(x, top - 11, fake ? 'issuer ???' : 'verified', fake ? '#b3261e' : '#1d6b33', '#fffdf5').setFontSize(6));
     this.ropes.push({ x: x, top: top, bottom: bottom, fake: fake, art: art, broken: false });
   };
   LevelScene.prototype.checkpointAt = function (x, gy) {
