@@ -47,6 +47,38 @@
       },
     },
 
+    // Ledger Dash: a pixel platformer scene. A glowing blue drop jumps over
+    // a ghost toward a checkered "settled" flag, coins in the air.
+    'ledger-dash': {
+      font: 'Pixelify Sans',
+      weight: '700',
+      title: function () { return 'Ledger<br>Dash'; },
+      art: function () {
+        var px = function (x, y, rows, pal, s) {
+          var out = '';
+          rows.forEach(function (row, j) {
+            for (var i = 0; i < row.length; i++) if (pal[row[i]]) out += '<rect x="' + (x + i * s) + '" y="' + (y + j * s) + '" width="' + s + '" height="' + s + '" fill="' + pal[row[i]] + '"/>';
+          });
+          return out;
+        };
+        var drop = ['..kk..', '.kLBk.', 'kLWBBk', 'kBBBBk', 'kBkBkk', 'kBBBBk', '.kkkk.'];
+        var ghost = ['.kkkk.', 'kWWWWk', 'kWkWkk', 'kWWWWk', 'kWkWkk', 'k.k.k.'];
+        var coin = ['.kk.', 'kYYk', 'kYYk', '.kk.'];
+        return svg(
+          '<rect width="270" height="100" fill="#D7ECFB"/>' +
+          '<g fill="#B5DAF3">' + range(6, function (i) { return '<rect x="' + (i * 48 - 6) + '" y="' + (58 - (i % 3) * 10) + '" width="30" height="' + (30 + (i % 3) * 10) + '"/>'; }) + '</g>' +
+          range(17, function (i) { return '<rect x="' + (i * 16) + '" y="84" width="16" height="16" fill="#9C6430"/><rect x="' + (i * 16) + '" y="84" width="16" height="5" fill="#6BCB77"/><rect x="' + (i * 16) + '" y="84" width="16" height="1" fill="#1F1B2E"/>'; }) +
+          '<g class="pblock" style="--d:0s">' + px(200, 62, ghost, { k: '#1F1B2E', W: '#ECE8FF' }, 3) + '</g>' +
+          '<rect x="186" y="48" width="46" height="10" fill="#FFFDF5" stroke="#1F1B2E" stroke-width="1"/><text x="209" y="55.5" text-anchor="middle" font-size="6" font-weight="900" font-family="Arial, sans-serif" fill="#1F1B2E">your key?</text>' +
+          '<circle cx="34" cy="52" r="15" fill="#8FD0FF" opacity=".45"/>' + px(22, 40, drop, { k: '#1F1B2E', B: '#4D9DE0', L: '#8FD0FF', W: '#FFFFFF' }, 4) +
+          px(14, 18, coin, { k: '#1F1B2E', Y: '#FFD93D' }, 3) + px(52, 12, coin, { k: '#1F1B2E', Y: '#FFD93D' }, 3) + px(226, 18, coin, { k: '#1F1B2E', Y: '#FFD93D' }, 3) +
+          '<rect x="240" y="40" width="3" height="44" fill="#1F1B2E"/>' +
+          range(12, function (i) { return '<rect x="' + (243 + (i % 3) * 6) + '" y="' + (40 + Math.floor(i / 3) * 6) + '" width="6" height="6" fill="' + ((i % 3 + Math.floor(i / 3)) % 2 ? '#1F1B2E' : '#FFFFFF') + '"/>'; }),
+          ' shape-rendering="crispEdges"'
+        );
+      },
+    },
+
     // 2. White card, thick yellow border, ink Bungee title with a key ring O.
     'getting-started': {
       font: 'Bungee',

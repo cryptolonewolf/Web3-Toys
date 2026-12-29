@@ -11,6 +11,7 @@
     'invest-100': 'What If You Invested $100',
     'token-split': 'Rug or Real: Read the Token Split',
     'token-simulator': 'Launch a Token Simulator',
+    'ledger-dash': 'Ledger Dash',
   };
 
   function toy(id) { return { id: id, title: TITLES[id] || id }; }

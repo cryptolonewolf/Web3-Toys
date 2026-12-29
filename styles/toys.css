@@ -2790,6 +2790,24 @@ body.home .page {
 }
 
 /* 8. Fish the Dead Projects: dark water, a creepy title */
+.xcard--ledger-dash {
+  background: #d7ecfb;
+  box-shadow: 4px 4px 0 #1f1b2e;
+}
+
+.xcard--ledger-dash .xtitle {
+  font-size: 9cqi;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffd93d;
+  text-shadow: 2px 0 0 #1f1b2e, -2px 0 0 #1f1b2e, 0 2px 0 #1f1b2e, 0 -2px 0 #1f1b2e, 3px 4px 0 #1f1b2e;
+  padding: 0 0 7cqi;
+}
+
+.xcard--ledger-dash:hover .pblock {
+  animation: px-hop 0.5s steps(2) var(--d) 2;
+}
+
 .xcard--dead-projects {
   background: #1e7f9c;
   box-shadow: 4px 4px 0 #0b3a4a;

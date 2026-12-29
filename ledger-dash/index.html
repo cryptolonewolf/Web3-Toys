@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ledger Dash · web3.toys</title>
+    <meta name="description" content="A small pixel platformer about the XRP Ledger. Run, jump and learn reserves, destination tags, bridges, trust lines, the DEX and escrow, then beat the Rug Kraken." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="web3.toys" />
+    <meta property="og:title" content="Ledger Dash" />
+    <meta property="og:description" content="Run, jump and learn how payments move on the XRP Ledger. 6 levels and a boss." />
+    <meta property="og:url" content="https://web3.toys/ledger-dash/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ledger Dash" />
+    <meta name="twitter:description" content="Run, jump and learn how payments move on the XRP Ledger. 6 levels and a boss." />
+    <meta property="og:image" content="https://web3.toys/images/og/ledger-dash.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ledger Dash on web3.toys" />
+    <meta name="twitter:image" content="https://web3.toys/images/og/ledger-dash.png" />
+    <meta name="theme-color" content="#FFD93D" />
+    <link rel="icon" href="../images/brand/web3toys-icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../images/brand/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="../images/brand/apple-touch-icon-180x180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Luckiest+Guy&family=Nunito:wght@600;700;800&display=swap" />
+    <link rel="stylesheet" href="../styles/toys.css" />
+    <link rel="stylesheet" href="../styles/ledger-dash.css" />
+  </head>
+  <body data-toy="ledger-dash">
+    <header id="topbar" class="topbar">
+      <div class="topbar-inner"><a class="logo" href="../">web3.toys</a></div>
+    </header>
+
+    <div class="page page--toy">
+      <header class="stack stack--tight">
+        <div class="site-header">
+          <div class="toy-hero">
+            <div><p class="toy-hero-name ride-hero-name">Ledger Dash</p><p class="small-print">A pixel run across the XRP Ledger</p></div>
+          </div>
+          <div class="ride-tools">
+            <span id="status-pill" class="pill">by BuildWithAki</span>
+            <span data-sound-slot></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="toy-layout">
+        <main id="app" class="stack" aria-live="polite">
+          <noscript>
+            <p class="card">Ledger Dash needs JavaScript turned on.</p>
+          </noscript>
+        </main>
+        <aside id="shop" class="shop" data-toy="ledger-dash" aria-label="Shop"></aside>
+      </div>
+
+      <footer class="site-footer">
+        <p><strong>Educational only. Not financial advice. Not affiliated with Ripple.</strong></p>
+        <p>Coins are site points with no cash value. We never ask for a seed phrase, a secret key or a wallet connection.</p>
+        <p>web3.toys · by BuildWithAki</p>
+      </footer>
+    </div>
+
+    <script src="../js/site.js"></script>
+    <script src="../config.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/toy-kit.js"></script>
+    <script src="../js/progress.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/game-quiz.js"></script>
+    <script src="../js/vendor/phaser-3.90.0.min.js"></script>
+    <script src="../js/ledger-dash.js"></script>
+    <script src="../js/shop.js"></script>
+    <script>document.querySelector('[data-sound-slot]').outerHTML = window.WEB3TOYS.sound.button();</script>
+  </body>
+</html>

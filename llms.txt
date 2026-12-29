@@ -27,6 +27,7 @@ Key facts for agents:
 - [What If You Invested $100](https://web3.toys/invest-100/): see what $100 in a coin would have become.
 - [Launch a Token Simulator](https://web3.toys/simulator/): launch a pretend token and see what happens.
 - [Read the Token Split](https://web3.toys/token-split/): learn to read who holds a token's supply.
+- [Ledger Dash](https://web3.toys/ledger-dash/): a pixel platformer about how payments move on the XRP Ledger. Educational only, not affiliated with Ripple.
 - [Leaderboard](https://web3.toys/leaderboard/): top players by rank and coins.
 
 ## Pro

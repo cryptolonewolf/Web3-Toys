@@ -1,0 +1,93 @@
+/* Ledger Dash (ledger-dash/, js/ledger-dash.js). Site colours from toys.css. */
+
+.ld-hero { display: flex; gap: 14px; align-items: center; }
+.ld-hero-art { width: 96px; height: 84px; flex: none; image-rendering: pixelated; }
+.ld-check { display: flex; gap: 8px; align-items: center; }
+.ld-levels { display: grid; gap: 8px; }
+.ld-level { justify-content: flex-start; }
+.ld-level[disabled] { opacity: .55; cursor: not-allowed; }
+.ld-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.ld-stage {
+  position: relative;
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  background: var(--cream);
+  outline: none;
+}
+.ld-canvas { aspect-ratio: 16 / 9; width: 100%; }
+.ld-canvas canvas { display: block; width: 100% !important; height: auto !important; image-rendering: pixelated; touch-action: none; }
+
+.ld-hud {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center;
+  padding: 6px 10px;
+  font: 800 13px/1.2 var(--font-body);
+  color: var(--ink);
+  background: rgba(255, 253, 245, .85);
+  border-bottom: 2px solid var(--ink);
+  pointer-events: none;
+}
+.ld-hud-name { font-family: var(--font-display); }
+.ld-hud-time { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ld-hud-special { background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; }
+.ld-heart { color: var(--coral); font-size: 15px; }
+.ld-heart.is-empty { color: rgba(31, 27, 46, .2); }
+
+.ld-overlay {
+  position: absolute; inset: 0; z-index: 3;
+  display: grid; place-items: center;
+  padding: 12px;
+  background: rgba(31, 27, 46, .45);
+  overflow-y: auto;
+}
+.ld-overlay[hidden] { display: none; }
+.ld-card {
+  width: min(100%, 440px);
+  background: var(--white);
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  display: grid; gap: 8px;
+  font: 700 15px/1.35 var(--font-body);
+}
+.ld-card p { margin: 0; }
+.ld-kicker { font: 800 12px/1 var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
+.ld-title { margin: 0; font: 700 22px/1.1 var(--font-display); }
+.ld-q { font-size: 16px; }
+.ld-options { display: grid; gap: 6px; }
+.ld-opt { justify-content: flex-start; text-align: left; white-space: normal; }
+.ld-opt.is-right { background: var(--mint); }
+.ld-opt.is-wrong { background: var(--coral-tint); }
+.ld-key { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border: 2px solid var(--ink); border-radius: 6px; font-size: 12px; flex: none; }
+.ld-feedback .btn { margin-top: 8px; }
+
+/* Touch buttons: always there on touch screens, hidden with a mouse. */
+.ld-pad { display: none; justify-content: space-between; gap: 10px; user-select: none; -webkit-user-select: none; }
+.ld-btn {
+  min-width: 72px; min-height: 60px;
+  border: var(--line); border-radius: 16px; box-shadow: var(--shadow);
+  background: var(--white); color: var(--ink);
+  font: 800 22px/1 var(--font-body);
+  touch-action: none;
+}
+.ld-btn--jump { margin-left: auto; min-width: 110px; background: var(--yellow); font-size: 18px; }
+.ld-btn.is-down { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+@media (pointer: coarse), (max-width: 700px) {
+  .ld-pad { display: flex; }
+  .ld-help { display: none; }
+}
+
+.ld-board { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ld-board li { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border: 2px solid var(--ink); border-radius: 10px; background: var(--cream); font-weight: 800; }
+.ld-board li.is-me { background: var(--yellow); }
+.ld-time { font-variant-numeric: tabular-nums; }
+.ld-rank { font-family: var(--font-display); }
+
+/* On phones the game window is small: cards cover the whole screen instead. */
+@media (max-width: 700px) {
+  .ld-overlay { position: fixed; z-index: 60; }
+}

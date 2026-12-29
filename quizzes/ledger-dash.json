@@ -1,0 +1,78 @@
+{
+  "_help": "Quiz for Ledger Dash. 5 to 8 questions. answer must match one of the options exactly. explain is shown after the quiz. This folder is never shown to visitors.",
+  "review": true,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Someone in a chat says: send me your secret key and I will unlock your reward. What should you do?",
+      "options": [
+        "Never share it. Whoever has it controls the wallet",
+        "Share it, if they seem friendly",
+        "Share only half of it",
+        "Send it by email instead"
+      ],
+      "answer": "Never share it. Whoever has it controls the wallet",
+      "explain": "A secret key (or seed phrase) is full control of a wallet. No real team, support desk or reward ever needs it."
+    },
+    {
+      "id": "q2",
+      "question": "Why does a new XRP Ledger account need a small amount of XRP before it can be used?",
+      "options": [
+        "The ledger asks for a small reserve to activate an account",
+        "To pay a monthly fee to Ripple",
+        "Because new accounts are locked for a year",
+        "It does not need anything"
+      ],
+      "answer": "The ledger asks for a small reserve to activate an account",
+      "explain": "Every XRP Ledger account holds a small reserve. It keeps the ledger from filling up with empty accounts."
+    },
+    {
+      "id": "q3",
+      "question": "You send XRP to an exchange but forget the destination tag. What can happen?",
+      "options": [
+        "The exchange may not know whose it is, and getting it back can be slow or impossible",
+        "It is sent back to you within 5 seconds",
+        "Nothing, tags are only decoration",
+        "The payment is doubled"
+      ],
+      "answer": "The exchange may not know whose it is, and getting it back can be slow or impossible",
+      "explain": "Exchanges often share one address for many users. The destination tag tells them which account the money is for."
+    },
+    {
+      "id": "q4",
+      "question": "What does a bridge currency do in a payment?",
+      "options": [
+        "Connects two currencies so value can move from one to the other",
+        "Makes the payment free forever",
+        "Hides the payment from everyone",
+        "Turns the payment into a loan"
+      ],
+      "answer": "Connects two currencies so value can move from one to the other",
+      "explain": "In Bridge Bay you swapped USD to XRP, crossed fast, then swapped to EUR. That middle step is the bridge."
+    },
+    {
+      "id": "q5",
+      "question": "Two tokens on the XRP Ledger have the same name. How do you tell the real one?",
+      "options": [
+        "Check the issuer address from the project's official source",
+        "Pick the one with the nicer logo",
+        "Pick the one more people talk about",
+        "They are always the same token"
+      ],
+      "answer": "Check the issuer address from the project's official source",
+      "explain": "A trust line is to a specific issuer. Copycats can reuse a name, but not the real issuer's address."
+    },
+    {
+      "id": "q6",
+      "question": "What does an escrow do?",
+      "options": [
+        "Holds funds until a set time or condition is met",
+        "Lets anyone take the funds early",
+        "Prints new coins",
+        "Speeds up a payment"
+      ],
+      "answer": "Holds funds until a set time or condition is met",
+      "explain": "In the Escrow Vault the door stayed locked until the timer ran out. Nobody could rush it open."
+    }
+  ]
+}
