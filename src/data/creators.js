@@ -1,6 +1,6 @@
 // PLACEHOLDER creators. Shop names and numbers are made up.
 export const creators = [
-  { id: 'buildwithaki', name: 'BuildWithAki', tagline: 'Basics, done kindly', color: 'yellow', toys: 7, learners: 71200, verified: true, sign: 'Aki' },
+  { id: 'web3toys', name: 'web3.toys', tagline: 'Basics, done kindly', color: 'yellow', toys: 7, learners: 71200, verified: true, sign: 'web3.toys' },
   { id: 'safetysquad', name: 'Safety Squad', tagline: 'Scam-proof your friends', color: 'mint', toys: 4, learners: 44500, verified: true, sign: 'SS' },
   { id: 'pixelpals', name: 'Pixel Pals', tagline: 'Memes with a lesson', color: 'orange', toys: 3, learners: 34900, verified: true, sign: 'PP' },
   { id: 'hexhouse', name: 'HexHouse Labs', tagline: 'Tokenomics you can taste', color: 'pink', toys: 2, learners: 14200, verified: false, sign: 'HX' },

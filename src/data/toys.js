@@ -12,7 +12,7 @@ export const chapters = [
 ];
 
 const t = (slug, name, chapter, shelf, minutes, art, blurb, extra = {}) =>
-  ({ slug, name, chapter, shelf, minutes, art, blurb, rating: 4.6, plays: 5000, creator: 'buildwithaki', flags: [], ...extra });
+  ({ slug, name, chapter, shelf, minutes, art, blurb, rating: 4.6, plays: 5000, creator: 'web3toys', flags: [], ...extra });
 
 export const toys = [
   t('genesis-block', 'Genesis Block', 'learn', 'beginners', 5, 'block', "Crypto's whole story in five minutes.", { rating: 4.9, plays: 18400, flags: ['hot'] }),

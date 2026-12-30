@@ -162,7 +162,7 @@ export default function Dashboard() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm font-semibold">Creator dashboard</p>
-          <h1 className="font-display text-4xl leading-none tracking-wide">BuildWithAki</h1>
+          <h1 className="font-display text-4xl leading-none tracking-wide">web3.toys</h1>
         </div>
         <Sample />
       </div>
