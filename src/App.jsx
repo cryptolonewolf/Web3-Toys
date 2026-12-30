@@ -7,6 +7,7 @@ import ComingSoon from './pages/ComingSoon.jsx';
 import Shelf from './pages/Shelf.jsx';
 import Launch from './pages/Launch.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import ToyPage from './pages/ToyPage.jsx';
 import { routes } from './routes.js';
 
 function ScrollTop() {
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/shelf" element={<Shelf />} />
         <Route path="/launch" element={<Launch />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/toy/:slug" element={<ToyPage />} />
         {routes.map(([p, t]) => <Route key={p} path={p} element={<ComingSoon title={t} />} />)}
         <Route path="*" element={<ComingSoon title="Oops, this shelf is empty" />} />
       </Routes>
