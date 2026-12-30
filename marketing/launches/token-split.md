@@ -61,7 +61,7 @@ Free, 4 min, no sign-up needed to play.
 Tell us your score 👇
 ```
 
-## 4. Launch post (@BuildWithAki)
+## 4. Launch post (your own account)
 
 Quote the thread above, or post with img/token-split-launch-x.png:
 

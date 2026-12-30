@@ -2,7 +2,7 @@
   "_help": "The Book a Call page. The booking link and mode are under call in config.js; the price shown comes from the call product in data/products.json (price here is only shown until that loads). payButton and payNote are used when call.mode is razorpay (pay here first, then pick a time).",
   "label": "Book a Call",
   "title": "Marketing and growth calls for web3 teams.",
-  "text": "One focused call with Aki to find out what is holding your growth back, and what to do next.",
+  "text": "One focused call to find out what is holding your growth back, and what to do next.",
   "getTitle": "What you get",
   "get": [
     { "icon": "rocket", "title": "A growth plan", "text": "Three clear next steps for your launch, community or content." },

@@ -32,6 +32,6 @@ Fun fact about Anthony Pompliano: Widely known as Pomp. @APompliano is one of th
 
 Only __% of players named @APompliano from this clue: "Explains crypto and Bitcoin to mainstream audiences". Can you? https://web3.toys/hall-of-fame/anthony-pompliano/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @APompliano is in it: explains crypto and Bitcoin to mainstream audiences. Play it and tell me who I missed: https://web3.toys/hall-of-fame/anthony-pompliano/

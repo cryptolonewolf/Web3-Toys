@@ -35,7 +35,7 @@ export function reminder(r: { handle: string; name: string; pro_until: string; d
 <li><a href="${link('test-your-product/')}">A product test</a> with real players</li>
 </ul>
 <p style="margin:20px 0"><a href="${link('book-a-call/')}" style="background:#1F1B2E;color:#FFD93D;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px;display:inline-block">Book a call</a></p>
-<p style="font-size:12px;color:#5A5470">You get this because you own web3.toys/@${esc(r.handle)} and it has Pro. Build With Aki, Dehradun, Uttarakhand, India.</p>
+<p style="font-size:12px;color:#5A5470">You get this because you own web3.toys/@${esc(r.handle)} and it has Pro. web3.toys, India.</p>
 </div></body></html>`;
   const text = `Pro for ${r.name} ends on ${end}.\n\nAfter that, web3.toys/@${r.handle} stays free and live, but the Pro extras switch off.\nKeep it going with a new toy (${link('launch-your-toy/')}), a Quest (${link('academy/list-your-project/')}) or a product test (${link('test-your-product/')}).\n\nBook a call: ${link('book-a-call/')}`;
   return { subject, html, text };

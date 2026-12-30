@@ -63,7 +63,7 @@ export function kit(t) {
     `4/ It ends with a short quiz and a certificate anyone can verify. The first 1,000 logged-in players to earn it get an Early Bird spot and 2x coins 🐣`, '',
     `5/ Play it here: ${play}`, '', `Tell us your score 👇`, '```', '');
 
-  L.push(`## 4. Launch post (@BuildWithAki)`, '', `Quote the thread above, or post with ${img('launch', 'x')}:`, '', '```',
+  L.push(`## 4. Launch post (your own account)`, '', `Quote the thread above, or post with ${img('launch', 'x')}:`, '', '```',
     `I just shipped ${title} on web3.toys.`, '', `I built it for ${lower(t.persona)}: ${lower(t.hook)}`, '',
     `5 minutes, free, and you leave knowing something you did not know this morning.`, '', `${play}`, '```', '');
 

@@ -32,6 +32,6 @@ Fun fact about Michael Saylor: Strategy started buying Bitcoin in August 2020. @
 
 Only __% of players named @saylor from this clue: "Pioneered public companies holding Bitcoin as a treasury asset". Can you? https://web3.toys/hall-of-fame/michael-saylor/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @saylor is in it: pioneered public companies holding Bitcoin as a treasury asset. Play it and tell me who I missed: https://web3.toys/hall-of-fame/michael-saylor/

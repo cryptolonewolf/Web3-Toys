@@ -33,6 +33,6 @@ Fun fact about Gavin Wood: Proposed Solidity, the language used for most Ethereu
 
 Only __% of players named @gavofyork from this clue: "Wrote the technical specification for Ethereum and coined the term Web3". Can you? https://web3.toys/hall-of-fame/gavin-wood/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @gavofyork is in it: wrote the technical specification for Ethereum and coined the term Web3. Play it and tell me who I missed: https://web3.toys/hall-of-fame/gavin-wood/

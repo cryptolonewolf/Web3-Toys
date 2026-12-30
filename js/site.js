@@ -46,7 +46,7 @@
   }
 
   // <img> for a mascot picture. cls: extra classes, size: width and height.
-  // Aki with a speech bubble, for empty lists, errors and wins.
+  // The mascot with a speech bubble, for empty lists, errors and wins.
   // tone: '' (yellow), 'good' (mint) or 'warn' (coral). html is trusted HTML.
   function akiSays(html, tone, pose) {
     return '<div class="aki-says' + (tone ? ' aki-says--' + tone : '') + '">' + mascotImg(pose || 'grin', 'aki-says-face', 64, '') +
@@ -61,7 +61,7 @@
 
   // Round face for the speech bubble guide, with a small mood badge.
   function face(pose) {
-    return '<span class="guide-face" data-mood="' + (MOOD[pose] || '') + '">' + mascotImg(pose, 'guide-face-img', 72, 'Aki') + '</span>';
+    return '<span class="guide-face" data-mood="' + (MOOD[pose] || '') + '">' + mascotImg(pose, 'guide-face-img', 72, '') + '</span>';
   }
 
   // ---------- Icons ----------
@@ -184,12 +184,12 @@
 
   // The footer: the logo, one line about the site and the social links,
   // then the links in labelled columns, then the small print the page
-  // already has (Educational only, by BuildWithAki).
+  // already has (Educational only, by web3.toys).
   var FOOTER_COLS = [
     { title: 'Play and learn', links: [['Toys', ''], ['Tools', 'builder/'], ['Project Quests', 'academy/'], ['Real Toys', 'real-toys/'], ['Books', 'books/'], ['Leaderboard', 'leaderboard/']] },
     { title: 'You', links: [['My Progress', 'progress/'], ['Check a certificate', 'verify/'], ['Go Pro', 'pro/'], ['Redeem a Pro code', 'claim/'], ['Become a tester', 'testers/', 'biz'], ['Claim My Page', 'my-page/', 'biz']] },
     { title: 'For projects', links: [['Launch Your Own Toy', 'launch-your-toy/', 'biz'], ['Test Your Product', 'test-your-product/', 'biz'], ['Advertise', 'advertise/', 'biz'], ['List your Quest', 'academy/list-your-project/'], ['Pages directory', 'pages/', 'biz'], ['Work with us', 'work-with-us/', 'nobiz'], ['Book a Call', 'book-a-call/']] },
-    { title: 'About', links: [['About Aki', 'about/'], ['Contact', 'contact/'], ['Privacy', 'privacy/'], ['Terms', 'terms/'], ['Refunds', 'refunds/'], ['Giveaway rules', 'giveaway-rules/']] },
+    { title: 'About', links: [['About', 'about/'], ['Contact', 'contact/'], ['Privacy', 'privacy/'], ['Terms', 'terms/'], ['Refunds', 'refunds/'], ['Giveaway rules', 'giveaway-rules/']] },
   ];
 
   function buildFooter() {

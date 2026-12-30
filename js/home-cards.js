@@ -699,7 +699,7 @@
     'books': {
       font: 'Fraunces',
       weight: 900,
-      title: function () { return 'Books<br>by Aki'; },
+      title: function () { return 'Books'; },
       art: function () {
         var book = function (x, y, w, h, c, r) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')" stroke="' + INK + '" stroke-width="2.5"><rect width="' + w + '" height="' + h + '" rx="3" fill="' + c + '"/><path d="M5 0 v' + h + '" stroke-width="2"/><rect x="10" y="' + (h / 2 - 3) + '" width="' + (w - 18) + '" height="6" rx="2" fill="#FFF8E1" stroke-width="1.5"/></g>'; };
         return svg(

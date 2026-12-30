@@ -32,6 +32,6 @@ Fun fact about Elon Musk: Dogecoin started in 2013 as a joke. @elonmusk is one o
 
 Only __% of players named @elonmusk from this clue: "His posts have repeatedly moved the price of Dogecoin". Can you? https://web3.toys/hall-of-fame/elon-musk/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @elonmusk is in it: his posts have repeatedly moved the price of Dogecoin. Play it and tell me who I missed: https://web3.toys/hall-of-fame/elon-musk/

@@ -1,5 +1,5 @@
 {
-  "_help": "Words for /test-your-product/ (js/biz-test.js). Prices, deposits, the guarantee and the founding offer are in test_tiers.json. sample: made-up data for the preview and the full sample report (always labelled Sample data). video: set src to a video file path (for example assets/video/test-walkthrough.mp4) to replace the placeholder. caseStudies: stays hidden while empty; add real ones only, as { project, quote, who, result, link } (no made-up logos, quotes or numbers). who: the Talk to Aki buttons use social.x and social.telegram from config.js.",
+  "_help": "Words for /test-your-product/ (js/biz-test.js). Prices, deposits, the guarantee and the founding offer are in test_tiers.json. sample: made-up data for the preview and the full sample report (always labelled Sample data). video: set src to a video file path (for example assets/video/test-walkthrough.mp4) to replace the placeholder. caseStudies: stays hidden while empty; add real ones only, as { project, quote, who, result, link } (no made-up logos, quotes or numbers). who: the Talk to us buttons use social.x and social.telegram from config.js.",
   "review": true,
   "label": "For projects",
   "title": "Test it before launch.",
@@ -216,9 +216,9 @@
   "caseStudies": [],
   "who": {
     "title": "Who runs this",
-    "name": "Run by Aki, building in web3 since 2019",
+    "name": "Built by people working in web3 since 2019",
     "line": "I check every product before players see it, and read every report.",
-    "talk": "Talk to Aki"
+    "talk": "Talk to us"
   },
   "faqTitle": "Questions",
   "faq": [

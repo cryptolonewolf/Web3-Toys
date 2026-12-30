@@ -2,8 +2,8 @@
   "_help": "Words on every finish screen and certificate. The signup form address and the booking link live in config.js. In shareText, {title}, {score} and {link} are filled in automatically.",
   "call": {
     "heading": "Want a hand getting started?",
-    "line": "Book a short call with Aki to talk through your questions.",
-    "button": "Book a call with Aki"
+    "line": "Book a short call to talk through your questions.",
+    "button": "Book a call"
   },
   "signup": {
     "heading": "Get new toys first",

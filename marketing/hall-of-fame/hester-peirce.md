@@ -32,7 +32,7 @@ Fun fact about Hester Peirce: Resigned from the SEC effective October 2, 2026. @
 
 Only __% of players named @HesterPeirce from this clue: "Known as Crypto Mom for leading the SEC crypto task force". Can you? https://web3.toys/hall-of-fame/hester-peirce/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @HesterPeirce is in it: known as Crypto Mom for leading the SEC crypto task force. Play it and tell me who I missed: https://web3.toys/hall-of-fame/hester-peirce/
 

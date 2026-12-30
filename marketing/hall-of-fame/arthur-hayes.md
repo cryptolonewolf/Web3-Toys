@@ -33,7 +33,7 @@ Fun fact about Arthur Hayes: BitMEX's perpetual swap became the model for most c
 
 Only __% of players named @CryptoHayes from this clue: "Popularized perpetual futures, contracts with no expiry date". Can you? https://web3.toys/hall-of-fame/arthur-hayes/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @CryptoHayes is in it: popularized perpetual futures, contracts with no expiry date. Play it and tell me who I missed: https://web3.toys/hall-of-fame/arthur-hayes/
 

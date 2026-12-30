@@ -32,6 +32,6 @@ Fun fact about Balaji Srinivasan: Was a general partner at a16z. @balajis is one
 
 Only __% of players named @balajis from this clue: "Wrote The Network State and served as Coinbase CTO". Can you? https://web3.toys/hall-of-fame/balaji-srinivasan/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @balajis is in it: wrote The Network State and served as Coinbase CTO. Play it and tell me who I missed: https://web3.toys/hall-of-fame/balaji-srinivasan/

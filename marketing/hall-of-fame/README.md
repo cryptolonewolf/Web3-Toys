@@ -2,7 +2,7 @@
 
 One file per person with ready posts. Every page link shows that person's card on X by itself.
 
-How to use: post one builder a day from @web3toys (the induction post), quote it from @BuildWithAki, and once a person page shows a percentage, post the stat version. Tagging people only works if the handle is right: check each one on X first. Never tag the cautionary tales.
+How to use: post one builder a day from @web3toys (the induction post), quote it from your own account, and once a person page shows a percentage, post the stat version. Tagging people only works if the handle is right: check each one on X first. Never tag the cautionary tales.
 
 | # | Person | Group | Level | Tag |
 |---|---|---|---|---|

@@ -32,6 +32,6 @@ Fun fact about Laura Shin: Reports on crypto through her long running Unchained 
 
 Only __% of players named @laurashin from this clue: "Author of The Cryptopians, a book on Ethereum's early years". Can you? https://web3.toys/hall-of-fame/laura-shin/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @laurashin is in it: author of The Cryptopians, a book on Ethereum's early years. Play it and tell me who I missed: https://web3.toys/hall-of-fame/laura-shin/

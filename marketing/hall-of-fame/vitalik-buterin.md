@@ -33,6 +33,6 @@ Fun fact about Vitalik Buterin: Was 19 when he published the Ethereum whitepaper
 
 Only __% of players named @VitalikButerin from this clue: "Proposed a blockchain that runs programs (smart contracts), not just payments". Can you? https://web3.toys/hall-of-fame/vitalik-buterin/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @VitalikButerin is in it: proposed a blockchain that runs programs (smart contracts), not just payments. Play it and tell me who I missed: https://web3.toys/hall-of-fame/vitalik-buterin/

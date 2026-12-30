@@ -17,7 +17,7 @@ in Cal.com.
 ## Step 1. Cal.com account and event
 
 1. Sign up at **cal.com** (free plan is fine) and connect your calendar.
-2. **Event Types**, **New**: title "30 minute call with Aki", duration 30
+2. **Event Types**, **New**: title "30 minute call", duration 30
    minutes. Save.
 3. Open the event and copy its link (for example
    `https://cal.com/yourname/30min`). Send it to me, or put it in

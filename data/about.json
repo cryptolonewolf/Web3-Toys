@@ -1,20 +1,17 @@
 {
-  "_help": "The About Aki page. Replace every line that starts with TODO with your own words. paragraphs is a list; add or remove lines. links: label and url for your profiles (leave url empty to hide a link).",
+  "_help": "The About page. paragraphs is a list; add or remove lines. Lines starting with TODO are hidden. facts: short lines (lines starting with TODO are hidden). links: label and url for the site's profiles (leave url empty to hide a link). Keep personal details (names, city, photos) off this page.",
   "label": "About",
-  "title": "Hi, I'm Aki.",
+  "title": "About web3.toys",
   "paragraphs": [
-    "TODO: One or two sentences on who you are and what you do.",
-    "TODO: Why you built web3.toys, and who it is for.",
-    "TODO: Your background in web3, marketing and growth, with one or two results you are proud of."
+    "web3.toys is a toy shop and arcade for learning web3. Each toy takes a few minutes: play it, pass a short quiz and get a certificate.",
+    "No wallet needed. Nothing here is financial advice, and coins are site points with no cash value."
   ],
   "factsTitle": "Quick facts",
   "facts": [
-    "TODO: Years in web3",
-    "TODO: Teams or projects helped",
-    "TODO: Where you are based"
+    "TODO: A short fact about web3.toys"
   ],
   "links": [
-    { "label": "Aki on X", "url": "" },
-    { "label": "Aki on LinkedIn", "url": "" }
+    { "label": "web3.toys on X", "url": "https://x.com/web3toys" },
+    { "label": "web3.toys on Telegram", "url": "https://t.me/playweb3toys" }
   ]
 }

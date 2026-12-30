@@ -33,6 +33,6 @@ Fun fact about Charles Hoskinson: Was part of Ethereum's original founding team 
 
 Only __% of players named @IOHK_Charles from this clue: "Built Cardano with a research first, peer reviewed approach". Can you? https://web3.toys/hall-of-fame/charles-hoskinson/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @IOHK_Charles is in it: built Cardano with a research first, peer reviewed approach. Play it and tell me who I missed: https://web3.toys/hall-of-fame/charles-hoskinson/

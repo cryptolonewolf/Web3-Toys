@@ -32,7 +32,7 @@ Fun fact about Paul Atkins: Sworn in as chair on April 21, 2025. Paul Atkins is 
 
 Only __% of players named Paul Atkins from this clue: "Leads the SEC with a friendlier approach to crypto since April 2025". Can you? https://web3.toys/hall-of-fame/paul-atkins/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. Paul Atkins is in it: leads the SEC with a friendlier approach to crypto since April 2025. Play it and tell me who I missed: https://web3.toys/hall-of-fame/paul-atkins/
 

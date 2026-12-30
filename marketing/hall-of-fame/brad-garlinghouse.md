@@ -32,6 +32,6 @@ Fun fact about Brad Garlinghouse: The SEC case began in December 2020 and ran un
 
 Only __% of players named @bgarlinghouse from this clue: "Led Ripple through its long legal fight with the SEC over XRP". Can you? https://web3.toys/hall-of-fame/brad-garlinghouse/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @bgarlinghouse is in it: led Ripple through its long legal fight with the SEC over XRP. Play it and tell me who I missed: https://web3.toys/hall-of-fame/brad-garlinghouse/

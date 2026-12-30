@@ -32,6 +32,6 @@ Fun fact about Sergey Nazarov: Chainlink's fan community calls itself the LINK M
 
 Only __% of players named @SergeyNazarov from this clue: "Chainlink brings real world data onto blockchains". Can you? https://web3.toys/hall-of-fame/sergey-nazarov/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @SergeyNazarov is in it: chainlink brings real world data onto blockchains. Play it and tell me who I missed: https://web3.toys/hall-of-fame/sergey-nazarov/

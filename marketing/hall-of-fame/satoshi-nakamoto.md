@@ -32,6 +32,6 @@ Fun fact about Satoshi Nakamoto: Real identity has never been confirmed. Satoshi
 
 Only __% of players named Satoshi Nakamoto from this clue: "Published the Bitcoin whitepaper in 2008 and launched the network in January 2009". Can you? https://web3.toys/hall-of-fame/satoshi-nakamoto/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. Satoshi Nakamoto is in it: published the Bitcoin whitepaper in 2008 and launched the network in January 2009. Play it and tell me who I missed: https://web3.toys/hall-of-fame/satoshi-nakamoto/

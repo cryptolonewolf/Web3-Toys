@@ -107,7 +107,7 @@ Settings you control (no code):
 - `data/business/test_page.json`: all words, the FAQ, the comparison table,
   the video (`video.src`), and `caseStudies` (hidden while empty; real ones
   only).
-- `config.js` `social.x` and `social.telegram`: the Talk to Aki buttons
+- `config.js` `social.x` and `social.telegram`: the Talk to us buttons
   (until they are set, the button opens your call booking link).
 
 What changed for things already running:
@@ -126,7 +126,7 @@ Launch Your Own Toy, Test Your Product, List your Quest
 (academy/list-your-project/) and Advertise are built with `js/biz-kit.js`:
 each section is one bordered card, pairs of sections sit side by side on wide
 screens, copy is short, and each page has a guarantee line, a Who runs this
-block (Talk to Aki uses social.x / social.telegram from config.js), a video
+block (Talk to us uses social.x / social.telegram from config.js), a video
 placeholder (`video.src` in the page's JSON), FAQ, case studies (hidden until
 you add real ones), a sticky button on phones, and funnel counts.
 

@@ -33,7 +33,7 @@ Fun fact about Gary Gensler: Taught a blockchain course at MIT before becoming S
 
 Only __% of players named @GaryGensler from this clue: "Led the enforcement heavy era from 2021 to January 2025". Can you? https://web3.toys/hall-of-fame/gary-gensler/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @GaryGensler is in it: led the enforcement heavy era from 2021 to January 2025. Play it and tell me who I missed: https://web3.toys/hall-of-fame/gary-gensler/
 

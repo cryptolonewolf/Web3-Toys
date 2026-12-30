@@ -33,6 +33,6 @@ Fun fact about Andre Cronje: Launched the YFI token with no premine, giving all 
 
 Only __% of players named @AndreCronjeTech from this clue: "Helped kick off DeFi summer in 2020". Can you? https://web3.toys/hall-of-fame/andre-cronje/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @AndreCronjeTech is in it: helped kick off DeFi summer in 2020. Play it and tell me who I missed: https://web3.toys/hall-of-fame/andre-cronje/

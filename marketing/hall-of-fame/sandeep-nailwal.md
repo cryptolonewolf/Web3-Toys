@@ -33,6 +33,6 @@ Fun fact about Sandeep Nailwal: Polygon began as Matic Network in 2017 and rebra
 
 Only __% of players named @sandeepnailwal from this clue: "Helped scale Ethereum and is one of the best known India born crypto founders". Can you? https://web3.toys/hall-of-fame/sandeep-nailwal/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @sandeepnailwal is in it: helped scale Ethereum and is one of the best known India born crypto founders. Play it and tell me who I missed: https://web3.toys/hall-of-fame/sandeep-nailwal/

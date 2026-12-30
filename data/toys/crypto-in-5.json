@@ -7,7 +7,7 @@
     {
       "type": "story",
       "mascot": "grin",
-      "aki": "Hey, I'm Aki. Let's speed-run crypto in five minutes.",
+      "aki": "Hey! Let's speed-run crypto in five minutes.",
       "title": "Genesis Block",
       "text": ["Where it came from, what moves prices, why everyone talks about four year cycles, and what memes are really about.", "Tap Next to go through the cards. There is a short quiz and a certificate at the end."]
     },
@@ -76,7 +76,7 @@
         { "front": "Why they pump", "back": "Attention. A funny idea, a community and a wave of posts can send the price up fast." },
         { "front": "Why they dump", "back": "There is usually no product. Early holders and insiders sell to late buyers, and attention moves on." },
         { "front": "The odds", "back": "Most memecoins lose almost all their value. A tiny number win big, and those are the ones you hear about." },
-        { "front": "Aki's rule", "back": "Only use money you would spend on a night out, and expect to lose it." }
+        { "front": "The golden rule", "back": "Only use money you would spend on a night out, and expect to lose it." }
       ]
     },
     {

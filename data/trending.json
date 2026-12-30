@@ -1,8 +1,8 @@
 {
   "_help": "The trending panel in Crypto in 5 Minutes. Edit freely: change the date, the items, or the note. Keep it to topics, not buy tips.",
   "updated": "2026-10-28",
-  "title": "Aki's trending picks",
-  "note": "Topics people are talking about, picked by Aki. Not a buy list and not financial advice.",
+  "title": "Trending picks",
+  "note": "Topics people are talking about, picked by us. Not a buy list and not financial advice.",
   "items": [
     { "name": "Stablecoins", "tag": "Payments", "why": "Dollar tokens like USDT and USDC are being used for payments and saving, and governments are writing rules for them." },
     { "name": "Bitcoin ETFs", "tag": "Big money", "why": "Funds on regular stock markets let people get Bitcoin exposure without a wallet, bringing in large investors." },

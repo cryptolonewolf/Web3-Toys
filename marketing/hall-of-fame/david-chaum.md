@@ -33,6 +33,6 @@ Fun fact about David Chaum: Invented blind signatures, the cryptography behind e
 
 Only __% of players named David Chaum from this clue: "Created DigiCash, an early private digital money system". Can you? https://web3.toys/hall-of-fame/david-chaum/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. David Chaum is in it: created DigiCash, an early private digital money system. Play it and tell me who I missed: https://web3.toys/hall-of-fame/david-chaum/

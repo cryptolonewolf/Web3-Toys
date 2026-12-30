@@ -61,7 +61,7 @@ async function sendReceipt(order: Record<string, unknown>) {
       from: env('RECEIPT_FROM'),
       to: [order.email],
       subject: `Your web3.toys receipt: ${order.title}`,
-      text: `Thanks for your purchase!\n\n${order.title}\nPaid: ${price}\nPayment reference: ${order.razorpay_payment_id}\nDate: ${new Date().toISOString().slice(0, 10)}\n\nDownload it any time from My Progress, Purchases: ${site}/progress/#purchases\n\nRefunds and delivery: ${site}/refunds/\nQuestions: reply to this email.\n\nweb3.toys by Build With Aki, Dehradun, India`,
+      text: `Thanks for your purchase!\n\n${order.title}\nPaid: ${price}\nPayment reference: ${order.razorpay_payment_id}\nDate: ${new Date().toISOString().slice(0, 10)}\n\nDownload it any time from My Progress, Purchases: ${site}/progress/#purchases\n\nRefunds and delivery: ${site}/refunds/\nQuestions: reply to this email.\n\nweb3.toys, India`,
     }),
   });
   if (r.ok) {

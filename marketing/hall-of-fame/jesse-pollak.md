@@ -32,7 +32,7 @@ Fun fact about Jesse Pollak: Base launched in 2023. @jessepollak is one of the 5
 
 Only __% of players named @jessepollak from this clue: "Builds Base, a popular Ethereum layer 2". Can you? https://web3.toys/hall-of-fame/jesse-pollak/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @jessepollak is in it: builds Base, a popular Ethereum layer 2. Play it and tell me who I missed: https://web3.toys/hall-of-fame/jesse-pollak/
 

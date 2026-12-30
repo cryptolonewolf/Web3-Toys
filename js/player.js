@@ -57,7 +57,7 @@
 
   function extras(card) {
     return (card.points ? '<ul class="lesson-points">' + card.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
-      (card.tip ? '<p class="tip">' + site.icon('bulb') + '<strong>Aki\'s tip:</strong> ' + esc(card.tip) + '</p>' : '') +
+      (card.tip ? '<p class="tip">' + site.icon('bulb') + '<strong>Tip:</strong> ' + esc(card.tip) + '</p>' : '') +
       (card.link ? '<a class="btn btn--block" href="' + esc(card.link.href) + '">' + esc(card.link.label) + '</a>' : '') +
       (card.type === 'sponsored' ? '<a class="btn btn--small" href="' + esc(card.href) + '" target="_blank" rel="sponsored noopener" data-sponsored-link>Learn more from ' + esc(card.sponsor) + ' ↗</a>' +
         '<p class="small-print">Sponsored. web3.toys checked this lesson but does not endorse the sponsor or any token. Not part of the quiz.</p>' : '');

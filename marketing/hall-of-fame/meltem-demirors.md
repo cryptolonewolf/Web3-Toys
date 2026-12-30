@@ -32,6 +32,6 @@ Fun fact about Meltem Demirors: Previously chief strategy officer at CoinShares.
 
 Only __% of players named @Melt_Dem from this clue: "Investor and speaker on digital assets". Can you? https://web3.toys/hall-of-fame/meltem-demirors/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @Melt_Dem is in it: investor and speaker on digital assets. Play it and tell me who I missed: https://web3.toys/hall-of-fame/meltem-demirors/

@@ -205,7 +205,7 @@ p {
 
 /* ---------- Pills and chips ---------- */
 
-/* Pill: header badges such as "Step 3 of 7" or "by BuildWithAki" */
+/* Pill: header badges such as "Step 3 of 7" or "by web3.toys" */
 .pill {
   display: inline-block;
   font-size: 13px;
@@ -1244,7 +1244,7 @@ a.toy-card:active {
 
 /* ---------- Toy player ---------- */
 
-/* Aki with a speech bubble */
+/* The mascot with a speech bubble */
 .guide {
   display: flex;
   align-items: flex-end;
@@ -5918,7 +5918,7 @@ a.ac-card:hover {
   40% { transform: translateY(-12px) rotate(-14deg); }
 }
 
-/* ---------- About Aki box (sidebar) ---------- */
+/* ---------- About box (sidebar) ---------- */
 
 .aki-box {
   display: grid;
@@ -8067,7 +8067,7 @@ body[data-tool-page] .tool-head.has-cover > .page-cover { margin-bottom: 8px; }
   .hub-head.has-cover > * { grid-column: 1; }
   .hub-head.has-cover > .page-cover { grid-column: 2; grid-row: 1 / span var(--cover-rows, 1); }
 }
-/* Aki says: the mascot with a speech bubble (empty lists, errors, wins). */
+/* Mascot says: the mascot with a speech bubble (empty lists, errors, wins). */
 .aki-says { display: flex; gap: 12px; align-items: flex-end; list-style: none; }
 .aki-says-face { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--white); border: var(--line-thin); object-fit: cover; object-position: top; }
 .aki-says-bubble { position: relative; flex: 1; min-width: 0; display: grid; gap: 6px; padding: 12px 14px; background: #fff8d6; border: var(--line-thin); border-radius: 16px 16px 16px 4px; box-shadow: var(--shadow-sm); }

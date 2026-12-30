@@ -39,17 +39,17 @@ export function email(lead: { name: string; kind: string; which: string }, site:
   const day1 = lead.which === 'day1';
   const subject = day1 ? `Your web3.toys request: one step left` : `Still want real players to test your product?`;
   const lines = day1
-    ? [`Hi ${first},`, `You started a request for ${w.name} on web3.toys yesterday. Your answers are saved: it takes about a minute to finish.`, `Questions first? Reply to this email and Aki will answer.`]
+    ? [`Hi ${first},`, `You started a request for ${w.name} on web3.toys yesterday. Your answers are saved: it takes about a minute to finish.`, `Questions first? Reply to this email and we will answer.`]
     : [`Hi ${first},`, `Just checking in on ${w.name}. If the timing is not right, no problem. If you would like a hand choosing a tier, reply here and we will sort it out together.`];
   const html = `<!doctype html><html><body style="margin:0;background:#FFF8E1;font-family:Arial,Helvetica,sans-serif;color:#1F1B2E">
 <div style="max-width:520px;margin:0 auto;padding:24px 16px">
 <p style="font-size:20px;font-weight:bold;margin:0 0 16px">web3.toys</p>
 ${lines.map((l) => `<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${esc(l)}</p>`).join('')}
 <p style="margin:20px 0"><a href="${link}" style="background:#1F1B2E;color:#FFD93D;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px;display:inline-block">${day1 ? 'Finish my request' : 'Pick up where I left off'}</a></p>
-<p style="font-size:15px;margin:0">Aki, web3.toys</p>
-<p style="font-size:12px;color:#5A5470;margin-top:28px">You get this because you started a request on web3.toys. <a href="${unsub}" style="color:#5A5470">No more of these emails</a>. Build With Aki, Dehradun, Uttarakhand, India.</p>
+<p style="font-size:15px;margin:0">The web3.toys team</p>
+<p style="font-size:12px;color:#5A5470;margin-top:28px">You get this because you started a request on web3.toys. <a href="${unsub}" style="color:#5A5470">No more of these emails</a>. web3.toys, India.</p>
 </div></body></html>`;
-  const text = `${lines.join('\n\n')}\n\n${link}\n\nAki, web3.toys\n\nNo more of these emails: ${unsub}`;
+  const text = `${lines.join('\n\n')}\n\n${link}\n\nThe web3.toys team\n\nNo more of these emails: ${unsub}`;
   return { subject, html, text };
 }
 

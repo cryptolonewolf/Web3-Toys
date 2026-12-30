@@ -57,7 +57,7 @@
             return '<li><span class="chip">Tester ' + c.tester + ' · ' + WORD[c.outcome] + '</span> "' + esc(c.text) + '"' + (shot ? '<a href="' + esc(shot) + '" target="_blank" rel="noopener"><img class="trep-shot" src="' + esc(shot) + '" alt="Screenshot from tester ' + c.tester + '" loading="lazy" /></a>' : '') + '</li>';
           }).join('') + '</ul>' : '') + '</section>';
       }).join('') +
-      '<footer class="trep-foot small-print">Testers used testnets or fresh empty wallets only. Report by web3.toys · Build With Aki</footer></article>';
+      '<footer class="trep-foot small-print">Testers used testnets or fresh empty wallets only. Report by web3.toys</footer></article>';
   }
 
   function print(body) {

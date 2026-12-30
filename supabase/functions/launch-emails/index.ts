@@ -84,7 +84,7 @@ ${/^tool-/.test(t.id) ? '' : `<img src="${img}" width="528" alt="${esc(t.title)}
 <p style="font-size:15px;line-height:1.5;margin:0 0 8px">${lead}</p>
 ${bird ? `<p style="font-size:15px;line-height:1.5;margin:0 0 16px;font-weight:bold">${esc(bird)}</p>` : ''}
 <p style="margin:20px 0"><a href="${t.link}" style="background:#1F1B2E;color:#FFD93D;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px;display:inline-block">${kind === 'day_before' ? 'See it' : /^tool-/.test(t.id) ? 'Open it' : 'Play now'}</a></p>
-<p style="font-size:12px;color:#5A5470;line-height:1.5;margin-top:28px">Educational only. Not financial advice.<br>You get this because you tapped Notify me for this toy. <a href="${unsub}" style="color:#5A5470">Unsubscribe</a>.<br>Build With Aki, Dehradun, Uttarakhand, India.</p>
+<p style="font-size:12px;color:#5A5470;line-height:1.5;margin-top:28px">Educational only. Not financial advice.<br>You get this because you tapped Notify me for this toy. <a href="${unsub}" style="color:#5A5470">Unsubscribe</a>.<br>web3.toys, India.</p>
 </div></body></html>`;
   const text = `${t.title}\n\n${t.hook}\n\n${lead.replace(/&[a-z]+;/g, ' ')}\n${bird}\n\n${t.link}\n\nUnsubscribe: ${unsub}`;
   return { subject, html, text };

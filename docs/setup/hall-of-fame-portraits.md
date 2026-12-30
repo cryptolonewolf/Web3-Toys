@@ -6,12 +6,12 @@ are ready, a few at a time.
 
 ## Style
 
-Match the Aki mascot (`assets/mascot/aki.webp`): a hand-drawn coloured-pencil
+Use a hand-drawn coloured-pencil
 sketch, loose scribbled hatching, dark outlines, warm skin tones, bright pink,
 blue and yellow accents, head and shoulders, friendly expression, plain white
 or transparent background.
 
-Prompt to start from (attach `aki.webp` as the style reference):
+Prompt to start from (attach any existing portrait from images/people as the style reference):
 
 > Hand-drawn coloured-pencil portrait sketch of [NAME], head and shoulders,
 > friendly expression, loose scribbled hatching, bold dark outlines, warm

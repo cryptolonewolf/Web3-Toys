@@ -32,7 +32,7 @@ Fun fact about Emilie Choi: Joined Coinbase from LinkedIn in 2018. @emiliemc is 
 
 Only __% of players named @emiliemc from this clue: "Runs operations and acquisitions at the largest US exchange". Can you? https://web3.toys/hall-of-fame/emilie-choi/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @emiliemc is in it: runs operations and acquisitions at the largest US exchange. Play it and tell me who I missed: https://web3.toys/hall-of-fame/emilie-choi/
 

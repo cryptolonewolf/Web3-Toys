@@ -49,7 +49,7 @@ Early Bird: the first 1,000 to earn each one get a numbered spot and 2x coins ðŸ
 Start here: https://web3.toys
 ```
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 ```
 Today I launched web3.toys.

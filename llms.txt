@@ -41,7 +41,7 @@ Key facts for agents:
 - [Project Quests](https://web3.toys/academy/): a short course and quiz about your project; players who pass wear your badge. Starter $119 (4 lessons), Standard $209 (6 lessons), Featured $299 (8 lessons). Live Quests include Pump.fun, Zora, Clanker, Four.meme and Raydium LaunchLab.
 - [Test Your Product](https://web3.toys/test-your-product/): real people test your web3 product before launch. Quick Test $299 (5 days), Standard $899 (about 1 week), Launch Ready $1,799 (about 2 weeks).
 - [Advertise / Sponsor a Toy](https://web3.toys/advertise/): put your project on a toy that fits it, from $120 a month for one toy up to $900 for site-wide. Always labelled "Sponsored".
-- [Book a Call](https://web3.toys/book-a-call/): a 30-minute call with Aki, $49.
+- [Book a Call](https://web3.toys/book-a-call/): a 30-minute call, $49.
 - [Work with us](https://web3.toys/work-with-us/): ask for a custom toy or Quest.
 - [Builder tools](https://web3.toys/builder/): free tools for founders: tokenomics planner, market cap vs FDV, launch budget, pitch deck, cap table, agreements, meme kit, KOL scorecard, airdrop planner, links checker, gas converter and launch checklist.
 
@@ -53,7 +53,7 @@ Key facts for agents:
 ## About
 
 - [About](https://web3.toys/about/): who runs web3.toys.
-- [Books by Aki](https://web3.toys/books/): short, plain books about crypto and web3.
+- [Books](https://web3.toys/books/): short, plain books about crypto and web3.
 - [Contact](https://web3.toys/contact/)
 
 ## Optional

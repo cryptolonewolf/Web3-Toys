@@ -402,7 +402,7 @@
       ? Promise.all([document.fonts.load('700 60px Fredoka'), document.fonts.load('800 40px Nunito')]).catch(function () {})
       : Promise.resolve();
     // The player's own cartoon avatar (the one on their account, or one made
-    // from their name), not Aki: the certificate is theirs.
+    // from their name), not the site: the certificate is theirs.
     var mascot = new Promise(function (resolve) {
       var A = window.Web3Auth;
       var prof = A && A.profile && A.profile();
@@ -444,7 +444,7 @@
       if (icon) ctx.drawImage(icon, 108, 90, 100, 100);
       ctx.fillText('web3.toys', icon ? 218 : 120, 110);
       ctx.font = '800 32px ' + BODY;
-      var by = opts.premium ? '' : 'by BuildWithAki';
+      var by = opts.premium ? '' : 'by web3.toys';
       if (by) {
         var bw = ctx.measureText(by).width + 56;
         ctx.fillStyle = '#FFFFFF';

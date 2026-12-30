@@ -32,6 +32,6 @@ Fun fact about Andreas Antonopoulos: Known for talks that explain Bitcoin to non
 
 Only __% of players named @aantonop from this clue: "Wrote Mastering Bitcoin, a standard technical guide". Can you? https://web3.toys/hall-of-fame/andreas-antonopoulos/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @aantonop is in it: wrote Mastering Bitcoin, a standard technical guide. Play it and tell me who I missed: https://web3.toys/hall-of-fame/andreas-antonopoulos/

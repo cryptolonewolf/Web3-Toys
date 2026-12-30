@@ -32,6 +32,6 @@ Fun fact about Illia Polosukhin: Coauthored Attention Is All You Need, the paper
 
 Only __% of players named @ilblackdragon from this clue: "Combines AI and blockchain in one ecosystem". Can you? https://web3.toys/hall-of-fame/illia-polosukhin/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @ilblackdragon is in it: combines AI and blockchain in one ecosystem. Play it and tell me who I missed: https://web3.toys/hall-of-fame/illia-polosukhin/

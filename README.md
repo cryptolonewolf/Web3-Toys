@@ -1,7 +1,7 @@
 # web3.toys
 
 Free five minute toys that teach crypto and web3, each with a quiz and a
-certificate. By BuildWithAki. Educational only, not financial advice.
+certificate. By web3.toys. Educational only, not financial advice.
 
 It is a plain website (HTML, CSS and JavaScript) plus three tiny server
 functions on Vercel that mark quizzes and check certificates. No framework, no
@@ -11,12 +11,12 @@ database, no login, nothing to install.
 
 | Folder or file | What it is |
 | --- | --- |
-| `config.js` | Your settings: email signup form address, Book a call with Aki link, mascot pictures, analytics. |
+| `config.js` | Your settings: email signup form address, Book a call link, mascot pictures, analytics. |
 | `index.html` | The home page with four sections: Games, For Beginners, For Degens and For Pros. |
 | `crypto-in-5/`, `getting-started/`, `dont-lose-money/`, `earn-small/` | The four Getting Started toys: Genesis Block, Not Your Keys, Don't Get Rekt and Stack Sats. |
 | `builder/` | The Tools section for builders, one folder per tool. |
 | `academy/` | The Project Academy: courses, the course page and List your project. |
-| `real-toys/`, `books/`, `about/`, `book-a-call/` | Real Toys, Books by Aki, About Aki and Book a Call. |
+| `real-toys/`, `books/`, `about/`, `book-a-call/` | Real Toys, Books, About and Book a Call. |
 | `js/site.js` | The top menu, footer links, logo, icons and fun effects. The menu list is at the top. |
 | `progress/` | My Progress: rank and certificates. |
 | `verify/` | Where anyone can check a certificate. |
@@ -51,7 +51,7 @@ verifying.
 
 - `signup.endpoint`: the form address from your email tool. Until then the
   signup box says signups open soon. The site never stores emails itself.
-- `bookCallUrl`: your booking page for Book a call with Aki.
+- `bookCallUrl`: your booking page for Book a call.
 - `mascot`: which picture shows for each mood (grin, thinking, worried,
   celebrating) and the signed one on About. All pictures live in
   `assets/mascot/`. To use a new drawing, save it there (a PNG or WEBP with a
@@ -165,7 +165,7 @@ a `_help` line explaining it.
 | Shop panel on each toy page | `data/shop.json` (leave `url` empty and the button says Coming soon) |
 | Books page | `data/books.json` |
 | Real Toys page | `data/real-toys.json` |
-| About Aki page | `data/about.json` (replace the lines starting with TODO) |
+| About page | `data/about.json` (replace the lines starting with TODO) |
 | Book a Call page | `data/book-a-call.json` (the button uses `bookCallUrl` in `config.js`) |
 
 ### Toy names, fonts and colours

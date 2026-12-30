@@ -58,7 +58,7 @@
   function render(html, opts) {
     opts = opts || {};
     app.innerHTML = html;
-    pill.textContent = opts.pill || 'by BuildWithAki';
+    pill.textContent = opts.pill || 'by web3.toys';
     pill.className = 'pill' + (opts.pillColor ? ' is-' + opts.pillColor : '');
 
     progress.hidden = !opts.step;

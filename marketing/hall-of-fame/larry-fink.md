@@ -32,6 +32,6 @@ Fun fact about Larry Fink: Called Bitcoin an index of money laundering in 2017 a
 
 Only __% of players named Larry Fink from this clue: "His firm's Bitcoin ETF brought traditional finance into crypto". Can you? https://web3.toys/hall-of-fame/larry-fink/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. Larry Fink is in it: his firm's Bitcoin ETF brought traditional finance into crypto. Play it and tell me who I missed: https://web3.toys/hall-of-fame/larry-fink/

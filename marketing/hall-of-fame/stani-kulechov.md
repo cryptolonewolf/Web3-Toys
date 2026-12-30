@@ -32,6 +32,6 @@ Fun fact about Stani Kulechov: Started in 2017 as ETHLend before becoming Aave. 
 
 Only __% of players named @StaniKulechov from this clue: "Built one of the largest decentralized lending protocols". Can you? https://web3.toys/hall-of-fame/stani-kulechov/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @StaniKulechov is in it: built one of the largest decentralized lending protocols. Play it and tell me who I missed: https://web3.toys/hall-of-fame/stani-kulechov/

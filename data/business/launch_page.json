@@ -1,5 +1,5 @@
 {
-  "_help": "Words for /launch-your-toy/ (js/biz-launch.js, built with js/biz-kit.js). Prices, the guarantee and add-ons: toy_tiers.json. examples: made-up concepts with 30 second demos (js/biz-demos.js). video.src: a video file to replace the placeholder. caseStudies: hidden while empty; real ones only. who: Talk to Aki uses social.x and social.telegram from config.js.",
+  "_help": "Words for /launch-your-toy/ (js/biz-launch.js, built with js/biz-kit.js). Prices, the guarantee and add-ons: toy_tiers.json. examples: made-up concepts with 30 second demos (js/biz-demos.js). video.src: a video file to replace the placeholder. caseStudies: hidden while empty; real ones only. who: Talk to us uses social.x and social.telegram from config.js.",
   "review": true,
   "label": "For projects",
   "title": "Don't pay for posts. Let people play your product.",
@@ -177,9 +177,9 @@
   },
   "who": {
     "title": "Who runs this",
-    "name": "Run by Aki, building in web3 since 2019",
+    "name": "Built by people working in web3 since 2019",
     "line": "I design every toy with you and review it before it goes live.",
-    "talk": "Talk to Aki"
+    "talk": "Talk to us"
   },
   "caseTitle": "Case studies",
   "caseStudies": [],

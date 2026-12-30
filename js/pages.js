@@ -190,7 +190,7 @@
     document.addEventListener('web3toys:pro', function () { proBooks(data); });
   }
 
-  // ---------- About Aki ----------
+  // ---------- About ----------
 
   function about(data) {
     var links = data.links.filter(function (l) { return l.url; });
@@ -202,14 +202,14 @@
     app.innerHTML =
       '<section class="card card--hero stack">' +
       '<p class="label">' + esc(data.label) + '</p><h1 class="title-xl">' + esc(data.title) + '</h1>' +
-      site.mascotImg('signed', 'about-photo', 320, 'Drawing of Aki in amber sunglasses, signed Build with Aki') + '</section>' +
+      site.mascotImg('signed', 'about-photo', 320, 'The web3.toys mascots') + '</section>' +
       (paras.length ? '<section class="card stack stack--tight">' + paras.map(function (p) { return '<p class="text text--ink">' + words(p) + '</p>'; }).join('') + '</section>' : '') +
       (facts.length ? '<section class="card stack stack--tight"><h2 class="title-md">' + esc(data.factsTitle) + '</h2>' +
       '<ul class="lesson-points">' + facts.map(function (f) { return '<li>' + words(f) + '</li>'; }).join('') + '</ul></section>' : '') +
       (links.length ? '<div class="btn-row">' + links.map(function (l) {
         return '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
       }).join('') + '</div>' : '') +
-      '<a class="btn btn--ink btn--block" href="../book-a-call/">' + site.icon('call') + 'Book a call with Aki</a>';
+      '<a class="btn btn--ink btn--block" href="../book-a-call/">' + site.icon('call') + 'Book a call</a>';
   }
 
   // ---------- Book a Call ----------

@@ -85,7 +85,7 @@
     ctx.font = '700 60px ' + DISPLAY;
     ctx.fillText(SITE.site || 'web3.toys', x + pad, y + pad);
     ctx.font = '800 34px ' + BODY;
-    var by = 'by ' + (SITE.byline || 'BuildWithAki');
+    var by = 'by ' + (SITE.byline || 'web3.toys');
     var bw = ctx.measureText(by).width + 56;
     var bx = x + w - pad - bw;
     ctx.fillStyle = '#FFFFFF';

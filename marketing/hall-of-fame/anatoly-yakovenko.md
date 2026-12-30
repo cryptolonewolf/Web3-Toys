@@ -33,6 +33,6 @@ Fun fact about Anatoly Yakovenko: Previously worked at Qualcomm. @aeyakovenko is
 
 Only __% of players named @aeyakovenko from this clue: "Invented Proof of History, which timestamps transactions to speed up the chain". Can you? https://web3.toys/hall-of-fame/anatoly-yakovenko/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @aeyakovenko is in it: invented Proof of History, which timestamps transactions to speed up the chain. Play it and tell me who I missed: https://web3.toys/hall-of-fame/anatoly-yakovenko/

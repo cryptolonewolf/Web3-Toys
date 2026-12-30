@@ -4,7 +4,7 @@
 window.WEB3TOYS_CONFIG = {
   site: 'web3.toys',
   siteUrl: 'https://web3.toys',
-  byline: 'BuildWithAki',
+  byline: 'web3.toys',
 
   // EMAIL SIGNUP. Paste the form "action" address from your email tool, and
   // the name of its email field. While empty, the form says signups open soon.
@@ -23,7 +23,7 @@ window.WEB3TOYS_CONFIG = {
   // time button that opens calUrl. Leave calUrl empty to show "opens soon".
   call: {
     mode: 'calcom',
-    calUrl: 'https://cal.com/buildwithaki/web3-consultation',
+    calUrl: '',
     product: 'call-30',
   },
 
@@ -75,8 +75,8 @@ window.WEB3TOYS_CONFIG = {
   // Shown on the Contact page (Razorpay asks for these).
   contact: {
     email: 'hi@web3.toys',
-    business: 'Build With Aki',
-    address: 'Dehradun, Uttarakhand, India',
+    business: 'web3.toys',
+    address: 'India',
   },
 
   // COINS. How many coins each action earns. Each one counts once per toy.
@@ -96,11 +96,11 @@ window.WEB3TOYS_CONFIG = {
   // for a mood, save it in that folder and put its file name here. If a
   // picture is missing, a simple placeholder drawing shows instead.
   mascot: {
-    grin: 'assets/mascot/aki.webp',
-    thinking: 'assets/mascot/aki.webp',
-    worried: 'assets/mascot/aki.webp',
-    celebrating: 'assets/mascot/aki.webp',
-    signed: 'assets/mascot/aki-signed.webp',
+    grin: 'assets/mascot/guide-grin.webp',
+    thinking: 'assets/mascot/guide-thinking.webp',
+    worried: 'assets/mascot/guide-worried.webp',
+    celebrating: 'assets/mascot/guide-celebrating.webp',
+    signed: 'assets/mascot/guide-duo.webp',
   },
 
   // Older toys (Spot the Scam, the simulator) also use these.

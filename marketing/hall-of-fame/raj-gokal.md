@@ -32,6 +32,6 @@ Fun fact about Raj Gokal: Solana is named after Solana Beach, a surf town in Cal
 
 Only __% of players named @rajgokal from this clue: "Helped build the company and ecosystem around Solana". Can you? https://web3.toys/hall-of-fame/raj-gokal/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @rajgokal is in it: helped build the company and ecosystem around Solana. Play it and tell me who I missed: https://web3.toys/hall-of-fame/raj-gokal/

@@ -37,7 +37,7 @@ const send = async (ev: unknown, sig?: string) => {
 const booking = (trigger: string, extra: Record<string, unknown> = {}) => ({
   triggerEvent: trigger,
   createdAt: '2026-11-03T10:00:00Z',
-  payload: { uid: 'bk1', title: '30 minute call with Aki', startTime: '2026-11-10T09:00:00Z', endTime: '2026-11-10T09:30:00Z', attendees: [{ name: 'Sam', email: 'sam@x.com' }], price: 4900, currency: 'usd', ...extra },
+  payload: { uid: 'bk1', title: '30 minute call', startTime: '2026-11-10T09:00:00Z', endTime: '2026-11-10T09:30:00Z', attendees: [{ name: 'Sam', email: 'sam@x.com' }], price: 4900, currency: 'usd', ...extra },
 });
 
 Deno.test('ignores notices without the right signature', async () => {

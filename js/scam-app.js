@@ -95,7 +95,7 @@
       '<span class="choice-title">Check a message</span>' +
       '<span class="choice-desc">Paste a message you got and see what feels fake. It never leaves your device.</span></button>' +
       '</div>',
-      { text: 'by BuildWithAki' }
+      { text: 'by web3.toys' }
     );
     on('[data-play]', newGame);
     on('[data-check]', function () { checker(); });

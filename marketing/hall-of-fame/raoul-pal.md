@@ -32,6 +32,6 @@ Fun fact about Raoul Pal: Previously a hedge fund sales head at Goldman Sachs. @
 
 Only __% of players named @RaoulGMI from this clue: "Macro investor who argues crypto follows global liquidity cycles". Can you? https://web3.toys/hall-of-fame/raoul-pal/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @RaoulGMI is in it: macro investor who argues crypto follows global liquidity cycles. Play it and tell me who I missed: https://web3.toys/hall-of-fame/raoul-pal/

@@ -32,6 +32,6 @@ Fun fact about Ben Goertzel: Was chief scientist at Hanson Robotics, the maker o
 
 Only __% of players named @bengoertzel from this clue: "Helped popularize the term artificial general intelligence". Can you? https://web3.toys/hall-of-fame/ben-goertzel/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @bengoertzel is in it: helped popularize the term artificial general intelligence. Play it and tell me who I missed: https://web3.toys/hall-of-fame/ben-goertzel/

@@ -27,7 +27,7 @@
    "item": "(whole file)",
    "label": "Turn your product into a Quest.",
    "note": "Words for the List your Quest page (academy/list-your-project/, js/academy-list.js, built with js/biz-kit.js). Packages and prices: data/work.json (points) and data/products.json (course-4, course-6, ",
-   "hash": "61786f11aa5c"
+   "hash": "0f7afc986524"
   },
   {
    "file": "data/academy/pumpfun.json",
@@ -55,7 +55,7 @@
    "item": "(whole file)",
    "label": "Sponsor a toy people actually play.",
    "note": "Words for /advertise/ (js/biz-advertise.js). Prices, toys that take rounds, allowed categories and rules are in ad_slots.json. audience: only true lines. Add real numbers (monthly players, certificate",
-   "hash": "73370ee0e1f8"
+   "hash": "d4ee848c1588"
   },
   {
    "file": "data/business/affiliate.json",
@@ -69,7 +69,7 @@
    "item": "(whole file)",
    "label": "Don't pay for posts. Let people play your product.",
    "note": "Words for /launch-your-toy/ (js/biz-launch.js, built with js/biz-kit.js). Prices, the guarantee and add-ons: toy_tiers.json. examples: made-up concepts with 30 second demos (js/biz-demos.js). video.sr",
-   "hash": "91d7d9b36bbd"
+   "hash": "fb2b4401c5ba"
   },
   {
    "file": "data/business/pages.json",
@@ -90,7 +90,7 @@
    "item": "(whole file)",
    "label": "Test it before launch.",
    "note": "Words for /test-your-product/ (js/biz-test.js). Prices, deposits, the guarantee and the founding offer are in test_tiers.json. sample: made-up data for the preview and the full sample report (always l",
-   "hash": "49e6510db852"
+   "hash": "06a3b80895c2"
   },
   {
    "file": "data/business/test_tiers.json",
@@ -293,525 +293,525 @@
    "item": "2026-blur",
    "label": "Blur",
    "note": "",
-   "hash": "440919a4f31b"
+   "hash": "d4e42f772e9d"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-abstract",
    "label": "Abstract",
    "note": "",
-   "hash": "6dc0cc967eba"
+   "hash": "1cbffd5913d7"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-blast",
    "label": "Blast",
    "note": "",
-   "hash": "5ad4b4fff471"
+   "hash": "3b608f3c66f9"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-neon-evm",
    "label": "Neon EVM",
    "note": "",
-   "hash": "bf295fb2a3ad"
+   "hash": "1d1b85298a27"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-oneswap",
    "label": "OneSwap",
    "note": "",
-   "hash": "f1ab8c40b46a"
+   "hash": "f5438d6eb3d8"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-coinex-smart-chain",
    "label": "CoinEx Smart Chain",
    "note": "",
-   "hash": "61818f7ac755"
+   "hash": "e48817eee9d9"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-coinex",
    "label": "CoinEx",
    "note": "",
-   "hash": "4a45091ba913"
+   "hash": "277875e583e9"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-balancer",
    "label": "Balancer",
    "note": "",
-   "hash": "116f28a1e65f"
+   "hash": "2a14ae2821db"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-router-protocol",
    "label": "Router Protocol",
    "note": "",
-   "hash": "98a9d3e04e5f"
+   "hash": "214468962c2f"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-full-sail",
    "label": "Full Sail",
    "note": "",
-   "hash": "3f14b1554e69"
+   "hash": "b6a6b7ad66b2"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-lisk-chain",
    "label": "Lisk Chain",
    "note": "",
-   "hash": "e21277172fa6"
+   "hash": "5b49f7282578"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-shipyard-ipfs",
    "label": "Shipyard (IPFS)",
    "note": "",
-   "hash": "fe0602850469"
+   "hash": "44dfeedfb1b6"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-paystream",
    "label": "Paystream",
    "note": "",
-   "hash": "73bb54cc83d2"
+   "hash": "6e4b7463c45f"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-trepa",
    "label": "Trepa",
    "note": "",
-   "hash": "91098f0cab19"
+   "hash": "ce147a50825a"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-fireplace",
    "label": "Fireplace",
    "note": "",
-   "hash": "fd90b9e8a062"
+   "hash": "4a9f78ac0c2b"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-step-app",
    "label": "Step App",
    "note": "",
-   "hash": "16051b837cd8"
+   "hash": "2572e9b1a573"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-proof-of-play",
    "label": "Proof of Play",
    "note": "",
-   "hash": "b6983fb18ed9"
+   "hash": "3c91a475bb97"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-poap",
    "label": "POAP",
    "note": "",
-   "hash": "8c47ab3dbfa6"
+   "hash": "e0a51ba91749"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-bitmart",
    "label": "BitMart",
    "note": "",
-   "hash": "e6d28948b257"
+   "hash": "5143b967ae24"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-dango",
    "label": "Dango",
    "note": "",
-   "hash": "2abec41bba03"
+   "hash": "5532f1a201d9"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-bitmex",
    "label": "BitMEX",
    "note": "",
-   "hash": "11bb48a0b502"
+   "hash": "7799b98e378d"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-odos",
    "label": "ODOS",
    "note": "",
-   "hash": "9f15c4026406"
+   "hash": "2375c197e3be"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-secondfi",
    "label": "SecondFi",
    "note": "",
-   "hash": "f7a61de5ba90"
+   "hash": "af1e12a09715"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-zapper",
    "label": "Zapper",
    "note": "",
-   "hash": "cb00668da93a"
+   "hash": "4a8d43b32330"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-xenea",
    "label": "Xenea",
    "note": "",
-   "hash": "3b0570822620"
+   "hash": "59e135f19666"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-ctrl-wallet",
    "label": "Ctrl Wallet",
    "note": "",
-   "hash": "79152ccc688a"
+   "hash": "b685bd0c1b85"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-ascendex",
    "label": "AscendEX",
    "note": "",
-   "hash": "9e7dff119910"
+   "hash": "06fa9092998e"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-polygon-zkevm",
    "label": "Polygon zkEVM",
    "note": "",
-   "hash": "596aa05b07e1"
+   "hash": "cc8f97205cef"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-loopring",
    "label": "Loopring",
    "note": "",
-   "hash": "bcda5d5e05a4"
+   "hash": "e6776ca28e7c"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-sophon",
    "label": "Sophon",
    "note": "",
-   "hash": "98374ce37943"
+   "hash": "671b3c5f1e67"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-ionic",
    "label": "Ionic",
    "note": "",
-   "hash": "d0de73080a00"
+   "hash": "874128e96845"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-soundness",
    "label": "Soundness",
    "note": "",
-   "hash": "965a3a0bc077"
+   "hash": "d210ed09ed87"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-powerloom",
    "label": "Powerloom",
    "note": "",
-   "hash": "81669d3fa90f"
+   "hash": "fbf148ba149e"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-satori",
    "label": "Satori",
    "note": "",
-   "hash": "5b1c9a1be415"
+   "hash": "f6c6672d8160"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-swell",
    "label": "Swell",
    "note": "",
-   "hash": "b43a7103bdbc"
+   "hash": "9a173edb3873"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-ventuals",
    "label": "Ventuals",
    "note": "",
-   "hash": "2deb9944e19d"
+   "hash": "3e75fef1e073"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-fishing-frenzy",
    "label": "Fishing Frenzy",
    "note": "",
-   "hash": "c9fe6940ce71"
+   "hash": "96d51531476c"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-pudgy-party",
    "label": "Pudgy Party",
    "note": "",
-   "hash": "7a92506e67c5"
+   "hash": "afd32c224007"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-botanix",
    "label": "Botanix",
    "note": "",
-   "hash": "92fa7a972aea"
+   "hash": "156fafc8f61a"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-hyli",
    "label": "Hyli",
    "note": "",
-   "hash": "7b638a25a49b"
+   "hash": "3c6341be0725"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-radiant-capital",
    "label": "Radiant Capital",
    "note": "",
-   "hash": "fea4b84e7710"
+   "hash": "1c63d7da4a4c"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-zero-network",
    "label": "Zero Network",
    "note": "",
-   "hash": "2ec0b9872be1"
+   "hash": "63b94d77d2cf"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-everclear",
    "label": "Everclear",
    "note": "",
-   "hash": "d11fd836693d"
+   "hash": "28ba1bd729b9"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-syndicate",
    "label": "Syndicate",
    "note": "",
-   "hash": "302dea54c13a"
+   "hash": "b64c3c23d40c"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-fantasy",
    "label": "Fantasy",
    "note": "",
-   "hash": "c26d98dfeaef"
+   "hash": "954911dfa5c1"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-legend",
    "label": "Legend",
    "note": "",
-   "hash": "502450928640"
+   "hash": "38dbb4145512"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-phi",
    "label": "Phi",
    "note": "",
-   "hash": "eaefa0d7a0ed"
+   "hash": "1830bf6946a7"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-carrot",
    "label": "Carrot",
    "note": "",
-   "hash": "3f7657d23412"
+   "hash": "b068e7562eb2"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-genso-online",
    "label": "Genso Online",
    "note": "",
-   "hash": "c968e8e0b847"
+   "hash": "ba716f570f10"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-luckio",
    "label": "Luckio",
    "note": "",
-   "hash": "9e32b6c06132"
+   "hash": "e062b0ac79ea"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-mint-blockchain",
    "label": "Mint Blockchain",
    "note": "",
-   "hash": "f48d266fb477"
+   "hash": "9a18b6206ead"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-xociety",
    "label": "XOCIETY",
    "note": "",
-   "hash": "3cf83e7495d0"
+   "hash": "2d06f2704f73"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-77-bit",
    "label": "77-Bit",
    "note": "",
-   "hash": "16a2717c452c"
+   "hash": "b41ba4961ec8"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-opulous",
    "label": "Opulous",
    "note": "",
-   "hash": "ef45a651df56"
+   "hash": "926facb684d3"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-foundation",
    "label": "Foundation",
    "note": "",
-   "hash": "d70eeeed5306"
+   "hash": "d8b4497c38dd"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-pixel-heroes-adventure",
    "label": "Pixel Heroes Adventure",
    "note": "",
-   "hash": "b187482f029f"
+   "hash": "46465b634f38"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-megaphone",
    "label": "Megaphone",
    "note": "",
-   "hash": "9d8fccadd162"
+   "hash": "acee4ab433d5"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-seamless-protocol",
    "label": "Seamless Protocol",
    "note": "",
-   "hash": "e6eddb36be8a"
+   "hash": "1652f1675e5a"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-dmail",
    "label": "Dmail",
    "note": "",
-   "hash": "ab996b360344"
+   "hash": "713e83bebd8a"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-leap-wallet",
    "label": "Leap Wallet",
    "note": "",
-   "hash": "c121d2f5ccc9"
+   "hash": "0eb4ad9dbce7"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-intergaze",
    "label": "Intergaze",
    "note": "",
-   "hash": "cd1ee6de67b0"
+   "hash": "d75e52269f52"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-magic-eden-wallet",
    "label": "Magic Eden Wallet",
    "note": "",
-   "hash": "7f48675e3ac4"
+   "hash": "d242cbccb426"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-yupp-ai",
    "label": "Yupp AI",
    "note": "",
-   "hash": "0a1b1c50a208"
+   "hash": "75235467bb1c"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-milkyway",
    "label": "MilkyWay",
    "note": "",
-   "hash": "8ac07a2b0d5d"
+   "hash": "c7597bb3e234"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-tally",
    "label": "Tally",
    "note": "",
-   "hash": "fa6b994e6c30"
+   "hash": "29a278b0ee7b"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-blockfills",
    "label": "BlockFills",
    "note": "",
-   "hash": "d5140de68ec1"
+   "hash": "e7aa9ec265fa"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-datahaven",
    "label": "DataHaven",
    "note": "",
-   "hash": "e35aca15a9e1"
+   "hash": "f21f9c8960dc"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-angle-protocol",
    "label": "Angle Protocol",
    "note": "",
-   "hash": "504e2e632e36"
+   "hash": "ed4cb88bac25"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-step-finance",
    "label": "Step Finance",
    "note": "",
-   "hash": "b9014fecf4b9"
+   "hash": "5c4ad278fc78"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-remora-markets",
    "label": "Remora Markets",
    "note": "",
-   "hash": "468431688245"
+   "hash": "9da2eb0e938c"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-parsec",
    "label": "Parsec",
    "note": "",
-   "hash": "732525442472"
+   "hash": "e93bfe1f5f9b"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-zerolend",
    "label": "ZeroLend",
    "note": "",
-   "hash": "b7795ff58e8f"
+   "hash": "70d8d0cd46d9"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-polynomial",
    "label": "Polynomial",
    "note": "",
-   "hash": "a4545b4fb4a8"
+   "hash": "964522a5b9cc"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-entropy",
    "label": "Entropy",
    "note": "",
-   "hash": "5f0429615ecd"
+   "hash": "bef25633db76"
   },
   {
    "file": "data/dead_projects.json",
    "item": "2026-slingshot",
    "label": "Slingshot",
    "note": "",
-   "hash": "090e0deae8da"
+   "hash": "209b1e5865c9"
   },
   {
    "file": "data/hacks.json",
@@ -916,7 +916,7 @@
    "item": "(whole file)",
    "label": "Giveaway rules",
    "note": "The Giveaway rules page, linked from giveaway posts on Instagram, YouTube and X. Plain-English draft: have a lawyer check it. Change the dates and numbers here before a giveaway opens, never while it ",
-   "hash": "2abc92e15492"
+   "hash": "eaa9e2f4463a"
   },
   {
    "file": "data/legal/privacy.json",
@@ -937,7 +937,7 @@
    "item": "(whole file)",
    "label": "Terms of use",
    "note": "The Terms page. Plain-English draft: have a lawyer check it before taking payments. Lines starting with TODO are placeholders.",
-   "hash": "99b7eec7a36b"
+   "hash": "1c80553526cf"
   },
   {
    "file": "data/prices/ADA.json",
@@ -1063,7 +1063,7 @@
    "item": "(whole file)",
    "label": "data/products.json",
    "note": "Everything that can be bought. id: short, no spaces. type: book, report, certificate, export, call or project (what it is; project is a Work with us request, paid after the request form). usd and inr:",
-   "hash": "d401bf6bfc81"
+   "hash": "2ba3ee47c933"
   },
   {
    "file": "data/releases.json",

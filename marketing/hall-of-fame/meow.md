@@ -32,6 +32,6 @@ Fun fact about Meow: Operates under a pseudonym. @weremeow is one of the 50 Web3
 
 Only __% of players named @weremeow from this clue: "Built Jupiter, Solana's leading swap aggregator". Can you? https://web3.toys/hall-of-fame/meow/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @weremeow is in it: built Jupiter, Solana's leading swap aggregator. Play it and tell me who I missed: https://web3.toys/hall-of-fame/meow/

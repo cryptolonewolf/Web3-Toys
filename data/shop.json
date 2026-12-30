@@ -1,6 +1,6 @@
 {
-  "_help": "The shop panel on each toy page (right side on computers, under the toy on phones). Items are listed per toy id; 'default' is used for any page without its own list; an empty list (like academy) shows only the About Aki box. Each item: kind (Report, Book or Service), title, blurb, price (like \"$9\" or \"Free\"), coins (optional: the coin price, shown as a second price), url (the page where people buy or book; leave it empty and the button says Coming soon), button (the button words), cover (a picture in assets/, or leave it out for a drawn cover) and color (blue, coral, mint, violet or yellow) and icon (report, book, call, key, shield, coin, block, star, rocket) for the drawn cover. Items without a url are hidden until you add the link.",
-  "heading": "Aki's shop",
+  "_help": "The shop panel on each toy page (right side on computers, under the toy on phones). Items are listed per toy id; 'default' is used for any page without its own list; an empty list (like academy) shows only the About box. Each item: kind (Report, Book or Service), title, blurb, price (like \"$9\" or \"Free\"), coins (optional: the coin price, shown as a second price), url (the page where people buy or book; leave it empty and the button says Coming soon), button (the button words), cover (a picture in assets/, or leave it out for a drawn cover) and color (blue, coral, mint, violet or yellow) and icon (report, book, call, key, shield, coin, block, star, rocket) for the drawn cover. Items without a url are hidden until you add the link.",
+  "heading": "Shop",
   "line": "Go deeper on this toy.",
   "default": [
     {

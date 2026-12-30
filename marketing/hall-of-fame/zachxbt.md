@@ -32,6 +32,6 @@ Fun fact about ZachXBT: Stays anonymous while tracing stolen funds. @zachxbt is 
 
 Only __% of players named @zachxbt from this clue: "Exposes scams, rug pulls and hacks". Can you? https://web3.toys/hall-of-fame/zachxbt/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @zachxbt is in it: exposes scams, rug pulls and hacks. Play it and tell me who I missed: https://web3.toys/hall-of-fame/zachxbt/

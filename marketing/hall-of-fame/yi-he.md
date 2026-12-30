@@ -32,7 +32,7 @@ Fun fact about Yi He: Was named joint CEO of Binance in December 2025. @heyibina
 
 Only __% of players named @heyibinance from this clue: "Marketing and growth leader behind Binance's global reach". Can you? https://web3.toys/hall-of-fame/yi-he/
 
-## Founder post (@BuildWithAki)
+## Founder post (your own account)
 
 Building web3.toys, I made a game about the people who built web3. @heyibinance is in it: marketing and growth leader behind Binance's global reach. Play it and tell me who I missed: https://web3.toys/hall-of-fame/yi-he/
 
