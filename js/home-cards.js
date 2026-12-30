@@ -47,6 +47,28 @@
       },
     },
 
+    // Chain Brawl: two armies on a little world map, a missile flying
+    // between them. Units sit at the sides so the title stays clear.
+    'chain-brawl': {
+      font: 'Luckiest Guy',
+      title: function () { return 'Chain<br>Brawl'; },
+      art: function () {
+        var eye = function (x, y, s) { return '<circle cx="' + (x - s) + '" cy="' + y + '" r="' + s * 0.9 + '" fill="#fff"/><circle cx="' + (x + s) + '" cy="' + y + '" r="' + s * 0.9 + '" fill="#fff"/><circle cx="' + (x - s + 0.6) + '" cy="' + y + '" r="' + s * 0.45 + '" fill="' + INK + '"/><circle cx="' + (x + s + 0.6) + '" cy="' + y + '" r="' + s * 0.45 + '" fill="' + INK + '"/>'; };
+        var blob = function (x, y, r, d) { return '<g class="cbu" style="--d:' + d + 's"><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#4D9DE0" stroke="' + INK + '" stroke-width="2"/>' + eye(x + 1, y - 1, r * 0.28) + '</g>'; };
+        var golem = function (x, y, s, d) { return '<g class="cbu" style="--d:' + d + 's"><rect x="' + (x - s) + '" y="' + (y - s) + '" width="' + s * 2 + '" height="' + s * 2 + '" rx="' + s * 0.35 + '" fill="#FF9F1C" stroke="' + INK + '" stroke-width="2"/>' + eye(x - 1, y - 2, s * 0.26) + '</g>'; };
+        var mage = function (x, y, r, d) { return '<g class="cbu" style="--d:' + d + 's"><path d="M' + x + ' ' + (y - r) + ' L' + (x + r) + ' ' + y + ' L' + x + ' ' + (y + r) + ' L' + (x - r) + ' ' + y + 'Z" fill="#A98BFF" stroke="' + INK + '" stroke-width="2"/>' + eye(x, y - 1, r * 0.22) + '</g>'; };
+        var speed = function (x, y, r, d) { return '<g class="cbu" style="--d:' + d + 's"><path d="M' + (x - r * 1.2) + ' ' + y + ' L' + (x + r) + ' ' + (y - r) + ' L' + (x + r * 0.5) + ' ' + y + ' L' + (x + r) + ' ' + (y + r) + 'Z" fill="#6BCB77" stroke="' + INK + '" stroke-width="2"/>' + eye(x - 1, y - 1, r * 0.22) + '</g>'; };
+        return svg(
+          '<rect width="270" height="100" fill="#BFE3F7"/>' +
+          '<path d="M-5 18 Q30 6 62 16 Q80 30 70 58 Q66 84 30 92 Q4 98 -5 88Z" fill="#9ACCF0" stroke="' + INK + '" stroke-width="2.5"/>' +
+          '<path d="M275 10 Q236 4 210 16 Q192 34 204 60 Q212 88 244 94 Q266 98 275 90Z" fill="#FFC56B" stroke="' + INK + '" stroke-width="2.5"/>' +
+          '<path class="cbbolt" d="M70 30 Q135 -6 200 24" fill="none" stroke="#4D9DE0" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 9"/>' +
+          blob(20, 34, 8, 0) + blob(40, 46, 7, 0.1) + blob(24, 62, 8, 0.2) + blob(48, 70, 6.5, 0.3) + speed(18, 84, 7, 0.15) +
+          golem(232, 34, 10, 0.05) + golem(250, 60, 11, 0.25) + mage(222, 72, 9, 0.12) + mage(258, 86, 7, 0.32)
+        );
+      },
+    },
+
     // Ledger Dash: a pixel platformer scene. A glowing blue drop jumps over
     // a ghost toward a checkered "settled" flag, coins in the air.
     'ledger-dash': {

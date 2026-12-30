@@ -76,7 +76,7 @@
    "item": "(whole file)",
    "label": "data/business/pages.json",
    "note": "Profile pages at web3.toys/@handle (js/page-view.js, js/page-edit.js, supabase/019_pages.sql). Edit the wording freely. reserved: handles nobody can use (every folder of the site is added automaticall",
-   "hash": "ec14e5afae56"
+   "hash": "c2d4f452ba6e"
   },
   {
    "file": "data/business/sponsored_rounds.json",
@@ -112,6 +112,41 @@
    "label": "data/business/toy_tiers.json",
    "note": "Launch Your Own Toy prices and tiers (US dollars only). Shown on /launch-your-toy/ and charged by the payment server: the deposit is price x deposit. Edit freely; keep each id the same once people hav",
    "hash": "e0cf79b18d62"
+  },
+  {
+   "file": "data/chain-brawl.json",
+   "item": "(whole file)",
+   "label": "data/chain-brawl.json",
+   "note": "Chain Brawl (chain-brawl/, js/chain-brawl.js). Four built-in armies. fact is a real, plain trait of the chain and needs a human check before launch (review: true). Every other number is game balance f",
+   "hash": "aaa23718d30f"
+  },
+  {
+   "file": "data/chain-brawl.json",
+   "item": "xrp",
+   "label": "XRP Army",
+   "note": "",
+   "hash": "4e60b63197ad"
+  },
+  {
+   "file": "data/chain-brawl.json",
+   "item": "btc",
+   "label": "Bitcoin Army",
+   "note": "",
+   "hash": "d4d4b1eb4d30"
+  },
+  {
+   "file": "data/chain-brawl.json",
+   "item": "eth",
+   "label": "Ethereum Army",
+   "note": "",
+   "hash": "9a4884122cb1"
+  },
+  {
+   "file": "data/chain-brawl.json",
+   "item": "sol",
+   "label": "Solana Army",
+   "note": "",
+   "hash": "d23fc9c18d1b"
   },
   {
    "file": "data/dead_projects.json",

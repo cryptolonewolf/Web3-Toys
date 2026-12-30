@@ -1,0 +1,18 @@
+{
+  "_help": "Chain Brawl (chain-brawl/, js/chain-brawl.js). Four built-in armies. fact is a real, plain trait of the chain and needs a human check before launch (review: true). Every other number is game balance for fun, not a rating of the chain. style picks the unit: swarm, golem, mage or speedster. Colours are brand colours, no logos.",
+  "review": true,
+  "armies": [
+    {"id": "xrp", "name": "XRP Army", "short": "XRP", "color": "#4D9DE0", "style": "swarm",
+     "unit": "Bridge Runners", "special": "Bridge Bolt: missiles that fly across the map",
+     "fact": "XRP Ledger payments usually settle in about 3 to 5 seconds, with very small fees.", "review": true},
+    {"id": "btc", "name": "Bitcoin Army", "short": "BTC", "color": "#FF9F1C", "style": "golem",
+     "unit": "Block Golems", "special": "Block Found: every few seconds the golems heal and stomp",
+     "fact": "Bitcoin adds a new block about every 10 minutes. It is the oldest and most tested chain.", "review": true},
+    {"id": "eth", "name": "Ethereum Army", "short": "ETH", "color": "#A98BFF", "style": "mage",
+     "unit": "Contract Mages", "special": "Summon: mages call small helpers, like contracts calling contracts",
+     "fact": "Ethereum adds a block about every 12 seconds and runs smart contracts. Fees (gas) rise when it is busy.", "review": true},
+    {"id": "sol", "name": "Solana Army", "short": "SOL", "color": "#6BCB77", "style": "speedster",
+     "unit": "Speedsters", "special": "Dash: very fast, but fragile",
+     "fact": "Solana is built for speed: a new slot about every 0.4 seconds, with very low fees.", "review": true}
+  ]
+}

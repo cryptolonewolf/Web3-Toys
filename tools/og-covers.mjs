@@ -9,7 +9,7 @@
 // Run it again after adding a toy, a tool or a page banner.
 
 import { execSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -25,7 +25,7 @@ export function covers() {
     if (!c.path || !ids.has(c.id)) return;
     const tool = c.id.startsWith('tool-');
     list.push({ id: c.id, title: c.title, page: c.path + 'index.html',
-      line: tool ? 'Free tool for web3 builders · runs in your browser' : c.id === 'academy' ? 'Learn real web3 projects, earn their Pro badge' : 'Free · ' + (c.time || '5 min') + ' · ends with a certificate' });
+      line: tool ? 'Free tool for web3 builders · runs in your browser' : c.id === 'academy' ? 'Learn real web3 projects, earn their Pro badge' : 'Free · ' + (c.time || '5 min') + (existsSync(root + 'quizzes/' + c.id + '.json') ? ' · ends with a certificate' : ' · no wallet needed') });
   }));
   [['launch-your-toy', 'Launch Your Own Toy', 'launch-your-toy/', 'For web3 projects: a playable toy about your product'],
     ['test-your-product', 'Test Your Product', 'test-your-product/', 'For web3 projects: real people test it before launch'],
